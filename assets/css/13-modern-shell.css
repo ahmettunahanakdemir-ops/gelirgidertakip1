@@ -1,181 +1,926 @@
-html.modern-budget {
-  --bg: #f1f2f6; --surface: #fff; --surface-soft: #f4f5f7;
-  --text: #172325; --muted: #798185; --stroke: #e1e5e7; --border: #e1e5e7;
-  --accent: #117b75; --accent-soft: #e1f0ee; --income: #258449; --expense: #c84646;
-  --shadow: 0 8px 24px rgba(25,45,50,.05);
-  --app-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-html.modern-budget[data-theme="dark"] {
-  --bg: #15191c; --surface: #20272b; --surface-soft: #2a3237;
-  --text: #f4f6f7; --muted: #adb7bd; --stroke: #374247; --border: #374247;
-  --accent: #4eb8ae; --accent-soft: #233e3d; --income: #71c897; --expense: #f39090;
-}
-html.modern-budget body, html.modern-budget .workspace, html.modern-budget #appShell {
-  background: var(--bg) !important; background-image: none !important;
-  color: var(--text) !important; font-family: var(--app-font-family) !important;
-}
-html.modern-budget body::before, html.modern-budget body::after,
-html.modern-budget .workspace::before, html.modern-budget .workspace::after { display: none !important; }
-html.modern-budget * { letter-spacing: 0 !important; }
-html.modern-budget h1, html.modern-budget h2, html.modern-budget h3 {font-family: var(--app-font-family) !important;color:var(--text);}
-html.modern-budget h1 {font-size:26px!important;line-height:1.25;}
-html.modern-budget h2 {font-size:20px!important;line-height:1.3;}
-html.modern-budget .panel, html.modern-budget .action-panel,
-html.modern-budget .topbar, html.modern-budget .bank-import-panel {
-  background: transparent !important; box-shadow: none !important; backdrop-filter: none !important;
-  border: 0 !important; border-radius:0 !important;
-}
-html.modern-budget .panel {padding:20px 0!important;}
-html.modern-budget .panel-kicker, html.modern-budget .action-panel > div > .panel-note {display:none!important;}
-html.modern-budget .topbar {padding: 8px 0 22px!important;min-height:0!important;margin:0!important;}
-html.modern-budget[data-active-view="homeView"] .topbar {display:none!important;}
-html.modern-budget .topbar-side {margin-left:auto;}
-html.modern-budget .user-chip, html.modern-budget .auth-badge {background:var(--accent-soft)!important;color:var(--accent)!important;border:0!important;box-shadow:none!important;}
-html.modern-budget .panel-note,html.modern-budget .transaction-meta {color:var(--muted)!important;}
-html.modern-budget .transaction-item,html.modern-budget .stat-card,
-html.modern-budget .bank-import-item,html.modern-budget .bulk-entry-row {
-  background:var(--surface)!important;box-shadow:none!important;border:1px solid var(--stroke)!important;border-radius:8px!important;
-}
-html.modern-budget .transaction-item {padding:14px!important;gap:14px!important;}
-html.modern-budget .transaction-title {color:var(--text)!important;}
-html.modern-budget .transaction-list {gap:8px!important;}
-html.modern-budget .stat-card {padding:18px!important;}
-html.modern-budget .stat-card {min-height:0!important;gap:8px!important;}
-html.modern-budget .debt-view-tabs {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;background:var(--stroke)!important;border:0!important;border-radius:24px!important;padding:4px!important;gap:2px!important;}
-html.modern-budget .debt-view-tab {border:0!important;border-radius:20px!important;background:transparent!important;color:var(--muted)!important;min-width:0!important;padding:10px 6px!important;font-size:13px!important;}
-html.modern-budget .debt-view-tab.is-active {background:var(--surface)!important;color:var(--text)!important;}
-html.modern-budget .stat-card strong {font-size:26px!important;}
-html.modern-budget button {font-family:var(--app-font-family)!important;box-shadow:none!important;}
-html.modern-budget .primary-btn,html.modern-budget .success-btn {background:#117b75!important;color:#fff!important;border:1px solid #117b75!important;border-radius:8px!important;}
-html.modern-budget .ghost-btn,html.modern-budget .file-trigger {background:var(--surface)!important;color:var(--accent)!important;border:1px solid var(--stroke)!important;border-radius:8px!important;}
-html.modern-budget .text-btn {color:var(--accent)!important;}
-html.modern-budget .danger-btn,html.modern-budget .logout-btn {background:var(--surface)!important;color:var(--expense)!important;border:1px solid var(--stroke)!important;border-radius:8px!important;}
-html.modern-budget input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-html.modern-budget select, html.modern-budget textarea {
-  background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--stroke)!important;
-  box-shadow:none!important;border-radius:8px!important;
-}
-html.modern-budget input:focus,html.modern-budget select:focus,html.modern-budget textarea:focus {outline:2px solid var(--accent)!important;outline-offset:1px;}
-html.modern-budget .modal-backdrop {background:rgba(20,29,33,.35)!important;backdrop-filter:blur(5px)!important;}
-html.modern-budget .modal-card {background:var(--surface-soft)!important;color:var(--text)!important;box-shadow:var(--shadow)!important;border:1px solid var(--stroke)!important;border-radius:12px!important;}
-html.modern-budget .modal-header,html.modern-budget .modal-footer-actions {background:var(--surface-soft)!important;}
-html.modern-budget .sidebar {background:var(--surface)!important;color:var(--text)!important;box-shadow:none!important;border-right:1px solid var(--stroke)!important;}
-html.modern-budget .brand-block {padding:20px 14px!important;border-bottom:1px solid var(--stroke)!important;}
-html.modern-budget .brand-block p,html.modern-budget .brand-block strong {color:var(--text)!important;font-size:20px!important;}
-html.modern-budget .side-nav {gap:4px!important;padding:8px!important;}
-html.modern-budget .nav-item {background:transparent!important;color:var(--muted)!important;border:0!important;box-shadow:none!important;border-radius:8px!important;min-height:46px!important;padding:10px!important;font-size:14px!important;gap:12px!important;}
-html.modern-budget .nav-item.active {background:var(--accent-soft)!important;color:var(--accent)!important;}
-html.modern-budget .nav-icon {background:transparent!important;border:0!important;width:24px!important;height:24px!important;min-width:24px!important;display:inline-flex!important;align-items:center;justify-content:center;}
-html.modern-budget .sidebar-account {background:transparent!important;border:0!important;box-shadow:none!important;margin:8px!important;padding:10px!important;}
-html.modern-budget .account-label {display:none!important;}
-html.modern-budget .sidebar-footer {padding:12px!important;background:var(--surface)!important;}
-.lucide {width:22px;height:22px;flex-shrink:0;stroke-width:1.8;}
-.shell-toolbar {position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 22px;}
-.shell-quick-actions {position:absolute;top:54px;right:0;z-index:140;width:min(360px,calc(100vw - 32px));padding:8px;background:var(--surface);border:1px solid var(--stroke);border-radius:12px;box-shadow:0 16px 40px rgba(15,40,40,.16);}
-.shell-quick-actions[hidden] {display:none!important;}
-html.modern-budget .shell-quick-actions > button {width:100%;display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:12px;min-height:0!important;padding:12px!important;background:transparent!important;border:0!important;border-radius:8px!important;color:var(--text)!important;text-align:left!important;}
-html.modern-budget .shell-quick-actions > button:hover,html.modern-budget .shell-quick-actions > button:focus-visible {background:var(--accent-soft)!important;color:var(--accent)!important;}
-.shell-quick-actions > button > .lucide {width:22px;height:22px;justify-self:center;color:var(--accent);}
-.shell-quick-actions > button > span {display:grid;gap:3px;min-width:0;}
-.shell-quick-actions strong {font-size:14px;color:inherit;}
-.shell-quick-actions small {font-size:11px;line-height:1.4;color:var(--muted);font-weight:400;}
-.shell-period {display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650;}
-.shell-icon-button {width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--stroke);border-radius:50%;background:var(--surface);color:var(--accent);padding:8px;}
-html.modern-budget .shell-icon-button {min-height:0!important;min-width:0!important;max-height:42px!important;padding:8px!important;}
-html.modern-budget .shell-transaction {text-align:left!important;}
-html.modern-budget .shell-transaction > span {text-align:left!important;}
-html.modern-budget .shell-section-heading .text-btn {background:transparent!important;border:0!important;border-radius:0!important;padding:6px 0!important;min-height:0!important;}
-html.modern-budget #sidebar .nav-icon,html.modern-budget #sidebar .nav-icon svg {color:inherit!important;}
-.shell-period .shell-icon-button {background:transparent;border:0;}
-.shell-add {background:#117b75;color:#fff;border-color:#117b75;}
-.modern-overview {display:grid;gap:24px;}
-.month-balance {background:#107b75;color:#fff;border-radius:8px;padding:22px 28px;}
-.month-balance-top {display:flex;justify-content:space-between;align-items:center;}
-.month-balance-top img {border-radius:8px;}
-.month-balance .shell-icon-button {background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;width:34px;height:34px;}
-.month-balance-main {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0;}
-.month-balance-main > div:first-child {min-width:0;}
-.month-balance-main > div > span {display:block;font-size:13px;opacity:.85;margin-bottom:6px;}
-.month-balance-main > div > strong {display:block;font-size:36px;line-height:1.2;overflow-wrap:anywhere;}
-.shell-saving-ring {width:100px;height:100px;flex-shrink:0;border:6px solid rgba(255,255,255,.28);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.month-balance-main .shell-saving-ring strong {font-size:22px;}
-.month-balance-main .shell-saving-ring span {font-size:10px;margin:4px 0 0;}
-.month-balance-totals {display:flex;justify-content:space-between;gap:24px;}
-.month-balance-totals div {display:grid;gap:6px;min-width:0;}
-.month-balance-totals div:last-child {text-align:right;}
-.month-balance-totals span {font-size:12px;opacity:.8;}
-.month-balance-totals strong {font-size:20px;overflow-wrap:anywhere;}
-.shell-recent {padding:0 0 8px;}
-.shell-section-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
-.shell-section-heading h2 {margin:0;}
-.shell-transaction {width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:14px 0;background:transparent;border:0;border-bottom:1px solid var(--stroke);color:var(--text);}
-.shell-transaction > span:nth-child(2) {display:grid;gap:5px;min-width:0;}
-.shell-transaction strong {font-size:14px;overflow-wrap:anywhere;}
-.shell-transaction small {font-size:12px;color:var(--muted);}
-.shell-transaction b {font-size:14px;white-space:nowrap;color:var(--expense);}
-.shell-transaction.income b {color:var(--income);}
-.shell-transaction.transfer b {color:var(--accent);}
-.shell-transaction-icon {display:grid;place-items:center;width:36px;height:36px;background:var(--accent-soft);color:var(--accent);border-radius:8px;}
-.shell-transaction.income .shell-transaction-icon {background:#e7f4e9;color:#27854e;}
-.shell-empty {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px;gap:12px;color:var(--muted);}
-.shell-empty p {margin:0;}
-.shell-empty .lucide {width:32px;height:32px;}
-html.modern-budget #homeView .home-balance {background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--stroke)!important;padding:16px!important;border-radius:8px!important;}
-html.modern-budget #homeView .home-balance strong {color:var(--text)!important;font-size:26px!important;}
-html.modern-budget #homeView .home-balance {min-height:0!important;display:grid!important;gap:8px!important;margin-top:16px!important;}
-html.modern-budget #homeView .home-balance > span {color:var(--muted)!important;}
-html.modern-budget #homeInsight {display:none;}
-html.modern-budget .wealth-chart-panel {border-top:1px solid var(--stroke)!important;}
-html.modern-budget .login-screen {background:var(--bg)!important;}
-html.modern-budget .login-card {background:var(--surface)!important;border:1px solid var(--stroke)!important;box-shadow:var(--shadow)!important;border-radius:12px!important;}
-.mobile-dock {display:none;}
-@media(min-width:981px) {
-  html.modern-budget .shell-toolbar {display:grid;grid-template-columns:1fr auto 1fr;}
-  html.modern-budget .shell-toolbar .shell-settings,
-  html.modern-budget .shell-toolbar .shell-logout {display:none!important;}
-  html.modern-budget .shell-toolbar .shell-period {grid-column:2;justify-self:center;}
-  html.modern-budget .shell-toolbar .shell-add {grid-column:3;justify-self:end;}
-  html.modern-budget #appShell:not([hidden]) {display:block!important;padding:0!important;}
-  html.modern-budget body #appShell.app-shell > #sidebar.sidebar {position:fixed!important;inset:0 auto 0 0!important;width:230px!important;max-width:230px!important;height:100dvh!important;transform:none!important;display:flex!important;flex-direction:column!important;}
-  html.modern-budget body #appShell.app-shell:not([hidden]) > .workspace {margin-left:230px!important;width:calc(100% - 230px)!important;max-width:none!important;padding:28px 40px!important;}
-  html.modern-budget body #appShell .sidebar .brand-block > div {display:block!important;opacity:1!important;width:auto!important;}
-  html.modern-budget body #appShell .sidebar .nav-item {font-size:14px!important;white-space:normal!important;overflow:visible!important;}
-  html.modern-budget .workspace > * {max-width:1180px;margin-left:auto;margin-right:auto;}
-  html.modern-budget #topbarMenuButton,html.modern-budget #mobileMenuButton {display:none!important;}
-  html.modern-budget .side-nav .nav-item {justify-content:flex-start!important;}
-}
-@media(max-width:980px) {
-  html.modern-budget #appShell:not([hidden]) {display:block!important;padding:0!important;}
-  html.modern-budget #appShell > .workspace {margin:0!important;width:100%!important;padding:16px 16px calc(104px + env(safe-area-inset-bottom))!important;}
-  html.modern-budget #topbarMenuButton {display:none!important;}
-  html.modern-budget body #appShell.app-shell > #sidebar.sidebar {width:min(300px,85vw)!important;max-width:85vw!important;height:100dvh!important;inset:0 auto 0 0!important;z-index:120!important;transform:translateX(-100%)!important;}
-  html.modern-budget body #appShell.app-shell > #sidebar.sidebar.open {transform:translateX(0)!important;}
-  html.modern-budget body #appShell .sidebar.open .brand-block > div {display:block!important;opacity:1!important;width:auto!important;}
-  html.modern-budget body #appShell .sidebar.open .nav-item {font-size:14px!important;justify-content:flex-start!important;white-space:normal!important;}
-  html.modern-budget .mobile-dock {display:flex;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:90;background:var(--surface);border:1px solid var(--stroke);border-radius:30px;padding:6px;gap:2px;box-shadow:0 6px 24px rgba(15,40,40,.12);}
-  html.modern-budget .mobile-dock button {display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:48px;padding:6px 2px;background:transparent;color:var(--muted);border:0;border-radius:24px;}
-  html.modern-budget .mobile-dock button.active {color:#fff;background:#117b75;}
-  .mobile-dock button span {font-size:10px;white-space:nowrap;}
-  html.auth-logged-out .mobile-dock {display:none!important;}
-  .shell-period {font-size:16px;gap:0;}
-  .shell-icon-button {width:36px;height:36px;}
-  .shell-toolbar {padding:0 0 18px;}
-  .shell-quick-actions {top:46px;}
-  html.modern-budget h1 {font-size:21px!important;}
-  html.modern-budget h2 {font-size:18px!important;}
-  html.modern-budget .topbar {padding-bottom:18px!important;}
-  html.modern-budget .topbar-side {display:none!important;}
-  .month-balance {padding:18px;}
-  .month-balance-main > div > strong {font-size:30px;}
-  .shell-saving-ring {width:76px;height:76px;border-width:5px;}
-  .month-balance-totals strong {font-size:17px;}
-  .modern-overview {gap:24px;}
-  html.modern-budget .stats-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
-  html.modern-budget .stat-card strong {font-size:22px!important;}
-  html.modern-budget .modal-card {max-height:calc(100dvh - 24px)!important;width:calc(100% - 20px)!important;padding:16px!important;}
-}
-@media(prefers-reduced-motion:reduce) {.modern-budget * {scroll-behavior:auto!important;animation:none!important;transition:none!important;}}
+/* ============================================================================
+   Akış Bütçe — Modern kabuk
+   ----------------------------------------------------------------------------
+   Bu dosya modern kabuk ile ilgili görünüm (stil) kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
 
+   Bu dosyada 95 bölüm vardır; her bölüm
+   "---------- N. Bölüm adı ----------" satırıyla başlar.
+   ============================================================================ */
+
+/* ---------- 1. Sayfa kökü ---------- */
+html.modern-budget {
+  --bg:              #f1f2f6;
+  --surface:         #fff;
+  --surface-soft:    #f4f5f7;
+  --text:            #172325;
+  --muted:           #798185;
+  --stroke:          #e1e5e7;
+  --border:          #e1e5e7;
+  --accent:          #117b75;
+  --accent-soft:     #e1f0ee;
+  --income:          #258449;
+  --expense:         #c84646;
+  --shadow:          0 8px 24px rgba(25, 45, 50, 0.05);
+  --app-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html.modern-budget[data-theme='dark'] {
+  --bg:           #15191c;
+  --surface:      #20272b;
+  --surface-soft: #2a3237;
+  --text:         #f4f6f7;
+  --muted:        #adb7bd;
+  --stroke:       #374247;
+  --border:       #374247;
+  --accent:       #4eb8ae;
+  --accent-soft:  #233e3d;
+  --income:       #71c897;
+  --expense:      #f39090;
+}
+
+html.modern-budget body,
+html.modern-budget .workspace,
+html.modern-budget #appShell {
+  background: var(--bg) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  font-family: var(--app-font-family) !important;
+}
+
+html.modern-budget body::before,
+html.modern-budget body::after,
+html.modern-budget .workspace::before,
+html.modern-budget .workspace::after {
+  display: none !important;
+}
+
+html.modern-budget * {
+  letter-spacing: 0 !important;
+}
+
+html.modern-budget h1,
+html.modern-budget h2,
+html.modern-budget h3 {
+  font-family: var(--app-font-family) !important;
+  color: var(--text);
+}
+
+html.modern-budget h1 {
+  font-size: 26px !important;
+  line-height: 1.25;
+}
+
+html.modern-budget h2 {
+  font-size: 20px !important;
+  line-height: 1.3;
+}
+
+html.modern-budget .panel,
+html.modern-budget .action-panel,
+html.modern-budget .topbar,
+html.modern-budget .bank-import-panel {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+html.modern-budget .panel {
+  padding: 20px 0 !important;
+}
+
+html.modern-budget .panel-kicker,
+html.modern-budget .action-panel > div > .panel-note {
+  display: none !important;
+}
+
+html.modern-budget .topbar {
+  padding: 8px 0 22px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+
+html.modern-budget[data-active-view='homeView'] .topbar {
+  display: none !important;
+}
+
+html.modern-budget .topbar-side {
+  margin-left: auto;
+}
+
+html.modern-budget .user-chip,
+html.modern-budget .auth-badge {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.modern-budget .panel-note,
+html.modern-budget .transaction-meta {
+  color: var(--muted) !important;
+}
+
+html.modern-budget .transaction-item,
+html.modern-budget .stat-card,
+html.modern-budget .bank-import-item,
+html.modern-budget .bulk-entry-row {
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 8px !important;
+}
+
+html.modern-budget .transaction-item {
+  padding: 14px !important;
+  gap: 14px !important;
+}
+
+html.modern-budget .transaction-title {
+  color: var(--text) !important;
+}
+
+html.modern-budget .transaction-list {
+  gap: 8px !important;
+}
+
+html.modern-budget .stat-card {
+  padding: 18px !important;
+}
+
+html.modern-budget .stat-card {
+  min-height: 0 !important;
+  gap: 8px !important;
+}
+
+html.modern-budget .debt-view-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  background: var(--stroke) !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  padding: 4px !important;
+  gap: 2px !important;
+}
+
+html.modern-budget .debt-view-tab {
+  border: 0 !important;
+  border-radius: 20px !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  min-width: 0 !important;
+  padding: 10px 6px !important;
+  font-size: 13px !important;
+}
+
+html.modern-budget .debt-view-tab.is-active {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+html.modern-budget .stat-card strong {
+  font-size: 26px !important;
+}
+
+html.modern-budget button {
+  font-family: var(--app-font-family) !important;
+  box-shadow: none !important;
+}
+
+html.modern-budget .primary-btn,
+html.modern-budget .success-btn {
+  background: #117b75 !important;
+  color: #fff !important;
+  border: 1px solid #117b75 !important;
+  border-radius: 8px !important;
+}
+
+html.modern-budget .ghost-btn,
+html.modern-budget .file-trigger {
+  background: var(--surface) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 8px !important;
+}
+
+html.modern-budget .text-btn {
+  color: var(--accent) !important;
+}
+
+html.modern-budget .danger-btn,
+html.modern-budget .logout-btn {
+  background: var(--surface) !important;
+  color: var(--expense) !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 8px !important;
+}
+
+html.modern-budget input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html.modern-budget select,
+html.modern-budget textarea {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--stroke) !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+
+html.modern-budget input:focus,
+html.modern-budget select:focus,
+html.modern-budget textarea:focus {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 1px;
+}
+
+html.modern-budget .modal-backdrop {
+  background: rgba(20, 29, 33, 0.35) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+html.modern-budget .modal-card {
+  background: var(--surface-soft) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--stroke) !important;
+  border-radius: 12px !important;
+}
+
+html.modern-budget .modal-header,
+html.modern-budget .modal-footer-actions {
+  background: var(--surface-soft) !important;
+}
+
+html.modern-budget .sidebar {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  border-right: 1px solid var(--stroke) !important;
+}
+
+html.modern-budget .brand-block {
+  padding: 20px 14px !important;
+  border-bottom: 1px solid var(--stroke) !important;
+}
+
+html.modern-budget .brand-block p,
+html.modern-budget .brand-block strong {
+  color: var(--text) !important;
+  font-size: 20px !important;
+}
+
+html.modern-budget .side-nav {
+  gap: 4px !important;
+  padding: 8px !important;
+}
+
+html.modern-budget .nav-item {
+  background: transparent !important;
+  color: var(--muted) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  min-height: 46px !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+  gap: 12px !important;
+}
+
+html.modern-budget .nav-item.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+html.modern-budget .nav-icon {
+  background: transparent !important;
+  border: 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+html.modern-budget .sidebar-account {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 8px !important;
+  padding: 10px !important;
+}
+
+html.modern-budget .account-label {
+  display: none !important;
+}
+
+html.modern-budget .sidebar-footer {
+  padding: 12px !important;
+  background: var(--surface) !important;
+}
+
+.lucide {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+
+
+/* ---------- 2. Kabuk araç çubuğu  (.shell-toolbar) ---------- */
+.shell-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0 22px;
+}
+
+.shell-quick-actions {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  z-index: 140;
+  width: min(360px, calc(100vw - 32px));
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 40, 40, 0.16);
+}
+
+.shell-quick-actions[hidden] {
+  display: none !important;
+}
+
+html.modern-budget .shell-quick-actions > button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 0 !important;
+  padding: 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  color: var(--text) !important;
+  text-align: left !important;
+}
+
+html.modern-budget .shell-quick-actions > button:hover,
+html.modern-budget .shell-quick-actions > button:focus-visible {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+.shell-quick-actions > button > .lucide {
+  width: 22px;
+  height: 22px;
+  justify-self: center;
+  color: var(--accent);
+}
+
+.shell-quick-actions > button > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.shell-quick-actions strong {
+  font-size: 14px;
+  color: inherit;
+}
+
+.shell-quick-actions small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.shell-period {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.shell-icon-button {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  padding: 8px;
+}
+
+
+/* ---------- 3. Sayfa kökü ---------- */
+html.modern-budget .shell-icon-button {
+  min-height: 0 !important;
+  min-width: 0 !important;
+  max-height: 42px !important;
+  padding: 8px !important;
+}
+
+html.modern-budget .shell-transaction {
+  text-align: left !important;
+}
+
+html.modern-budget .shell-transaction > span {
+  text-align: left !important;
+}
+
+html.modern-budget .shell-section-heading .text-btn {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 6px 0 !important;
+  min-height: 0 !important;
+}
+
+html.modern-budget #sidebar .nav-icon,
+html.modern-budget #sidebar .nav-icon svg {
+  color: inherit !important;
+}
+
+.shell-period .shell-icon-button {
+  background: transparent;
+  border: 0;
+}
+
+.shell-add {
+  background: #117b75;
+  color: #fff;
+  border-color: #117b75;
+}
+
+.modern-overview {
+  display: grid;
+  gap: 24px;
+}
+
+
+/* ---------- 4. Ay bakiye  (.month-balance) ---------- */
+.month-balance {
+  background: #107b75;
+  color: #fff;
+  border-radius: 8px;
+  padding: 22px 28px;
+}
+
+.month-balance-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.month-balance-top img {
+  border-radius: 8px;
+}
+
+.month-balance .shell-icon-button {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+}
+
+.month-balance-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.month-balance-main > div:first-child {
+  min-width: 0;
+}
+
+.month-balance-main > div > span {
+  display: block;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.month-balance-main > div > strong {
+  display: block;
+  font-size: 36px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.shell-saving-ring {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border: 6px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-balance-main .shell-saving-ring strong {
+  font-size: 22px;
+}
+
+.month-balance-main .shell-saving-ring span {
+  font-size: 10px;
+  margin: 4px 0 0;
+}
+
+.month-balance-totals {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.month-balance-totals div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.month-balance-totals div:last-child {
+  text-align: right;
+}
+
+.month-balance-totals span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.month-balance-totals strong {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- 5. Kabuk son  (.shell-recent) ---------- */
+.shell-recent {
+  padding: 0 0 8px;
+}
+
+.shell-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.shell-section-heading h2 {
+  margin: 0;
+}
+
+.shell-transaction {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--stroke);
+  color: var(--text);
+}
+
+.shell-transaction > span:nth-child(2) {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.shell-transaction strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.shell-transaction small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.shell-transaction b {
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--expense);
+}
+
+.shell-transaction.income b {
+  color: var(--income);
+}
+
+.shell-transaction.transfer b {
+  color: var(--accent);
+}
+
+.shell-transaction-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 8px;
+}
+
+.shell-transaction.income .shell-transaction-icon {
+  background: #e7f4e9;
+  color: #27854e;
+}
+
+.shell-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.shell-empty p {
+  margin: 0;
+}
+
+.shell-empty .lucide {
+  width: 32px;
+  height: 32px;
+}
+
+
+/* ---------- 6. Sayfa kökü ---------- */
+html.modern-budget #homeView .home-balance {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--stroke) !important;
+  padding: 16px !important;
+  border-radius: 8px !important;
+}
+
+html.modern-budget #homeView .home-balance strong {
+  color: var(--text) !important;
+  font-size: 26px !important;
+}
+
+html.modern-budget #homeView .home-balance {
+  min-height: 0 !important;
+  display: grid !important;
+  gap: 8px !important;
+  margin-top: 16px !important;
+}
+
+html.modern-budget #homeView .home-balance > span {
+  color: var(--muted) !important;
+}
+
+html.modern-budget #homeInsight {
+  display: none;
+}
+
+html.modern-budget .wealth-chart-panel {
+  border-top: 1px solid var(--stroke) !important;
+}
+
+html.modern-budget .login-screen {
+  background: var(--bg) !important;
+}
+
+html.modern-budget .login-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--stroke) !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: 12px !important;
+}
+
+.mobile-dock {
+  display: none;
+}
+
+
+/* ---------- 7. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
+@media (min-width: 981px) {
+  html.modern-budget .shell-toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  html.modern-budget .shell-toolbar .shell-settings,
+  html.modern-budget .shell-toolbar .shell-logout {
+    display: none !important;
+  }
+  html.modern-budget .shell-toolbar .shell-period {
+    grid-column: 2;
+    justify-self: center;
+  }
+  html.modern-budget .shell-toolbar .shell-add {
+    grid-column: 3;
+    justify-self: end;
+  }
+  html.modern-budget #appShell:not([hidden]) {
+    display: block !important;
+    padding: 0 !important;
+  }
+  html.modern-budget body #appShell.app-shell > #sidebar.sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: 230px !important;
+    max-width: 230px !important;
+    height: 100dvh !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html.modern-budget body #appShell.app-shell:not([hidden]) > .workspace {
+    margin-left: 230px !important;
+    width: calc(100% - 230px) !important;
+    max-width: none !important;
+    padding: 28px 40px !important;
+  }
+  html.modern-budget body #appShell .sidebar .brand-block > div {
+    display: block !important;
+    opacity: 1 !important;
+    width: auto !important;
+  }
+  html.modern-budget body #appShell .sidebar .nav-item {
+    font-size: 14px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+  html.modern-budget .workspace > * {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  html.modern-budget #topbarMenuButton,
+  html.modern-budget #mobileMenuButton {
+    display: none !important;
+  }
+  html.modern-budget .side-nav .nav-item {
+    justify-content: flex-start !important;
+  }
+}
+
+
+/* ---------- 8. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
+@media (max-width: 980px) {
+  html.modern-budget #appShell:not([hidden]) {
+    display: block !important;
+    padding: 0 !important;
+  }
+  html.modern-budget #appShell > .workspace {
+    margin: 0 !important;
+    width: 100% !important;
+    padding: 16px 16px calc(104px + env(safe-area-inset-bottom)) !important;
+  }
+  html.modern-budget #topbarMenuButton {
+    display: none !important;
+  }
+  html.modern-budget body #appShell.app-shell > #sidebar.sidebar {
+    width: min(300px, 85vw) !important;
+    max-width: 85vw !important;
+    height: 100dvh !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 120 !important;
+    transform: translateX(-100%) !important;
+  }
+  html.modern-budget body #appShell.app-shell > #sidebar.sidebar.open {
+    transform: translateX(0) !important;
+  }
+  html.modern-budget body #appShell .sidebar.open .brand-block > div {
+    display: block !important;
+    opacity: 1 !important;
+    width: auto !important;
+  }
+  html.modern-budget body #appShell .sidebar.open .nav-item {
+    font-size: 14px !important;
+    justify-content: flex-start !important;
+    white-space: normal !important;
+  }
+  html.modern-budget .mobile-dock {
+    display: flex;
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    z-index: 90;
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    border-radius: 30px;
+    padding: 6px;
+    gap: 2px;
+    box-shadow: 0 6px 24px rgba(15, 40, 40, 0.12);
+  }
+  html.modern-budget .mobile-dock button {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    min-height: 48px;
+    padding: 6px 2px;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-radius: 24px;
+  }
+  html.modern-budget .mobile-dock button.active {
+    color: #fff;
+    background: #117b75;
+  }
+  .mobile-dock button span {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  html.auth-logged-out .mobile-dock {
+    display: none !important;
+  }
+  .shell-period {
+    font-size: 16px;
+    gap: 0;
+  }
+  .shell-icon-button {
+    width: 36px;
+    height: 36px;
+  }
+  .shell-toolbar {
+    padding: 0 0 18px;
+  }
+  .shell-quick-actions {
+    top: 46px;
+  }
+  html.modern-budget h1 {
+    font-size: 21px !important;
+  }
+  html.modern-budget h2 {
+    font-size: 18px !important;
+  }
+  html.modern-budget .topbar {
+    padding-bottom: 18px !important;
+  }
+  html.modern-budget .topbar-side {
+    display: none !important;
+  }
+  .month-balance {
+    padding: 18px;
+  }
+  .month-balance-main > div > strong {
+    font-size: 30px;
+  }
+  .shell-saving-ring {
+    width: 76px;
+    height: 76px;
+    border-width: 5px;
+  }
+  .month-balance-totals strong {
+    font-size: 17px;
+  }
+  .modern-overview {
+    gap: 24px;
+  }
+  html.modern-budget .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  html.modern-budget .stat-card strong {
+    font-size: 22px !important;
+  }
+  html.modern-budget .modal-card {
+    max-height: calc(100dvh - 24px) !important;
+    width: calc(100% - 20px) !important;
+    padding: 16px !important;
+  }
+}
+
+
+/* ---------- 9. Uyarlama: hareketi azaltmayı seçen kullanıcılar ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .modern-budget * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 10. Entrymodal  (#entryModal .entry-modal-card) ---------- */
 /* v319 - Tekli gelir/gider penceresinde iOS benzeri ust Kaydet / Iptal cubugu. */
 #entryModal .entry-modal-card {
   position: relative;
@@ -247,6 +992,8 @@ html.modern-budget #entryModal .entry-modal-nav-button {
   justify-self: end;
 }
 
+
+/* ---------- 11. Sayfa kökü ---------- */
 html.modern-budget #entryModal .entry-modal-nav-button:hover,
 html.modern-budget #entryModal .entry-modal-nav-button:focus-visible {
   border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke)) !important;
@@ -267,6 +1014,8 @@ html.modern-budget #entryModal .entry-modal-save:disabled {
   opacity: 0.58;
 }
 
+
+/* ---------- 12. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #entryModal .entry-modal-nav {
     top: -20px;
@@ -275,6 +1024,8 @@ html.modern-budget #entryModal .entry-modal-save:disabled {
   }
 }
 
+
+/* ---------- 13. Uyarlama: genişliği en fazla 480px olan ekranlar ---------- */
 @media (max-width: 480px) {
   #entryModal .entry-modal-nav {
     grid-template-columns: minmax(76px, 1fr) minmax(0, auto) minmax(76px, 1fr);
@@ -294,6 +1045,8 @@ html.modern-budget #entryModal .entry-modal-save:disabled {
   }
 }
 
+
+/* ---------- 14. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 /* v320 - Ust modal butonlarini esit boyutta ve kenarlara daha yakin konumlandir. */
 @media (max-width: 420px) {
   #entryModal .entry-modal-nav {
@@ -338,12 +1091,16 @@ html.modern-budget #entryModal .entry-modal-save:active {
   justify-self: center !important;
 }
 
+
+/* ---------- 15. Uyarlama: genişliği en fazla 480px olan ekranlar ---------- */
 @media (max-width: 480px) {
   #entryModal .entry-modal-nav h2 {
     max-width: calc(100% - 210px) !important;
   }
 }
 
+
+/* ---------- 16. Bulkentrymodal  (#bulkEntryModal .bulk-entry-modal) ---------- */
 /* v323 - Coklu gelir/gider modali ust cubugunu tekli kayit modalindeki sisteme yaklastir. */
 #bulkEntryModal .bulk-entry-modal {
   position: relative;
@@ -394,6 +1151,8 @@ html.modern-budget #entryModal .entry-modal-save:active {
   gap: 8px;
 }
 
+
+/* ---------- 17. Sayfa kökü ---------- */
 html.modern-budget #bulkEntryModal .entry-modal-nav-button {
   min-height: 44px !important;
   max-height: 44px !important;
@@ -446,6 +1205,8 @@ html.modern-budget #bulkEntryModal .bulk-entry-nav-icon-button {
   margin: 0;
 }
 
+
+/* ---------- 18. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #bulkEntryModal .bulk-entry-modal-nav {
     top: -20px;
@@ -454,6 +1215,8 @@ html.modern-budget #bulkEntryModal .bulk-entry-nav-icon-button {
   }
 }
 
+
+/* ---------- 19. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bulkEntryModal .bulk-entry-modal-nav {
     gap: 6px;
@@ -501,6 +1264,8 @@ html.modern-budget #bulkEntryModal .bulk-entry-nav-icon-button {
   }
 }
 
+
+/* ---------- 20. Bankimportmodal  (#bankImportModal .bank-import-modal) ---------- */
 /* v328 - Kart hareketleri modalini tekli/coklu kayit modalleriyle ayni ust sistemde goster. */
 #bankImportModal .bank-import-modal {
   position: relative;
@@ -552,6 +1317,8 @@ html.modern-budget #bulkEntryModal .bulk-entry-nav-icon-button {
   min-width: 216px;
 }
 
+
+/* ---------- 21. Sayfa kökü ---------- */
 html.modern-budget #bankImportModal .entry-modal-nav-button,
 html.modern-budget #bankImportModal .bank-upload-nav-trigger {
   min-height: 44px !important;
@@ -600,6 +1367,8 @@ html.modern-budget #bankImportModal #bankImportAddButton {
   min-width: 104px !important;
 }
 
+
+/* ---------- 22. Bankimportmodal  (#bankImportModal .bank-import-modal-note) ---------- */
 #bankImportModal .bank-import-modal-note {
   margin: 0 0 16px !important;
   padding: 0 2px;
@@ -629,6 +1398,8 @@ html.modern-budget #bankImportModal .bank-import-reset-button {
   min-height: 44px;
 }
 
+
+/* ---------- 23. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #bankImportModal .bank-import-modal-nav {
     top: -20px;
@@ -637,6 +1408,8 @@ html.modern-budget #bankImportModal .bank-import-reset-button {
   }
 }
 
+
+/* ---------- 24. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bankImportModal .bank-import-modal-nav {
     grid-template-columns: 92px minmax(0, 1fr) auto;
@@ -701,6 +1474,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton {
   display: none !important;
 }
 
+
+/* ---------- 25. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   #bankImportModal .bank-import-modal-nav-actions {
     flex-wrap: wrap;
@@ -708,6 +1483,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton {
   }
 }
 
+
+/* ---------- 26. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bankImportModal .bank-import-modal-nav-actions {
     min-width: 0;
@@ -728,6 +1505,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton {
   }
 }
 
+
+/* ---------- 27. Bankimportmodal  (#bankImportModal .bank-import-visually-h) ---------- */
 /* v330 - Banka aktarim basligini gizle; tum ust aksiyonlari tek satirda yan yana goster; AI butonunu altin yap. */
 #bankImportModal .bank-import-visually-hidden {
   position: absolute !important;
@@ -768,6 +1547,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton {
   flex: 0 0 auto;
 }
 
+
+/* ---------- 28. Sayfa kökü ---------- */
 html.modern-budget #bankImportModal #bankImportAddButton {
   border-color: #d4a72c !important;
   background: linear-gradient(180deg, #f7d86d 0%, #e8bd3f 100%) !important;
@@ -786,12 +1567,14 @@ html.modern-budget #bankImportModal #bankImportAddButton:active {
   background: linear-gradient(180deg, #e9c452 0%, #d7a92d 100%) !important;
 }
 
-html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton {
+html.modern-budget[data-theme='dark'] #bankImportModal #bankImportAddButton {
   border-color: #d3a92f !important;
   background: linear-gradient(180deg, #d9b64d 0%, #b99024 100%) !important;
   color: #1f1800 !important;
 }
 
+
+/* ---------- 29. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bankImportModal .bank-import-modal-nav {
     gap: 6px !important;
@@ -930,9 +1713,10 @@ html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton {
   }
 }
 
+
+/* ---------- 30. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 /* v333 - Telefon/tablet dar gorunumunde basligi tamamen gizle; Iptal solda, aksiyonlar sagda. */
 @media (max-width: 900px) {
-
   #bankImportModal .bank-import-modal-nav {
     display: flex !important;
     align-items: center !important;
@@ -953,6 +1737,8 @@ html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton {
   }
 }
 
+
+/* ---------- 31. Bankimportpreviewmodal  (#bankImportPreviewModal .bank-import-pre) ---------- */
 /* v334 - Banka hareketi onizleme modalini diger sablonlarla ayni ust gezinime donustur. */
 #bankImportPreviewModal .bank-import-preview-modal {
   position: relative;
@@ -996,6 +1782,8 @@ html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton {
   padding: 0 2px;
 }
 
+
+/* ---------- 32. Sayfa kökü ---------- */
 html.modern-budget #bankImportPreviewModal .entry-modal-nav-button {
   min-height: 44px !important;
   max-height: 44px !important;
@@ -1036,6 +1824,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   display: none !important;
 }
 
+
+/* ---------- 33. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #bankImportPreviewModal .bank-import-preview-modal-nav {
     top: -20px;
@@ -1044,6 +1834,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   }
 }
 
+
+/* ---------- 34. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bankImportPreviewModal .bank-import-preview-modal-nav {
     grid-template-columns: 88px minmax(0, 1fr) 88px;
@@ -1067,6 +1859,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   }
 }
 
+
+/* ---------- 35. Bankimportpreviewmodal  (#bankImportPreviewModal .bank-import-pre) ---------- */
 /* v335 - Banka önizleme işlem kartlarının modal yüksekliğine sıkışıp kırpılmasını engelle. */
 #bankImportPreviewModal .bank-import-preview-list {
   flex: 1 1 auto !important;
@@ -1149,7 +1943,7 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   font-weight: 800 !important;
 }
 
-#bankImportPreviewModal .bank-import-edit-grid input:not([type="checkbox"]):not([type="radio"]),
+#bankImportPreviewModal .bank-import-edit-grid input:not([type='checkbox']):not([type='radio']),
 #bankImportPreviewModal .bank-import-edit-grid select,
 #bankImportPreviewModal .transaction-follow-options input,
 #bankImportPreviewModal .transaction-follow-options select {
@@ -1188,7 +1982,7 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   background: var(--surface-soft) !important;
 }
 
-#bankImportPreviewModal .new-transaction-follow .transaction-follow-toggle input[type="checkbox"] {
+#bankImportPreviewModal .new-transaction-follow .transaction-follow-toggle input[type='checkbox'] {
   width: 20px !important;
   height: 20px !important;
   margin: 0 !important;
@@ -1213,14 +2007,17 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   padding-left: 0 !important;
 }
 
+
+/* ---------- 36. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #bankImportPreviewModal .bank-import-edit-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
-@media (max-width: 640px) {
 
+/* ---------- 37. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
+@media (max-width: 640px) {
   #bankImportPreviewModal .bank-import-check {
     margin-top: 26px !important;
   }
@@ -1235,6 +2032,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   }
 }
 
+
+/* ---------- 38. Bankimportpreviewmodal  (#bankImportPreviewModal .bank-import-edi) ---------- */
 /* v337 - Kart hareketi onizleme kartlarini yeni kayit olustur formuna benzet. */
 #bankImportPreviewModal .bank-import-edit-item {
   display: grid !important;
@@ -1289,7 +2088,7 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   margin: 0 !important;
 }
 
-#bankImportPreviewModal .bank-import-entry-row input:not([type="checkbox"]):not([type="radio"]),
+#bankImportPreviewModal .bank-import-entry-row input:not([type='checkbox']):not([type='radio']),
 #bankImportPreviewModal .bank-import-entry-row select,
 #bankImportPreviewModal .bank-import-entry-row textarea {
   width: 100% !important;
@@ -1329,7 +2128,7 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   color: var(--text) !important;
 }
 
-#bankImportPreviewModal .bank-import-entry-row .transaction-follow-toggle input[type="checkbox"] {
+#bankImportPreviewModal .bank-import-entry-row .transaction-follow-toggle input[type='checkbox'] {
   width: 20px !important;
   height: 20px !important;
   margin: 0 !important;
@@ -1360,6 +2159,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   padding-left: 0 !important;
 }
 
+
+/* ---------- 39. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   #bankImportPreviewModal .bank-import-entry-payment-row {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1370,6 +2171,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   }
 }
 
+
+/* ---------- 40. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bankImportPreviewModal .bank-import-edit-item {
     grid-template-columns: 24px minmax(0, 1fr) !important;
@@ -1391,6 +2194,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   }
 }
 
+
+/* ---------- 41. Bankimportpreviewmodal  (#bankImportPreviewModal .bank-import-ent) ---------- */
 /* v339 - Banka hareketi onay kartlarini gelir/gider ekle alanlarindaki secim yapisina yaklastir. */
 #bankImportPreviewModal .bank-import-entry-choice-row {
   grid-template-columns: minmax(0, 1fr) !important;
@@ -1509,6 +2314,8 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
   display: none !important;
 }
 
+
+/* ---------- 42. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bankImportPreviewModal .bank-import-option-deck .entry-option-toggles,
   #bankImportPreviewModal .bank-import-option-details .transaction-follow-options,
@@ -1518,29 +2325,46 @@ html.modern-budget #bankImportPreviewModal #bankImportPreviewConfirmButton {
 }
 
 /* v341 - Koyu modda taksit ve borç/alacak ödeme seçeneklerini diğer seçim kutularıyla aynı palete getir. */
-html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .transaction-installment-toggle,
-html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .entry-debt-payment-toggle {
+html.modern-budget[data-theme='dark']
+  #entryModal
+  .entry-option-toggles
+  .transaction-installment-toggle,
+html.modern-budget[data-theme='dark'] #entryModal .entry-option-toggles .entry-debt-payment-toggle {
   border-color: var(--border) !important;
   background: rgba(120, 150, 145, 0.09) !important;
   color: var(--muted) !important;
 }
 
-html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .transaction-installment-toggle span,
-html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .entry-debt-payment-toggle span {
+html.modern-budget[data-theme='dark']
+  #entryModal
+  .entry-option-toggles
+  .transaction-installment-toggle
+  span,
+html.modern-budget[data-theme='dark']
+  #entryModal
+  .entry-option-toggles
+  .entry-debt-payment-toggle
+  span {
   color: var(--muted) !important;
 }
 
+
+/* ---------- 43. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 /* v343 - Masaüstünde gerçek açılır/daralır yan menü; içerik genişliği korunur. */
 @media (min-width: 981px) {
   html.modern-budget body #appShell.app-shell > #sidebar.sidebar {
-    transition: width 220ms ease, max-width 220ms ease !important;
+    transition:
+      width 220ms ease,
+      max-width 220ms ease !important;
   }
 
   html.modern-budget body #appShell.app-shell:not([hidden]) > .workspace {
     margin-left: 66px !important;
     width: calc(100% - 66px) !important;
     max-width: none !important;
-    transition: margin-left 220ms ease, width 220ms ease !important;
+    transition:
+      margin-left 220ms ease,
+      width 220ms ease !important;
   }
 
   html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) > .workspace {
@@ -1643,15 +2467,43 @@ html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .entry-d
     box-sizing: border-box !important;
   }
 
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) > .workspace > .shell-toolbar,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    > .workspace
+    > .shell-toolbar,
   html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) > .workspace > .topbar,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) > .workspace > .view-section,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) > .workspace > .view-section.active,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    > .workspace
+    > .view-section,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    > .workspace
+    > .view-section.active,
   html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) #homeView,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) #homeView > .modern-overview,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) #homeView .month-balance,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) #homeView .shell-recent,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) #homeView .summary-stack {
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    #homeView
+    > .modern-overview,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    #homeView
+    .month-balance,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    #homeView
+    .shell-recent,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    #homeView
+    .summary-stack {
     width: 100% !important;
     max-width: none !important;
     margin-left: 0 !important;
@@ -1747,6 +2599,8 @@ html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .entry-d
   }
 }
 
+
+/* ---------- 44. Kabuk araç çubuğu eylemler  (.shell-toolbar-actions) ---------- */
 /* v351 - Üst araç çubuğunda bağlamsal yenile + ekle butonları ve yalnız ana sayfada tarih filtresi. */
 .shell-toolbar-actions {
   display: inline-flex;
@@ -1764,10 +2618,16 @@ html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .entry-d
   animation: shell-refresh-spin 850ms linear infinite;
 }
 
+
+/* ---------- 45. Animasyon: shell-refresh-spin ---------- */
 @keyframes shell-refresh-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
+
+/* ---------- 46. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html.modern-budget .shell-toolbar-actions {
     grid-column: 3;
@@ -1780,6 +2640,8 @@ html.modern-budget[data-theme="dark"] #entryModal .entry-option-toggles .entry-d
   }
 }
 
+
+/* ---------- 47. Asseteditmodal  (#assetEditModal .asset-entry-modal-card) ---------- */
 /* v353 - Birikim ekleme penceresini gelir/gider ekleme modalinin ust buton yapisina benzet. */
 #assetEditModal .asset-entry-modal-card {
   position: relative;
@@ -1869,6 +2731,8 @@ html.modern-budget #assetEditModal .entry-modal-save:active {
   margin-bottom: 4px;
 }
 
+
+/* ---------- 48. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #assetEditModal .asset-entry-modal-nav {
     top: -20px;
@@ -1877,6 +2741,8 @@ html.modern-budget #assetEditModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 49. Uyarlama: genişliği en fazla 480px olan ekranlar ---------- */
 @media (max-width: 480px) {
   #assetEditModal .asset-entry-modal-nav {
     grid-template-columns: minmax(76px, 1fr) minmax(0, auto) minmax(76px, 1fr);
@@ -1895,6 +2761,8 @@ html.modern-budget #assetEditModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 50. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 @media (max-width: 420px) {
   #assetEditModal .asset-entry-modal-nav {
     grid-template-columns: 100px minmax(0, 1fr) 100px;
@@ -1918,6 +2786,8 @@ html.modern-budget #assetEditModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 51. Asseteditmodal  (#assetEditModal .asset-entry-form) ---------- */
 /* v354 - Birikim modal basligini ortala, butonlari kenarlara yasla ve alanlari tek sutunda diz. */
 #assetEditModal .asset-entry-form {
   display: grid !important;
@@ -1963,6 +2833,8 @@ html.modern-budget #assetEditModal .entry-modal-save:active {
   display: none !important;
 }
 
+
+/* ---------- 52. Uyarlama: genişliği en fazla 480px olan ekranlar ---------- */
 @media (max-width: 480px) {
   #assetEditModal .asset-entry-modal-nav {
     grid-template-columns: 94px minmax(0, 1fr) 94px !important;
@@ -1973,6 +2845,8 @@ html.modern-budget #assetEditModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 53. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 /* v355 - Telefon gorunumunde Birikim ekle modalindeki yatay kayma ve tasma sorunlarini duzelt. */
 @media (max-width: 768px) {
   #assetEditModal .modal-card {
@@ -1994,6 +2868,8 @@ html.modern-budget #assetEditModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 54. Uyarlama: genişliği en fazla 480px olan ekranlar ---------- */
 @media (max-width: 480px) {
   #assetEditModal .modal-card {
     width: calc(100vw - 20px) !important;
@@ -2086,10 +2962,26 @@ html.modern-budget .unified-modal-nav-button {
   -webkit-backdrop-filter: blur(14px);
 }
 
-.unified-modal-cancel { grid-column: 1; justify-self: start; }
-.unified-modal-action { grid-column: 3; justify-self: end; }
-.unified-modal-nav-spacer { grid-column: 3; width: 104px; height: 1px; }
 
+/* ---------- 55. Unified pencere cancel  (.unified-modal-cancel) ---------- */
+.unified-modal-cancel {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.unified-modal-action {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.unified-modal-nav-spacer {
+  grid-column: 3;
+  width: 104px;
+  height: 1px;
+}
+
+
+/* ---------- 56. Sayfa kökü ---------- */
 html.modern-budget .unified-modal-nav-button:hover,
 html.modern-budget .unified-modal-nav-button:focus-visible {
   border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke)) !important;
@@ -2112,6 +3004,8 @@ html.modern-budget .unified-modal-danger {
   display: none !important;
 }
 
+
+/* ---------- 57. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .unified-modal-nav {
     grid-template-columns: 92px minmax(0, 1fr) 92px;
@@ -2131,10 +3025,16 @@ html.modern-budget .unified-modal-danger {
     font-size: 13px !important;
   }
 
-  .unified-modal-nav-spacer { width: 88px; }
-  .unified-modal-title { font-size: 16px !important; }
+  .unified-modal-nav-spacer {
+    width: 88px;
+  }
+  .unified-modal-title {
+    font-size: 16px !important;
+  }
 }
 
+
+/* ---------- 58. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 @media (max-width: 420px) {
   .unified-modal-nav {
     grid-template-columns: 82px minmax(0, 1fr) 82px;
@@ -2153,10 +3053,16 @@ html.modern-budget .unified-modal-danger {
     font-size: 12.5px !important;
   }
 
-  .unified-modal-nav-spacer { width: 80px; }
-  .unified-modal-title { font-size: 15px !important; }
+  .unified-modal-nav-spacer {
+    width: 80px;
+  }
+  .unified-modal-title {
+    font-size: 15px !important;
+  }
 }
 
+
+/* ---------- 59. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 /* v357 - Telefonda Birikimlerim ve Kartlar/Hesaplar özet kartlarını üç satır halinde göster. */
 @media (max-width: 768px) {
   html.modern-budget #assetsView .stats-grid,
@@ -2173,6 +3079,8 @@ html.modern-budget .unified-modal-danger {
   }
 }
 
+
+/* ---------- 60. Unified pencere gezinme eylemler  (.unified-modal-nav-actions) ---------- */
 /* v359 - Borç/alacak düzenleme modalında Tahsil Et / Ödeme Yap, Güncelle'nin yanında görünür. */
 .unified-modal-nav-actions {
   grid-column: 3;
@@ -2213,6 +3121,8 @@ html.modern-budget .unified-modal-secondary-action:focus-visible {
   filter: brightness(1.04);
 }
 
+
+/* ---------- 61. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .unified-modal-nav.has-secondary-action {
     grid-template-columns: 88px minmax(0, 1fr) auto;
@@ -2226,7 +3136,10 @@ html.modern-budget .unified-modal-secondary-action:focus-visible {
     gap: 5px;
   }
 
-  html.modern-budget .unified-modal-nav.has-secondary-action .unified-modal-nav-actions .unified-modal-nav-button {
+  html.modern-budget
+    .unified-modal-nav.has-secondary-action
+    .unified-modal-nav-actions
+    .unified-modal-nav-button {
     width: 76px !important;
     min-width: 76px !important;
     max-width: 76px !important;
@@ -2235,6 +3148,8 @@ html.modern-budget .unified-modal-secondary-action:focus-visible {
   }
 }
 
+
+/* ---------- 62. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 @media (max-width: 420px) {
   .unified-modal-nav.has-secondary-action {
     grid-template-columns: 76px minmax(0, 1fr) auto;
@@ -2245,7 +3160,10 @@ html.modern-budget .unified-modal-secondary-action:focus-visible {
     font-size: 14px !important;
   }
 
-  html.modern-budget .unified-modal-nav.has-secondary-action .unified-modal-nav-actions .unified-modal-nav-button {
+  html.modern-budget
+    .unified-modal-nav.has-secondary-action
+    .unified-modal-nav-actions
+    .unified-modal-nav-button {
     width: 70px !important;
     min-width: 70px !important;
     max-width: 70px !important;
@@ -2258,6 +3176,8 @@ html.modern-budget .unified-modal-secondary-action:focus-visible {
   display: none !important;
 }
 
+
+/* ---------- 63. Uyarlama: genişliği en az 769px olan ekranlar ---------- */
 /* v366 - Masaüstünde BES özet kartlarını 2x2 düzenle. */
 @media (min-width: 769px) {
   html.modern-budget #besView .stats-grid {
@@ -2271,6 +3191,8 @@ html.modern-budget .unified-modal-secondary-action:focus-visible {
   color: var(--accent);
 }
 
+
+/* ---------- 64. Historysearchmodal  (#historySearchModal .history-search-moda) ---------- */
 #historySearchModal .history-search-modal-card {
   position: relative;
 }
@@ -2384,6 +3306,8 @@ html.modern-budget #historySearchModal .entry-modal-save:active {
   margin-top: 4px;
 }
 
+
+/* ---------- 65. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #historySearchModal .history-search-modal-nav {
     top: -20px;
@@ -2392,6 +3316,8 @@ html.modern-budget #historySearchModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 66. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #historySearchModal .history-search-grid {
     grid-template-columns: 1fr;
@@ -2402,6 +3328,8 @@ html.modern-budget #historySearchModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 67. Uyarlama: genişliği en fazla 480px olan ekranlar ---------- */
 @media (max-width: 480px) {
   #historySearchModal .history-search-modal-nav {
     grid-template-columns: minmax(76px, 1fr) minmax(0, auto) minmax(76px, 1fr);
@@ -2421,6 +3349,8 @@ html.modern-budget #historySearchModal .entry-modal-save:active {
   }
 }
 
+
+/* ---------- 68. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 @media (max-width: 420px) {
   #historySearchModal .history-search-modal-nav {
     grid-template-columns: 100px minmax(0, 1fr) 100px;
@@ -2455,7 +3385,7 @@ html.modern-budget .shell-toolbar {
 }
 
 html.modern-budget .shell-toolbar::before {
-  content: "" !important;
+  content: '' !important;
   position: absolute !important;
   left: -12px !important;
   right: -12px !important;
@@ -2469,7 +3399,9 @@ html.modern-budget .shell-toolbar::before {
   pointer-events: none !important;
 }
 
-@media(max-width:980px) {
+
+/* ---------- 69. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
+@media (max-width: 980px) {
   html.modern-budget .shell-toolbar {
     top: 0 !important;
     margin-bottom: 6px !important;
@@ -2482,7 +3414,9 @@ html.modern-budget .shell-toolbar::before {
   }
 }
 
-@media(min-width:981px) {
+
+/* ---------- 70. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
+@media (min-width: 981px) {
   html.modern-budget .shell-toolbar {
     top: 0 !important;
     padding-top: 10px !important;
@@ -2497,7 +3431,6 @@ html.modern-budget .shell-toolbar::before {
 
 /* v378 - Masaustu ust ikon cubugunu da sayfa kaydirilirken sabit tut. */
 @media (min-width: 981px) {
-
   html.modern-budget .shell-toolbar {
     position: sticky !important;
     top: 0 !important;
@@ -2547,8 +3480,12 @@ html.modern-budget .shell-toolbar::before {
   }
 
   html.modern-budget body #appShell.app-shell > .workspace > .shell-toolbar::before,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .shell-toolbar::before {
-    content: "" !important;
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded
+    > .workspace
+    > .shell-toolbar::before {
+    content: '' !important;
     position: absolute !important;
     left: -32px !important;
     right: -32px !important;
@@ -2563,6 +3500,8 @@ html.modern-budget .shell-toolbar::before {
   }
 }
 
+
+/* ---------- 71. Sayfa kökü ---------- */
 /* v381 - Ust arac cubugunu güvenli sticky yap.
    v380'deki overflow-x: clip, sticky davranisini bozuyordu.
    Bu override ile app-shell/workspace eksen tasmalari sticky'yi engellemeyecek,
@@ -2596,6 +3535,8 @@ html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .she
   content: none !important;
 }
 
+
+/* ---------- 72. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget body #appShell.app-shell > .workspace > .shell-toolbar,
   html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .shell-toolbar {
@@ -2603,6 +3544,8 @@ html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .she
   }
 }
 
+
+/* ---------- 73. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html.modern-budget body #appShell.app-shell > .workspace,
   html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace {
@@ -2627,7 +3570,11 @@ html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .she
 
 @media (min-width: 981px) {
   html.modern-budget body #appShell.app-shell > .workspace > .shell-toolbar.is-desktop-fixed,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .shell-toolbar.is-desktop-fixed {
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded
+    > .workspace
+    > .shell-toolbar.is-desktop-fixed {
     position: fixed !important;
     top: var(--shell-toolbar-fixed-top, 0px) !important;
     left: var(--shell-toolbar-fixed-left, 0px) !important;
@@ -2644,8 +3591,16 @@ html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .she
     isolation: isolate !important;
   }
 
-  html.modern-budget body #appShell.app-shell > .workspace > .shell-toolbar.is-desktop-fixed::before,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .shell-toolbar.is-desktop-fixed::before {
+  html.modern-budget
+    body
+    #appShell.app-shell
+    > .workspace
+    > .shell-toolbar.is-desktop-fixed::before,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded
+    > .workspace
+    > .shell-toolbar.is-desktop-fixed::before {
     content: none !important;
   }
 
@@ -2660,6 +3615,8 @@ html.modern-budget body #appShell.app-shell.sidebar-expanded > .workspace > .she
   }
 }
 
+
+/* ---------- 74. Sayfa kökü ---------- */
 /* v391 - Çoklu kayıt penceresinde üst buton çubuğu sabit, yalnız içerik kaydırılır. */
 html.modern-budget #bulkEntryModal .bulk-entry-modal {
   display: flex !important;
@@ -2697,6 +3654,8 @@ html.modern-budget #bulkEntryModal .bulk-entry-modal-scroll::-webkit-scrollbar-t
   border-radius: 999px;
 }
 
+
+/* ---------- 75. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #bulkEntryModal .bulk-entry-modal {
     max-height: calc(100dvh - 12px) !important;
@@ -2740,6 +3699,8 @@ html.modern-budget #bankImportModal .bank-upload-nav-trigger {
   font-weight: 650;
 }
 
+
+/* ---------- 76. Sayfa kökü ---------- */
 html.modern-budget #bankImportModal #closeBankImportModalButton {
   min-width: 86px !important;
 }
@@ -2768,6 +3729,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton:active {
   transform: translateY(1px);
 }
 
+
+/* ---------- 77. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #bankImportModal .bank-import-modal-nav {
     gap: 8px !important;
@@ -2803,6 +3766,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton:active {
   }
 }
 
+
+/* ---------- 78. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   #bankImportModal .bank-upload-nav-trigger .bank-upload-label {
     display: none !important;
@@ -2826,6 +3791,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton:active {
   }
 }
 
+
+/* ---------- 79. Bankimportmodal  (#bankImportModal .bank-import-modal-nav) ---------- */
 /* v393 - Banka hareketi içe aktarma üst bar düzeltmesi */
 #bankImportModal .bank-import-modal-nav {
   display: flex !important;
@@ -2865,6 +3832,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton:active {
   flex: 0 0 auto !important;
 }
 
+
+/* ---------- 80. Sayfa kökü ---------- */
 html.modern-budget #bankImportModal .bank-import-modal-nav-actions > * {
   flex: 0 0 auto !important;
 }
@@ -2913,6 +3882,8 @@ html.modern-budget #bankImportModal #bankImportLocalButton {
   font-size: 13px !important;
 }
 
+
+/* ---------- 81. Uyarlama: genişliği en fazla 700px olan ekranlar ---------- */
 @media (max-width: 700px) {
   #bankImportModal .bank-import-modal-nav {
     gap: 6px !important;
@@ -2960,160 +3931,172 @@ html.modern-budget #bankImportModal #bankImportLocalButton {
 
 /* v395 - Kart hareketleri içe aktarma: solda İptal, sağda üç nokta menüsü. */
 #bankImportModal .bank-import-menu-nav {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:12px !important;
-  overflow:visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  overflow: visible !important;
 }
 
 #bankImportModal .bank-import-menu-wrap {
-  position:relative !important;
-  flex:0 0 auto !important;
-  margin-left:auto !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
 }
 
 html.modern-budget #bankImportModal #closeBankImportModalButton {
-  margin-left:0 !important;
-  margin-right:auto !important;
-  width:auto !important;
-  min-width:82px !important;
-  max-width:none !important;
-  height:42px !important;
-  min-height:42px !important;
-  max-height:42px !important;
-  padding:0 16px !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  width: auto !important;
+  min-width: 82px !important;
+  max-width: none !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 16px !important;
 }
 
 html.modern-budget #bankImportModal .bank-import-menu-button {
-  width:48px !important;
-  min-width:48px !important;
-  max-width:48px !important;
-  padding:0 !important;
-  font-size:20px !important;
-  letter-spacing:2px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  padding: 0 !important;
+  font-size: 20px !important;
+  letter-spacing: 2px !important;
 }
 
+
+/* ---------- 82. Bankimportmodal  (#bankImportModal .bank-import-menu-butto) ---------- */
 #bankImportModal .bank-import-menu-button > span {
-  transform:translateY(-2px);
+  transform: translateY(-2px);
 }
 
 #bankImportModal .bank-import-menu {
-  position:absolute !important;
-  top:calc(100% + 10px) !important;
-  right:0 !important;
-  left:auto !important;
-  z-index:80 !important;
-  width:min(260px, calc(100vw - 40px)) !important;
-  padding:10px !important;
-  border:1px solid color-mix(in srgb, var(--stroke) 84%, transparent) !important;
-  border-radius:18px !important;
-  background:color-mix(in srgb, var(--surface) 97%, white 3%) !important;
-  box-shadow:0 18px 40px rgba(18,45,45,.18) !important;
-  backdrop-filter:blur(16px) !important;
-  -webkit-backdrop-filter:blur(16px) !important;
-  display:grid !important;
-  gap:6px !important;
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 80 !important;
+  width: min(260px, calc(100vw - 40px)) !important;
+  padding: 10px !important;
+  border: 1px solid color-mix(in srgb, var(--stroke) 84%, transparent) !important;
+  border-radius: 18px !important;
+  background: color-mix(in srgb, var(--surface) 97%, white 3%) !important;
+  box-shadow: 0 18px 40px rgba(18, 45, 45, 0.18) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  display: grid !important;
+  gap: 6px !important;
 }
 
-#bankImportModal .bank-import-menu[hidden] { display:none !important; }
+#bankImportModal .bank-import-menu[hidden] {
+  display: none !important;
+}
 
 #bankImportModal .bank-import-menu-item {
-  width:100% !important;
-  min-height:50px !important;
-  margin:0 !important;
-  padding:0 14px !important;
-  border:1px solid transparent !important;
-  border-radius:14px !important;
-  background:transparent !important;
-  color:var(--text) !important;
-  display:flex !important;
-  align-items:center !important;
-  gap:12px !important;
-  text-align:left !important;
-  font-size:14px !important;
-  font-weight:700 !important;
-  cursor:pointer !important;
-  transition:background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease !important;
+  width: 100% !important;
+  min-height: 50px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease !important;
 }
 
 #bankImportModal .bank-import-menu-item + .bank-import-menu-item {
-  margin-top:2px !important;
+  margin-top: 2px !important;
 }
 
 #bankImportModal .bank-import-menu-item:hover,
 #bankImportModal .bank-import-menu-item:focus-visible {
-  background:color-mix(in srgb, var(--accent-soft) 82%, white 18%) !important;
-  border-color:color-mix(in srgb, var(--accent) 16%, transparent) !important;
-  color:var(--accent) !important;
-  outline:none !important;
-  transform:translateY(-1px) !important;
+  background: color-mix(in srgb, var(--accent-soft) 82%, white 18%) !important;
+  border-color: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+  color: var(--accent) !important;
+  outline: none !important;
+  transform: translateY(-1px) !important;
 }
 
 #bankImportModal .bank-import-menu-item svg,
 #bankImportModal .bank-import-menu-item-icon {
-  width:20px !important;
-  height:20px !important;
-  flex:0 0 20px !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  color:var(--accent) !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--accent) !important;
 }
 
 #bankImportModal .bank-import-menu-item svg {
-  padding:0 !important;
+  padding: 0 !important;
 }
 
 #bankImportModal .bank-import-menu-item-icon {
-  font-size:20px !important;
-  line-height:1 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
 }
 
 #bankImportModal .bank-import-menu-ai {
-  color:#7a5700 !important;
+  color: #7a5700 !important;
 }
 
 #bankImportModal .bank-import-menu-ai:hover,
 #bankImportModal .bank-import-menu-ai:focus-visible {
-  background:rgba(246,195,57,.18) !important;
-  border-color:rgba(214,158,10,.22) !important;
-  color:#6a4b00 !important;
+  background: rgba(246, 195, 57, 0.18) !important;
+  border-color: rgba(214, 158, 10, 0.22) !important;
+  color: #6a4b00 !important;
 }
 
-@media (max-width:640px) {
+
+/* ---------- 83. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
+@media (max-width: 640px) {
   #bankImportModal .bank-import-menu-nav {
-    padding-left:10px !important;
-    padding-right:10px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
 
   html.modern-budget #bankImportModal #closeBankImportModalButton {
-    min-width:74px !important;
-    height:40px !important;
-    min-height:40px !important;
-    max-height:40px !important;
-    padding:0 14px !important;
-    font-size:13px !important;
+    min-width: 74px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
   }
 
   html.modern-budget #bankImportModal .bank-import-menu-button {
-    width:44px !important;
-    min-width:44px !important;
-    max-width:44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
   }
 
   #bankImportModal .bank-import-menu {
-    width:min(240px, calc(100vw - 28px)) !important;
-    padding:8px !important;
+    width: min(240px, calc(100vw - 28px)) !important;
+    padding: 8px !important;
   }
 
   #bankImportModal .bank-import-menu-item {
-    min-height:46px !important;
-    padding:0 12px !important;
-    font-size:13px !important;
+    min-height: 46px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
   }
 }
 
+
+/* ---------- 84. Bankimportmodal  (#bankImportModal .bank-import-menu-item) ---------- */
 /* v397 - Banka içe aktarma menüsündeki tüm seçenekler ikonlu ve tamamen sade görünümde. */
 #bankImportModal .bank-import-menu-item,
 #bankImportModal .bank-import-menu-item.bank-import-menu-ai,
@@ -3135,10 +4118,10 @@ html.modern-budget #bankImportModal .bank-import-menu-button {
 }
 
 #bankImportModal .bank-import-menu-item svg {
-  width:20px !important;
-  height:20px !important;
-  flex:0 0 20px !important;
-  color:var(--accent) !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  color: var(--accent) !important;
 }
 
 /* v397 - Banka içe aktarma açılır menüsündeki seçenekler her zaman sade, ikonlu ve tek tip görünür. */
@@ -3179,12 +4162,12 @@ html.modern-budget #bankImportModal .bank-import-menu-button {
 /* v397.1 - Önceki dolu buton stillerini ez ve tüm seçenekleri ikonlu sade menü öğesine çevir. */
 html.modern-budget #bankImportModal #bankImportLocalButton,
 html.modern-budget #bankImportModal #bankImportAddButton,
-html.modern-budget[data-theme="dark"] #bankImportModal #bankImportLocalButton,
-html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton,
-html:not([data-theme="dark"]) #bankImportLocalButton,
-body:not([data-theme="dark"]) #bankImportLocalButton,
-html[data-theme="dark"] #bankImportLocalButton,
-body[data-theme="dark"] #bankImportLocalButton {
+html.modern-budget[data-theme='dark'] #bankImportModal #bankImportLocalButton,
+html.modern-budget[data-theme='dark'] #bankImportModal #bankImportAddButton,
+html:not([data-theme='dark']) #bankImportLocalButton,
+body:not([data-theme='dark']) #bankImportLocalButton,
+html[data-theme='dark'] #bankImportLocalButton,
+body[data-theme='dark'] #bankImportLocalButton {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -3197,10 +4180,10 @@ html.modern-budget #bankImportModal #bankImportLocalButton:hover,
 html.modern-budget #bankImportModal #bankImportAddButton:hover,
 html.modern-budget #bankImportModal #bankImportLocalButton:focus-visible,
 html.modern-budget #bankImportModal #bankImportAddButton:focus-visible,
-html.modern-budget[data-theme="dark"] #bankImportModal #bankImportLocalButton:hover,
-html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton:hover,
-html.modern-budget[data-theme="dark"] #bankImportModal #bankImportLocalButton:focus-visible,
-html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton:focus-visible {
+html.modern-budget[data-theme='dark'] #bankImportModal #bankImportLocalButton:hover,
+html.modern-budget[data-theme='dark'] #bankImportModal #bankImportAddButton:hover,
+html.modern-budget[data-theme='dark'] #bankImportModal #bankImportLocalButton:focus-visible,
+html.modern-budget[data-theme='dark'] #bankImportModal #bankImportAddButton:focus-visible {
   background: var(--accent-soft) !important;
   background-color: var(--accent-soft) !important;
   background-image: none !important;
@@ -3227,71 +4210,73 @@ html.modern-budget[data-theme="dark"] #bankImportModal #bankImportAddButton:focu
 
 /* v399 - Kart hareketleri açılır menüsü daraltıldı; sağ/sol boşluklar azaltıldı ve üç nokta butonu İptal ile aynı kapsül stile getirildi. */
 html.modern-budget #bankImportModal .bank-import-menu-button {
-  width:auto !important;
-  min-width:82px !important;
-  max-width:none !important;
-  height:42px !important;
-  min-height:42px !important;
-  max-height:42px !important;
-  padding:0 16px !important;
-  border:1px solid color-mix(in srgb, var(--stroke) 72%, transparent) !important;
-  border-radius:999px !important;
-  background:color-mix(in srgb, var(--surface) 82%, transparent) !important;
-  box-shadow:0 4px 16px rgba(15, 40, 40, 0.06) !important;
-  color:var(--accent) !important;
-  font-size:18px !important;
-  font-weight:650 !important;
-  letter-spacing:4px !important;
-  line-height:1 !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
+  width: auto !important;
+  min-width: 82px !important;
+  max-width: none !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 16px !important;
+  border: 1px solid color-mix(in srgb, var(--stroke) 72%, transparent) !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+  box-shadow: 0 4px 16px rgba(15, 40, 40, 0.06) !important;
+  color: var(--accent) !important;
+  font-size: 18px !important;
+  font-weight: 650 !important;
+  letter-spacing: 4px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 #bankImportModal .bank-import-menu-button > span {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  width:auto !important;
-  transform:translateY(-1px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  transform: translateY(-1px) !important;
 }
 
 #bankImportModal .bank-import-menu {
-  width:fit-content !important;
-  min-width:0 !important;
-  max-width:calc(100vw - 24px) !important;
-  padding:8px 0 !important;
-  gap:0 !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 24px) !important;
+  padding: 8px 0 !important;
+  gap: 0 !important;
 }
 
 #bankImportModal .bank-import-menu-item {
-  min-height:48px !important;
-  padding:0 18px !important;
+  min-height: 48px !important;
+  padding: 0 18px !important;
 }
 
 #bankImportModal .bank-import-menu-item + .bank-import-menu-item {
-  margin-top:0 !important;
+  margin-top: 0 !important;
 }
 
-@media (max-width:640px) {
+
+/* ---------- 85. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
+@media (max-width: 640px) {
   html.modern-budget #bankImportModal .bank-import-menu-button {
-    min-width:74px !important;
-    height:40px !important;
-    min-height:40px !important;
-    max-height:40px !important;
-    padding:0 14px !important;
-    font-size:16px !important;
-    letter-spacing:3px !important;
+    min-width: 74px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding: 0 14px !important;
+    font-size: 16px !important;
+    letter-spacing: 3px !important;
   }
 
   #bankImportModal .bank-import-menu {
-    max-width:calc(100vw - 20px) !important;
-    padding:6px 0 !important;
+    max-width: calc(100vw - 20px) !important;
+    padding: 6px 0 !important;
   }
 
   #bankImportModal .bank-import-menu-item {
-    min-height:44px !important;
-    padding:0 16px !important;
+    min-height: 44px !important;
+    padding: 0 16px !important;
   }
 }
 
@@ -3302,6 +4287,8 @@ html.modern-budget .shell-summary-filter.is-active {
   color: var(--accent) !important;
 }
 
+
+/* ---------- 86. Summarydatefiltermodal  (#summaryDateFilterModal .summary-date-fi) ---------- */
 #summaryDateFilterModal .summary-date-filter-modal-card {
   width: min(680px, calc(100% - 28px)) !important;
   max-width: 680px !important;
@@ -3432,6 +4419,8 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   min-height: 48px !important;
 }
 
+
+/* ---------- 87. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #summaryDateFilterModal .summary-date-filter-modal-nav {
     top: -20px !important;
@@ -3440,8 +4429,9 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   }
 }
 
-@media (max-width: 640px) {
 
+/* ---------- 88. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
+@media (max-width: 640px) {
   #summaryDateFilterModal .summary-date-filter-modal-nav {
     margin: -12px -12px 16px !important;
     gap: 8px !important;
@@ -3470,6 +4460,8 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   }
 }
 
+
+/* ---------- 89. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 @media (max-width: 420px) {
   #summaryDateFilterModal .summary-date-filter-modal-nav {
     padding-left: 8px !important;
@@ -3501,6 +4493,8 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   display: none !important;
 }
 
+
+/* ---------- 90. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #summaryDateFilterModal .summary-date-filter-modal-card {
     width: calc(100% - 18px) !important;
@@ -3522,6 +4516,8 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   }
 }
 
+
+/* ---------- 91. Summarydatefiltermodal  (#summaryDateFilterModal .summary-date-fi) ---------- */
 /* v404 - Tarih filtresi penceresine biraz daha ferah üst/alt boşluk ve boyut. */
 #summaryDateFilterModal .summary-date-filter-modal-card {
   width: min(720px, calc(100% - 28px)) !important;
@@ -3538,6 +4534,8 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   gap: 18px !important;
 }
 
+
+/* ---------- 92. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #summaryDateFilterModal .summary-date-filter-modal-nav {
     margin: 0 -20px 22px !important;
@@ -3545,6 +4543,8 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   }
 }
 
+
+/* ---------- 93. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #summaryDateFilterModal .summary-date-filter-modal-card {
     width: calc(100% - 16px) !important;
@@ -3581,12 +4581,16 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
   }
 }
 
+
+/* ---------- 94. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 @media (max-width: 420px) {
   #summaryDateFilterModal .summary-date-filter-modal-nav {
     grid-template-columns: minmax(0, 1fr) 72px !important;
   }
 }
 
+
+/* ---------- 95. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 /* v406 - Mobil Özet kartlarını tek sütunda Tasarruf > Toplam Gelir > Toplam Gider sırasına getir. */
 @media (max-width: 980px) {
   html.modern-budget #summaryView .stats-grid {
@@ -3596,9 +4600,15 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
     width: 100% !important;
   }
 
-  html.modern-budget #summaryView .stats-grid > .summary-stat-savings { order: 1 !important; }
-  html.modern-budget #summaryView .stats-grid > .summary-stat-income { order: 2 !important; }
-  html.modern-budget #summaryView .stats-grid > .summary-stat-expense { order: 3 !important; }
+  html.modern-budget #summaryView .stats-grid > .summary-stat-savings {
+    order: 1 !important;
+  }
+  html.modern-budget #summaryView .stats-grid > .summary-stat-income {
+    order: 2 !important;
+  }
+  html.modern-budget #summaryView .stats-grid > .summary-stat-expense {
+    order: 3 !important;
+  }
 
   html.modern-budget #summaryView .stats-grid > .stat-card {
     width: 100% !important;
@@ -3607,8 +4617,8 @@ html.modern-budget #summaryDateFilterModal .entry-modal-save:disabled {
 }
 
 /* v438 - Ayarlar ve alt sayfalarinda yardimci katmanlari gizle. */
-html.modern-budget[data-active-view="settingsView"] .mobile-dock,
-html.modern-budget[data-active-view="settingsView"] .budget-assistant-launcher,
-html.modern-budget[data-active-view="settingsView"] .budget-assistant-panel {
+html.modern-budget[data-active-view='settingsView'] .mobile-dock,
+html.modern-budget[data-active-view='settingsView'] .budget-assistant-launcher,
+html.modern-budget[data-active-view='settingsView'] .budget-assistant-panel {
   display: none !important;
 }

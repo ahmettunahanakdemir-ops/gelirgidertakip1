@@ -1,3 +1,26 @@
+/* ============================================================================
+   Akış Bütçe — Borçlar alacaklar
+   ----------------------------------------------------------------------------
+   Bu dosya borçlar alacaklar ile ilgili görünüm (stil) kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Borç görünüm stack  (.debt-view-stack)
+     2. Kayıt taksit ayarlar  (.entry-installment-settings)
+     3. Entrymodal  (#entryModal .entry-form)
+     4. Kayıt seçenek ayrıntılar  (.entry-option-details)
+     5. Uyarlama: genişliği en fazla 640px olan ekranlar
+     6. Scheduled taksit bölüm  (.scheduled-installment-section)
+     7. Borç linked rozet  (.debt-linked-badge)
+     8. Uyarlama: genişliği en fazla 760px olan ekranlar
+     9. Borç kayıt eylemler  (.debt-record-actions)
+     10. Uyarlama: genişliği en fazla 720px olan ekranlar
+     11. Borç kayıt eylemler  (.debt-record-actions .danger-btn)
+     12. Uyarlama: genişliği en fazla 720px olan ekranlar
+     13. Uyarlama: genişliği en az 769px olan ekranlar
+   ============================================================================ */
+
+/* ---------- 1. Borç görünüm stack  (.debt-view-stack) ---------- */
 .debt-view-stack {
   gap: 18px;
 }
@@ -286,6 +309,8 @@
   background: rgba(33, 92, 82, 0.05);
 }
 
+
+/* ---------- 2. Kayıt taksit ayarlar  (.entry-installment-settings) ---------- */
 .entry-installment-settings {
   display: grid;
   gap: 10px;
@@ -344,6 +369,9 @@
 .entry-debt-payment-options .panel-note {
   margin: 0;
 }
+
+
+/* ---------- 3. Entrymodal  (#entryModal .entry-form) ---------- */
 #entryModal .entry-form {
   grid-template-columns: minmax(0, 1fr) !important;
   gap: 12px !important;
@@ -370,6 +398,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
+
 #entryModal .entry-choice-group {
   display: grid;
   grid-column: auto;
@@ -420,8 +449,8 @@
   min-width: 0;
 }
 
-html[data-theme="dark"] #entryModal .entry-form .transaction-installment-toggle,
-html[data-theme="dark"] #entryModal .entry-form .entry-debt-payment-toggle {
+html[data-theme='dark'] #entryModal .entry-form .transaction-installment-toggle,
+html[data-theme='dark'] #entryModal .entry-form .entry-debt-payment-toggle {
   border-color: rgba(148, 163, 184, 0.24);
   background: rgba(15, 23, 42, 0.58);
 }
@@ -549,6 +578,8 @@ html[data-theme="dark"] #entryModal .entry-form .entry-debt-payment-toggle {
   accent-color: var(--accent);
 }
 
+
+/* ---------- 4. Kayıt seçenek ayrıntılar  (.entry-option-details) ---------- */
 .entry-option-details {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -597,27 +628,31 @@ html[data-theme="dark"] #entryModal .entry-form .entry-debt-payment-toggle {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+
+/* ---------- 5. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   .new-transaction-follow .transaction-follow-options {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-html[data-theme="dark"] .transaction-follow-settings {
+html[data-theme='dark'] .transaction-follow-settings {
   background: rgba(15, 23, 42, 0.58);
   border-color: rgba(148, 163, 184, 0.24);
 }
 
-html[data-theme="dark"] .entry-debt-payment-settings {
+html[data-theme='dark'] .entry-debt-payment-settings {
   background: rgba(15, 23, 42, 0.58);
   border-color: rgba(148, 163, 184, 0.24);
 }
 
-html[data-theme="dark"] .transaction-installment-toggle {
+html[data-theme='dark'] .transaction-installment-toggle {
   background: rgba(15, 23, 42, 0.58);
   border-color: rgba(148, 163, 184, 0.24);
 }
 
+
+/* ---------- 6. Scheduled taksit bölüm  (.scheduled-installment-section) ---------- */
 .scheduled-installment-section {
   display: grid;
   gap: 12px;
@@ -695,15 +730,17 @@ html[data-theme="dark"] .transaction-installment-toggle {
   text-decoration: line-through;
 }
 
-html[data-theme="dark"] .scheduled-installment-transactions .transaction-item {
+html[data-theme='dark'] .scheduled-installment-transactions .transaction-item {
   border-color: rgba(148, 163, 184, 0.2);
   background: rgba(15, 23, 42, 0.68);
 }
 
-html[data-theme="dark"] .scheduled-installment-month h4 {
+html[data-theme='dark'] .scheduled-installment-month h4 {
   color: #ffffff;
 }
 
+
+/* ---------- 7. Borç linked rozet  (.debt-linked-badge) ---------- */
 .debt-linked-badge {
   display: inline-flex;
   align-items: center;
@@ -838,34 +875,36 @@ html[data-theme="dark"] .scheduled-installment-month h4 {
   width: 100%;
 }
 
-html[data-theme="dark"] .debt-record-item {
+html[data-theme='dark'] .debt-record-item {
   border-color: rgba(148, 163, 184, 0.2);
   background: rgba(15, 23, 42, 0.68);
 }
 
-html[data-theme="dark"] .debt-filter-bar select,
-html[data-theme="dark"] .debt-filter-bar input,
-html[data-theme="dark"] .debt-form-grid input,
-html[data-theme="dark"] .debt-form-grid select,
-html[data-theme="dark"] .debt-form-grid textarea {
+html[data-theme='dark'] .debt-filter-bar select,
+html[data-theme='dark'] .debt-filter-bar input,
+html[data-theme='dark'] .debt-form-grid input,
+html[data-theme='dark'] .debt-form-grid select,
+html[data-theme='dark'] .debt-form-grid textarea {
   background: rgba(15, 23, 42, 0.88);
   border-color: rgba(148, 163, 184, 0.24);
   color: var(--text);
 }
 
-html[data-theme="dark"] .debt-view-tabs,
-html[data-theme="dark"] .debt-installment-group {
+html[data-theme='dark'] .debt-view-tabs,
+html[data-theme='dark'] .debt-installment-group {
   border-color: rgba(148, 163, 184, 0.2);
   background: rgba(15, 23, 42, 0.58);
 }
 
-html[data-theme="dark"] .debt-payment-note-field textarea,
-html[data-theme="dark"] .debt-installment-filter-field select {
+html[data-theme='dark'] .debt-payment-note-field textarea,
+html[data-theme='dark'] .debt-installment-filter-field select {
   border-color: rgba(148, 163, 184, 0.24);
   background: rgba(15, 23, 42, 0.88);
   color: var(--text);
 }
 
+
+/* ---------- 8. Uyarlama: genişliği en fazla 760px olan ekranlar ---------- */
 @media (max-width: 760px) {
   #entryModal .entry-form-main-row,
   #entryModal .entry-form-category-row,
@@ -986,6 +1025,8 @@ html[data-theme="dark"] .debt-installment-filter-field select {
   }
 }
 
+
+/* ---------- 9. Borç kayıt eylemler  (.debt-record-actions) ---------- */
 /* v358 - Borç/alacak kartlarında Düzenle + yeşil ödeme/tahsil + Sil düzeni. */
 .debt-record-actions {
   grid-template-columns: repeat(3, minmax(96px, 1fr));
@@ -1015,6 +1056,8 @@ html[data-theme="dark"] .debt-installment-filter-field select {
   transform: translateY(0);
 }
 
+
+/* ---------- 10. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .debt-record-actions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1040,6 +1083,8 @@ html[data-theme="dark"] .debt-installment-filter-field select {
   }
 }
 
+
+/* ---------- 11. Borç kayıt eylemler  (.debt-record-actions .danger-btn) ---------- */
 /* v362 - Borçlarım ve Alacaklarım bölümündeki Sil butonları, Düzenle ile aynı hissi veren sade stilde; sadece yumuşak kırmızı tona çekildi. */
 .debt-record-actions .danger-btn,
 .debt-installment-group-actions .danger-btn {
@@ -1102,7 +1147,7 @@ html[data-theme="dark"] .debt-installment-filter-field select {
   box-shadow: none !important;
 }
 
-.debt-record-actions > .ghost-btn[data-debt-action="edit"] {
+.debt-record-actions > .ghost-btn[data-debt-action='edit'] {
   min-width: 92px !important;
   min-height: 40px !important;
   height: 40px !important;
@@ -1114,6 +1159,8 @@ html[data-theme="dark"] .debt-installment-filter-field select {
   min-width: 160px !important;
 }
 
+
+/* ---------- 12. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .debt-record-actions {
     grid-template-columns: minmax(92px, 1fr) 58px !important;
@@ -1121,6 +1168,8 @@ html[data-theme="dark"] .debt-installment-filter-field select {
   }
 }
 
+
+/* ---------- 13. Uyarlama: genişliği en az 769px olan ekranlar ---------- */
 /* v366 - Borçlarım özet kartlarını masaüstünde 2x2 düzenle; boş durum metinlerini ve not satırını sadeleştir. */
 @media (min-width: 769px) {
   #debtsView .debt-stats-grid {

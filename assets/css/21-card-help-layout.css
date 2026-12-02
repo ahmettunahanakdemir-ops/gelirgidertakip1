@@ -1,3 +1,19 @@
+/* ============================================================================
+   Akış Bütçe — Kart yardım yerleşim
+   ----------------------------------------------------------------------------
+   Bu dosya kart yardım yerleşim ile ilgili görünüm (stil) kurallarını
+   içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Sayfa kökü
+     2. Bütçe yardım içerik  (.budget-help-content summary::-webkit-de)
+     3. Uyarlama: genişliği en az 981px olan ekranlar
+     4. Uyarlama: genişliği en fazla 980px olan ekranlar
+     5. Uyarlama: genişliği en fazla 380px olan ekranlar
+   ============================================================================ */
+
+/* ---------- 1. Sayfa kökü ---------- */
 html.modern-budget #settingsView .budget-help-content {
   display: grid;
   gap: 10px;
@@ -29,16 +45,59 @@ html.modern-budget #settingsView .budget-help-content summary {
   cursor: pointer;
 }
 
-.budget-help-content summary::-webkit-details-marker { display: none; }
-.budget-help-content summary > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.budget-help-content summary svg { width: 22px; height: 22px; flex: 0 0 22px; color: var(--accent); }
-.budget-help-content summary svg:last-child { width: 18px; height: 18px; flex-basis: 18px; color: var(--muted); }
-.budget-help-content details[open] summary { background: var(--accent-soft); }
-.budget-help-content details[open] summary svg:last-child { transform: rotate(90deg); }
-.budget-help-content summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-html.modern-budget #settingsView .budget-help-content p { margin: 0; padding: 14px 16px 0; line-height: 1.65; overflow-wrap: anywhere; }
-html.modern-budget #settingsView .budget-help-content .budget-help-tip { padding-bottom: 16px; color: var(--muted); }
 
+/* ---------- 2. Bütçe yardım içerik  (.budget-help-content summary::-webkit-de) ---------- */
+.budget-help-content summary::-webkit-details-marker {
+  display: none;
+}
+
+.budget-help-content summary > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.budget-help-content summary svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  color: var(--accent);
+}
+
+.budget-help-content summary svg:last-child {
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+  color: var(--muted);
+}
+
+.budget-help-content details[open] summary {
+  background: var(--accent-soft);
+}
+
+.budget-help-content details[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+
+.budget-help-content summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+html.modern-budget #settingsView .budget-help-content p {
+  margin: 0;
+  padding: 14px 16px 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+html.modern-budget #settingsView .budget-help-content .budget-help-tip {
+  padding-bottom: 16px;
+  color: var(--muted);
+}
+
+
+/* ---------- 3. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html.modern-budget .scheduled-installment-transactions .transaction-side {
     display: flex !important;
@@ -46,7 +105,9 @@ html.modern-budget #settingsView .budget-help-content .budget-help-tip { padding
     justify-content: flex-end;
     gap: 8px;
   }
-  html.modern-budget .scheduled-installment-transactions .transaction-side .transaction-amount { margin-right: auto; }
+  html.modern-budget .scheduled-installment-transactions .transaction-side .transaction-amount {
+    margin-right: auto;
+  }
   html.modern-budget .scheduled-installment-transactions .transaction-side button {
     flex: 0 0 auto;
     width: auto !important;
@@ -56,6 +117,8 @@ html.modern-budget #settingsView .budget-help-content .budget-help-tip { padding
   }
 }
 
+
+/* ---------- 4. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget #appShell .shell-toolbar .shell-icon-button,
   html.modern-budget #appShell .shell-toolbar > [data-shell-settings],
@@ -75,8 +138,13 @@ html.modern-budget #settingsView .budget-help-content .budget-help-tip { padding
     justify-content: center;
     box-sizing: border-box;
   }
-  html.modern-budget #appShell .shell-toolbar .shell-icon-button svg { width: 22px !important; height: 22px !important; }
-  html.modern-budget[data-active-view="settingsView"] #appShell .shell-toolbar { display: none !important; }
+  html.modern-budget #appShell .shell-toolbar .shell-icon-button svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  html.modern-budget[data-active-view='settingsView'] #appShell .shell-toolbar {
+    display: none !important;
+  }
   html.modern-budget #settingsView .preferences-layout > .preferences-header {
     grid-template-columns: 72px minmax(0, 1fr) 72px !important;
     gap: 8px !important;
@@ -89,7 +157,10 @@ html.modern-budget #settingsView .budget-help-content .budget-help-tip { padding
     padding: 8px 12px !important;
     margin: 0 !important;
   }
-  html.modern-budget #settingsView .preferences-layout > .preferences-header h2 { margin: 0 !important; text-align: center !important; }
+  html.modern-budget #settingsView .preferences-layout > .preferences-header h2 {
+    margin: 0 !important;
+    text-align: center !important;
+  }
   html.modern-budget #settingsView .preferences-link,
   html.modern-budget #settingsView .preferences-value-row,
   html.modern-budget #settingsView .preferences-disclosure > summary {
@@ -98,22 +169,29 @@ html.modern-budget #settingsView .budget-help-content .budget-help-tip { padding
     gap: 12px;
     font-size: 16px;
   }
-  html.modern-budget #settingsView [data-settings-page="help"] .preferences-header {
+  html.modern-budget #settingsView [data-settings-page='help'] .preferences-header {
     grid-template-columns: 44px minmax(0, 1fr) 44px !important;
     gap: 8px !important;
   }
-  html.modern-budget #settingsView [data-settings-page="help"] .preferences-header-spacer { min-width: 44px !important; }
-  html.modern-budget #settingsView [data-settings-page="help"] .preferences-back {
+  html.modern-budget #settingsView [data-settings-page='help'] .preferences-header-spacer {
+    min-width: 44px !important;
+  }
+  html.modern-budget #settingsView [data-settings-page='help'] .preferences-back {
     width: 44px !important;
     height: 44px !important;
     min-width: 44px !important;
     min-height: 44px !important;
     padding: 10px !important;
   }
-  html.modern-budget #settingsView [data-settings-page="help"] .preferences-header h2 { font-size: 18px !important; line-height: 1.35; }
+  html.modern-budget #settingsView [data-settings-page='help'] .preferences-header h2 {
+    font-size: 18px !important;
+    line-height: 1.35;
+  }
 
   /* Only the title reserves menu space; metadata starts below that row. */
-  html.modern-budget .transaction-item:has(> .transaction-overflow-button) { padding-right: 14px !important; }
+  html.modern-budget .transaction-item:has(> .transaction-overflow-button) {
+    padding-right: 14px !important;
+  }
   html.modern-budget .transaction-item:has(> .transaction-overflow-button) .transaction-title {
     min-height: 40px !important;
     padding-right: 48px !important;
@@ -164,18 +242,67 @@ html.modern-budget #settingsView .budget-help-content .budget-help-tip { padding
     max-height: 44px !important;
     box-sizing: border-box;
   }
-  html.modern-budget #cardsView .payment-card h3 { font-size: 15px !important; line-height: 1.25 !important; overflow-wrap: anywhere !important; }
-  html.modern-budget #cardsView .payment-card-bank { font-size: 10px !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
-  html.modern-budget #cardsView .payment-card-chip-line { margin: 0 !important; }
-  html.modern-budget #cardsView .payment-card-number { margin: 0 !important; font-size: 16px !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
-  html.modern-budget #cardsView .payment-card-details { margin: 0 !important; gap: 8px !important; }
-  html.modern-budget #cardsView .payment-card:is(.credit_card, .bank_account, .cash) .payment-card-details span { font-size: 10px !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
-  html.modern-budget #cardsView .payment-card:is(.credit_card, .bank_account, .cash) .payment-card-details strong { font-size: 12px !important; line-height: 1.3 !important; overflow-wrap: anywhere !important; }
-  html.modern-budget #cardsView .payment-card-bottom { margin-top: auto !important; }
-  html.modern-budget #cardsView .payment-card-small { font-size: 10px !important; letter-spacing: 0 !important; }
-  html.modern-budget #cardsView .payment-card-amount { font-size: 22px !important; line-height: 1.2 !important; }
+  html.modern-budget #cardsView .payment-card h3 {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+  html.modern-budget #cardsView .payment-card-bank {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+  }
+  html.modern-budget #cardsView .payment-card-chip-line {
+    margin: 0 !important;
+  }
+  html.modern-budget #cardsView .payment-card-number {
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+  }
+  html.modern-budget #cardsView .payment-card-details {
+    margin: 0 !important;
+    gap: 8px !important;
+  }
+  html.modern-budget
+    #cardsView
+    .payment-card:is(.credit_card, .bank_account, .cash)
+    .payment-card-details
+    span {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+  }
+  html.modern-budget
+    #cardsView
+    .payment-card:is(.credit_card, .bank_account, .cash)
+    .payment-card-details
+    strong {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+  }
+  html.modern-budget #cardsView .payment-card-bottom {
+    margin-top: auto !important;
+  }
+  html.modern-budget #cardsView .payment-card-small {
+    font-size: 10px !important;
+    letter-spacing: 0 !important;
+  }
+  html.modern-budget #cardsView .payment-card-amount {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
 }
 
+
+/* ---------- 5. Uyarlama: genişliği en fazla 380px olan ekranlar ---------- */
 @media (max-width: 380px) {
-  html.modern-budget #cardsView .payment-card.credit_card .payment-card-details.credit-card-details { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html.modern-budget
+    #cardsView
+    .payment-card.credit_card
+    .payment-card-details.credit-card-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }

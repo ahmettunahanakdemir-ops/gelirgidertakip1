@@ -1,32 +1,45 @@
+/* ============================================================================
+   Akış Bütçe — Tema ayarlar
+   ----------------------------------------------------------------------------
+   Bu dosya tema ayarlar ile ilgili görünüm (stil) kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bu dosyada 26 bölüm vardır; her bölüm
+   "---------- N. Bölüm adı ----------" satırıyla başlar.
+   ============================================================================ */
+
+/* ---------- 1. Renkler ve temel değişkenler ---------- */
 :root {
-  --bg: #e9f4f1;
-  --surface: rgba(255, 255, 255, 0.68);
-  --surface-soft: rgba(255, 255, 255, 0.52);
-  --sidebar: rgba(18, 56, 84, 0.88);
-  --sidebar-deep: rgba(11, 39, 62, 0.92);
+  --bg:             #e9f4f1;
+  --surface:        rgba(255, 255, 255, 0.68);
+  --surface-soft:   rgba(255, 255, 255, 0.52);
+  --sidebar:        rgba(18, 56, 84, 0.88);
+  --sidebar-deep:   rgba(11, 39, 62, 0.92);
   --sidebar-active: rgba(48, 112, 157, 0.92);
-  --stroke: rgba(255, 255, 255, 0.52);
-  --text: #12231f;
-  --muted: #5e726d;
-  --income: #118f6b;
-  --expense: #cd5a43;
-  --accent: #1ac7b4;
-  --accent-soft: rgba(26, 199, 180, 0.18);
-  --warning: #d89b24;
-  --shadow: 0 18px 48px rgba(14, 41, 34, 0.12);
+  --stroke:         rgba(255, 255, 255, 0.52);
+  --text:           #12231f;
+  --muted:          #5e726d;
+  --income:         #118f6b;
+  --expense:        #cd5a43;
+  --accent:         #1ac7b4;
+  --accent-soft:    rgba(26, 199, 180, 0.18);
+  --warning:        #d89b24;
+  --shadow:         0 18px 48px rgba(14, 41, 34, 0.12);
 }
+
 html {
   background:
     radial-gradient(circle at top left, rgba(26, 199, 180, 0.18), transparent 34%),
     radial-gradient(circle at top right, rgba(23, 63, 95, 0.16), transparent 28%),
     linear-gradient(180deg, #edf8f5 0%, #e7f1ee 100%);
 }
+
 body {
   background:
-    linear-gradient(rgba(255,255,255,0.36), rgba(255,255,255,0.36)),
-    url("../../login-pattern.svg") center top / min(720px, 92vw) auto repeat,
-    radial-gradient(circle at 10% 10%, rgba(26,199,180,0.12), transparent 26%),
-    radial-gradient(circle at 90% 10%, rgba(24,128,95,0.10), transparent 26%),
+    linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.36)),
+    url('../../login-pattern.svg') center top / min(720px, 92vw) auto repeat,
+    radial-gradient(circle at 10% 10%, rgba(26, 199, 180, 0.12), transparent 26%),
+    radial-gradient(circle at 90% 10%, rgba(24, 128, 95, 0.1), transparent 26%),
     linear-gradient(180deg, #eef8f5 0%, #e9f1ef 100%);
 }
 
@@ -41,7 +54,6 @@ body {
 .modal-card,
 .pdf-preview-sheet,
 .sidebar-account,
-
 .empty-state {
   background: var(--surface) !important;
   border: 1px solid var(--stroke) !important;
@@ -55,69 +67,76 @@ body {
 .modal-card,
 .login-card,
 .sidebar-account,
-
 .empty-state {
   border-radius: 22px !important;
 }
+
+
+/* ---------- 2. Giriş kart  (.login-card) ---------- */
 .login-card {
   gap: 22px;
   padding: 22px;
   background: rgba(255, 255, 255, 0.58) !important;
 }
+
 .login-copy {
   border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.45);
-  background:
-    linear-gradient(160deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 18px 38px rgba(17,35,28,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 18px 38px rgba(17, 35, 28, 0.08);
 }
+
 .login-copy::after {
   border-radius: 20px;
   opacity: 0.78;
 }
+
 .sidebar {
-  background:
-    linear-gradient(180deg, rgba(19, 60, 90, 0.86), rgba(10, 38, 61, 0.94)) !important;
+  background: linear-gradient(180deg, rgba(19, 60, 90, 0.86), rgba(10, 38, 61, 0.94)) !important;
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border-right: 1px solid rgba(255,255,255,0.10);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 14px 0 36px rgba(12, 34, 53, 0.18);
 }
 
 .brand-block,
-
 .sidebar-footer {
-  border-color: rgba(255,255,255,0.10) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 .sidebar-toggle,
 .nav-item,
 .logout-btn,
-
 .sidebar-account .auth-badge {
   border-radius: 16px !important;
 }
+
 .nav-item {
-  background: rgba(255,255,255,0.04) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
 }
 
 .nav-item:hover,
-
 .nav-item.active {
   background: rgba(90, 202, 190, 0.22) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 22px rgba(7, 29, 45, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 22px rgba(7, 29, 45, 0.16);
 }
 
 .sidebar-toggle,
 .sidebar-account,
-
 .logout-btn {
-  background: rgba(255,255,255,0.08) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
 }
+
 .panel {
   padding: clamp(20px, 3vw, 28px);
 }
 
+
+/* ---------- 3. Oturum form  (.auth-form input) ---------- */
 .auth-form input,
 .entry-form input,
 .entry-form select,
@@ -133,12 +152,11 @@ body {
 .sync-textarea,
 .modal-card input,
 .modal-card select,
-
 .modal-card textarea {
-  background: rgba(255,255,255,0.72) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
   border: 1px solid rgba(154, 181, 173, 0.42) !important;
   border-radius: 16px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.64);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.64);
 }
 
 .auth-form input::placeholder,
@@ -147,7 +165,6 @@ body {
 .profile-form input::placeholder,
 .profile-form textarea::placeholder,
 .modal-card input::placeholder,
-
 .modal-card textarea::placeholder {
   color: #8a9893;
 }
@@ -167,36 +184,46 @@ body {
 .sync-textarea:focus,
 .modal-card input:focus,
 .modal-card select:focus,
-
 .modal-card textarea:focus {
-  border-color: rgba(26,199,180,0.92) !important;
-  box-shadow: 0 0 0 4px rgba(26,199,180,0.14), inset 0 1px 0 rgba(255,255,255,0.65) !important;
+  border-color: rgba(26, 199, 180, 0.92) !important;
+  box-shadow:
+    0 0 0 4px rgba(26, 199, 180, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
 }
 
 .primary-btn,
-
 .success-btn {
-  background: linear-gradient(135deg, rgba(28,198,181,0.95), rgba(17,162,136,0.96)) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(28, 198, 181, 0.95),
+    rgba(17, 162, 136, 0.96)
+  ) !important;
   color: #08352f !important;
   border-radius: 16px !important;
-  box-shadow: 0 14px 28px rgba(19, 184, 159, 0.18), inset 0 1px 0 rgba(255,255,255,0.34);
+  box-shadow:
+    0 14px 28px rgba(19, 184, 159, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 .ghost-btn,
 .file-trigger,
 .text-btn,
-
 .logout-btn {
-  background: rgba(255,255,255,0.54) !important;
+  background: rgba(255, 255, 255, 0.54) !important;
   color: var(--text) !important;
-  border: 1px solid rgba(255,255,255,0.44) !important;
+  border: 1px solid rgba(255, 255, 255, 0.44) !important;
   border-radius: 16px !important;
-  box-shadow: 0 10px 22px rgba(17,35,28,0.06), inset 0 1px 0 rgba(255,255,255,0.50);
+  box-shadow:
+    0 10px 22px rgba(17, 35, 28, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
+
 .danger-btn {
-  background: linear-gradient(135deg, rgba(210,96,76,0.95), rgba(192,71,50,0.95)) !important;
+  background: linear-gradient(135deg, rgba(210, 96, 76, 0.95), rgba(192, 71, 50, 0.95)) !important;
   border-radius: 16px !important;
-  box-shadow: 0 14px 28px rgba(199, 78, 57, 0.16), inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow:
+    0 14px 28px rgba(199, 78, 57, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .primary-btn:hover,
@@ -204,7 +231,6 @@ body {
 .file-trigger:hover,
 .success-btn:hover,
 .danger-btn:hover,
-
 .logout-btn:hover {
   transform: translateY(-2px);
   filter: saturate(1.04);
@@ -213,11 +239,10 @@ body {
 .hero-card,
 .balance-hero,
 .overview-hero,
-
 .dashboard-hero {
   background: linear-gradient(135deg, rgba(18, 140, 113, 0.92), rgba(24, 64, 111, 0.94)) !important;
   color: #f5fffd !important;
-  border: 1px solid rgba(255,255,255,0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow: 0 22px 44px rgba(18, 71, 60, 0.18) !important;
 }
 
@@ -225,41 +250,44 @@ body {
 .mini-row,
 .history-row,
 .record-row,
-
 .report-row {
-  background: rgba(255,255,255,0.48) !important;
-  border: 1px solid rgba(255,255,255,0.5) !important;
+  background: rgba(255, 255, 255, 0.48) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
 }
 
 .transaction-item:hover,
 .mini-row:hover,
 .history-row:hover,
-
 .record-row:hover {
-  box-shadow: 0 14px 28px rgba(17,35,28,0.08), inset 0 1px 0 rgba(255,255,255,0.42);
+  box-shadow:
+    0 14px 28px rgba(17, 35, 28, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .modal-backdrop,
-
 .pdf-preview-overlay {
   background: rgba(12, 28, 24, 0.34) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+
 .modal-card {
-  background: rgba(255,255,255,0.78) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
   border-radius: 26px !important;
 }
+
 .panel-kicker {
   letter-spacing: 0.16em;
 }
+
+
+/* ---------- 4. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .panel,
   .transaction-item,
   .login-card,
   .modal-card,
   .sidebar-account,
-  
   .empty-state {
     border-radius: 18px !important;
   }
@@ -269,17 +297,17 @@ body {
   .danger-btn,
   .success-btn,
   .logout-btn,
-  
   .file-trigger {
     border-radius: 14px !important;
   }
 }
+
 body {
   background:
-    linear-gradient(rgba(255,255,255,0.48), rgba(255,255,255,0.48)),
-    url("../../login-pattern.svg") center top / min(720px, 92vw) auto repeat,
-    radial-gradient(circle at 10% 10%, rgba(26,199,180,0.10), transparent 26%),
-    radial-gradient(circle at 90% 10%, rgba(24,128,95,0.08), transparent 26%),
+    linear-gradient(rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.48)),
+    url('../../login-pattern.svg') center top / min(720px, 92vw) auto repeat,
+    radial-gradient(circle at 10% 10%, rgba(26, 199, 180, 0.1), transparent 26%),
+    radial-gradient(circle at 90% 10%, rgba(24, 128, 95, 0.08), transparent 26%),
     linear-gradient(180deg, #eef8f5 0%, #e8f1ef 100%) !important;
 }
 
@@ -294,20 +322,23 @@ body {
 .modal-card,
 .pdf-preview-sheet,
 .sidebar-account,
-
 .empty-state {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.84), rgba(255,255,255,0.74)) !important;
-  border: 1px solid rgba(255,255,255,0.62) !important;
-  box-shadow: 0 18px 40px rgba(14, 41, 34, 0.10) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84),
+    rgba(255, 255, 255, 0.74)
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  box-shadow: 0 18px 40px rgba(14, 41, 34, 0.1) !important;
 }
 
+
+/* ---------- 5. Sohbet paneli ---------- */
 .panel,
 .transaction-item,
 .mini-row,
 .history-row,
 .record-row,
-
 .report-row {
   position: relative;
 }
@@ -318,19 +349,17 @@ body {
 .history-row::before,
 .record-row::before,
 .report-row::before,
-
 .modal-card::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   pointer-events: none;
 }
 
 .panel > *,
 .transaction-item > *,
-
 .modal-card > * {
   position: relative;
   z-index: 1;
@@ -345,7 +374,6 @@ body {
 .summary-card strong,
 .stats-card strong,
 .modal-card h2,
-
 .modal-card h3 {
   color: #132722 !important;
 }
@@ -355,28 +383,26 @@ body {
 .sync-status,
 .transaction-meta,
 .modal-card p,
-
 .modal-card label {
   color: #5f716d !important;
 }
 
+
+/* ---------- 6. Hızlı bakiye  (.quick-balance) ---------- */
 .quick-balance,
 .home-balance,
-
 .panel.quick-balance {
-  background:
-    linear-gradient(135deg, rgba(12, 143, 117, 0.92), rgba(19, 67, 109, 0.94)) !important;
-  border: 1px solid rgba(255,255,255,0.18) !important;
+  background: linear-gradient(135deg, rgba(12, 143, 117, 0.92), rgba(19, 67, 109, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow: 0 22px 48px rgba(17, 67, 57, 0.18) !important;
 }
 
 .quick-balance::before,
 .home-balance::before,
-
 .panel.quick-balance::before {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02)),
-    radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 32%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)),
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 32%);
 }
 
 .quick-balance,
@@ -386,46 +412,53 @@ body {
 #heroBalance,
 #heroInsight,
 #homeBalance,
-
 #homeBalance + p {
   color: #f7fffd !important;
 }
+
 .quick-balance span {
-  color: rgba(247,255,253,0.82) !important;
+  color: rgba(247, 255, 253, 0.82) !important;
 }
 
 .quick-balance p,
 #heroInsight,
-
 #homeBalance + p {
-  color: rgba(247,255,253,0.88) !important;
+  color: rgba(247, 255, 253, 0.88) !important;
 }
 
 .ghost-btn,
 .file-trigger,
 .text-btn,
-
 .logout-btn {
-  background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(246,250,248,0.66)) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(246, 250, 248, 0.66)
+  ) !important;
   color: #17302b !important;
-  border: 1px solid rgba(255,255,255,0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
 }
+
+
+/* ---------- 7. Gezinme öğe  (.nav-item) ---------- */
 .nav-item {
-  background: rgba(255,255,255,0.06) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
 }
 
 .nav-item span,
 .nav-item strong,
-
 .nav-item {
   color: #f2fbff !important;
 }
 
 .nav-item:hover,
-
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(88, 206, 194, 0.28), rgba(255,255,255,0.10)) !important;
-  border: 1px solid rgba(255,255,255,0.18);
+  background: linear-gradient(
+    135deg,
+    rgba(88, 206, 194, 0.28),
+    rgba(255, 255, 255, 0.1)
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .auth-form input,
@@ -443,123 +476,153 @@ body {
 .sync-textarea,
 .modal-card input,
 .modal-card select,
-
 .modal-card textarea {
-  background: linear-gradient(180deg, rgba(255,255,255,0.90), rgba(250,252,251,0.82)) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(250, 252, 251, 0.82)
+  ) !important;
   color: #1a2d28 !important;
 }
 
 input::placeholder,
-
 textarea::placeholder {
   color: #8a9893 !important;
 }
 
 .modal-backdrop,
-
 .pdf-preview-overlay {
   background: rgba(10, 24, 21, 0.26) !important;
   backdrop-filter: blur(12px) saturate(125%);
   -webkit-backdrop-filter: blur(12px) saturate(125%);
 }
+
+
+/* ---------- 8. Yan menü hesap  (.sidebar-account) ---------- */
 .sidebar-account {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.08)),
-    linear-gradient(135deg, rgba(82, 208, 193, 0.20), rgba(255,255,255,0.06)) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.08)),
+    linear-gradient(135deg, rgba(82, 208, 193, 0.2), rgba(255, 255, 255, 0.06)) !important;
   border: 1px solid rgba(133, 232, 217, 0.22) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 12px 28px rgba(8, 28, 44, 0.22) !important;
 }
+
 .sidebar-account .auth-badge {
-  background: linear-gradient(135deg, rgba(188, 247, 238, 0.96), rgba(145, 235, 223, 0.98)) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(188, 247, 238, 0.96),
+    rgba(145, 235, 223, 0.98)
+  ) !important;
   color: #0f4b44 !important;
-  border: 1px solid rgba(255,255,255,0.54) !important;
+  border: 1px solid rgba(255, 255, 255, 0.54) !important;
   box-shadow:
     0 10px 22px rgba(46, 197, 177, 0.16),
-    inset 0 1px 0 rgba(255,255,255,0.75) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
   font-weight: 800;
 }
 
 .sidebar-account strong,
-
 .sidebar-account span:not(.auth-badge) {
   color: #f3fcff !important;
 }
 
+
+/* ---------- 9. Ödeme kart  (.payment-card) ---------- */
 .payment-card,
 .payment-card.bank_account,
-
 .payment-card.cash {
-  border: 1px solid rgba(255,255,255,0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow:
     0 22px 40px rgba(17, 35, 28, 0.16),
-    inset 0 1px 0 rgba(255,255,255,0.12) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   filter: saturate(1.08) contrast(1.03);
 }
+
 .payment-card::before {
   opacity: 1 !important;
   background:
-    radial-gradient(circle at top left, rgba(255,255,255,0.30), transparent 30%),
-    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)) !important;
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.3), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)) !important;
 }
+
 .payment-card::after {
   opacity: 0.92 !important;
 }
+
 .payment-card-shine {
   opacity: 0.9 !important;
-  background:
-    linear-gradient(120deg, rgba(255,255,255,0.00) 18%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.05) 58%, rgba(255,255,255,0.00) 76%) !important;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 18%,
+    rgba(255, 255, 255, 0.18) 38%,
+    rgba(255, 255, 255, 0.05) 58%,
+    rgba(255, 255, 255, 0) 76%
+  ) !important;
 }
 
 .payment-card-bank,
 .payment-card-small,
-
 .payment-card-details span {
-  color: rgba(255,255,255,0.84) !important;
+  color: rgba(255, 255, 255, 0.84) !important;
 }
 
 .payment-card h3,
 .payment-card-number,
 .payment-card-details strong,
 .payment-card-amount,
-
 .payment-card-note {
   color: #ffffff !important;
 }
+
 .payment-card-actions .ghost-btn {
-  background: rgba(255,255,255,0.18) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255,255,255,0.16) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
+
 .payment-card-actions .success-btn {
-  background: linear-gradient(135deg, rgba(22, 187, 126, 0.98), rgba(13, 153, 109, 0.98)) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(22, 187, 126, 0.98),
+    rgba(13, 153, 109, 0.98)
+  ) !important;
   color: #f7fffd !important;
-  box-shadow: 0 12px 26px rgba(12, 116, 89, 0.26), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+  box-shadow:
+    0 12px 26px rgba(12, 116, 89, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
+
 .payment-card-actions .danger-lite-btn {
-  background: rgba(255,255,255,0.14) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
 }
+
 .panel .auth-badge {
   background: linear-gradient(135deg, rgba(196, 248, 240, 0.96), rgba(154, 238, 226, 0.96));
   color: #0f4b44;
 }
+
+
+/* ---------- 10. Tema panel  (.theme-panel) ---------- */
 .theme-panel {
   display: grid;
   gap: 18px;
   margin-top: 22px;
   padding: 22px;
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.72));
-  border: 1px solid rgba(255,255,255,0.62);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.62);
   box-shadow: 0 16px 36px rgba(14, 41, 34, 0.09);
 }
+
 .theme-switcher {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
+
 .theme-choice-btn {
   display: flex;
   align-items: center;
@@ -569,198 +632,229 @@ textarea::placeholder {
   padding: 16px 18px;
   border-radius: 18px;
   border: 1px solid rgba(173, 196, 191, 0.48);
-  background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(247,250,249,0.72));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(247, 250, 249, 0.72));
   color: #19302b;
   text-align: left;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 10px 24px rgba(17,35,28,0.06);
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 10px 24px rgba(17, 35, 28, 0.06);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
 }
+
 .theme-choice-btn:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.76), 0 14px 30px rgba(17,35,28,0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 14px 30px rgba(17, 35, 28, 0.1);
 }
+
 .theme-choice-btn.active {
   border-color: rgba(26, 199, 180, 0.88);
-  box-shadow: 0 0 0 4px rgba(26, 199, 180, 0.14), inset 0 1px 0 rgba(255,255,255,0.78), 0 14px 30px rgba(17,35,28,0.10);
+  box-shadow:
+    0 0 0 4px rgba(26, 199, 180, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 14px 30px rgba(17, 35, 28, 0.1);
 }
+
 .theme-choice-btn > span:last-child {
   display: grid;
   gap: 4px;
 }
+
 .theme-choice-btn strong {
   font-size: 1rem;
   color: #18302a;
 }
+
 .theme-choice-btn small {
   color: #6b7f7b;
   font-size: 0.86rem;
 }
+
 .theme-choice-swatch {
   width: 52px;
   height: 52px;
   border-radius: 16px;
   flex: 0 0 auto;
-  border: 1px solid rgba(255,255,255,0.6);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.48), 0 10px 22px rgba(17,35,28,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 10px 22px rgba(17, 35, 28, 0.08);
 }
+
 .theme-choice-swatch.light {
   background: linear-gradient(135deg, #f4fffb, #d8f7f0 52%, #b7efe2);
 }
+
 .theme-choice-swatch.dark {
   background: linear-gradient(135deg, #15212b, #1d3040 52%, #2b495d);
 }
-html[data-theme="dark"] body {
+
+html[data-theme='dark'] body {
   background:
-    linear-gradient(rgba(8,12,16,0.46), rgba(8,12,16,0.46)),
-    url("../../login-pattern.svg") center top / min(720px, 92vw) auto repeat,
-    radial-gradient(circle at top left, rgba(46, 203, 176, 0.10), transparent 24%),
-    radial-gradient(circle at top right, rgba(46, 110, 203, 0.10), transparent 24%),
+    linear-gradient(rgba(8, 12, 16, 0.46), rgba(8, 12, 16, 0.46)),
+    url('../../login-pattern.svg') center top / min(720px, 92vw) auto repeat,
+    radial-gradient(circle at top left, rgba(46, 203, 176, 0.1), transparent 24%),
+    radial-gradient(circle at top right, rgba(46, 110, 203, 0.1), transparent 24%),
     linear-gradient(180deg, #0d141b 0%, #101922 100%) !important;
 }
 
-html[data-theme="dark"] .login-card,
-html[data-theme="dark"] .panel,
-html[data-theme="dark"] .transaction-item,
-html[data-theme="dark"] .balance-card,
-html[data-theme="dark"] .summary-card,
-html[data-theme="dark"] .history-card,
-html[data-theme="dark"] .report-card,
-html[data-theme="dark"] .stats-card,
-html[data-theme="dark"] .modal-card,
-html[data-theme="dark"] .pdf-preview-sheet,
-html[data-theme="dark"] .sidebar-account,
-html[data-theme="dark"] .empty-state,
-html[data-theme="dark"] .theme-panel,
-
-html[data-theme="dark"] .danger-zone {
-  background: linear-gradient(180deg, rgba(18,26,34,0.84), rgba(13,20,28,0.76)) !important;
+html[data-theme='dark'] .login-card,
+html[data-theme='dark'] .panel,
+html[data-theme='dark'] .transaction-item,
+html[data-theme='dark'] .balance-card,
+html[data-theme='dark'] .summary-card,
+html[data-theme='dark'] .history-card,
+html[data-theme='dark'] .report-card,
+html[data-theme='dark'] .stats-card,
+html[data-theme='dark'] .modal-card,
+html[data-theme='dark'] .pdf-preview-sheet,
+html[data-theme='dark'] .sidebar-account,
+html[data-theme='dark'] .empty-state,
+html[data-theme='dark'] .theme-panel,
+html[data-theme='dark'] .danger-zone {
+  background: linear-gradient(180deg, rgba(18, 26, 34, 0.84), rgba(13, 20, 28, 0.76)) !important;
   border: 1px solid rgba(150, 181, 196, 0.14) !important;
-  box-shadow: 0 18px 42px rgba(0,0,0,0.30) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3) !important;
 }
 
-html[data-theme="dark"] .panel::before,
-html[data-theme="dark"] .transaction-item::before,
 
-html[data-theme="dark"] .modal-card::before {
-  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+/* ---------- 11. Sohbet paneli ---------- */
+html[data-theme='dark'] .panel::before,
+html[data-theme='dark'] .transaction-item::before,
+html[data-theme='dark'] .modal-card::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
 }
 
-html[data-theme="dark"] .panel h1,
-html[data-theme="dark"] .panel h2,
-html[data-theme="dark"] .panel h3,
-html[data-theme="dark"] .panel strong,
-html[data-theme="dark"] .modal-card h2,
-html[data-theme="dark"] .modal-card h3,
-html[data-theme="dark"] .transaction-title,
-html[data-theme="dark"] .summary-card strong,
-html[data-theme="dark"] .balance-card strong,
-html[data-theme="dark"] .stats-card strong,
-html[data-theme="dark"] .danger-zone h3,
-
-html[data-theme="dark"] .theme-choice-btn strong {
+html[data-theme='dark'] .panel h1,
+html[data-theme='dark'] .panel h2,
+html[data-theme='dark'] .panel h3,
+html[data-theme='dark'] .panel strong,
+html[data-theme='dark'] .modal-card h2,
+html[data-theme='dark'] .modal-card h3,
+html[data-theme='dark'] .transaction-title,
+html[data-theme='dark'] .summary-card strong,
+html[data-theme='dark'] .balance-card strong,
+html[data-theme='dark'] .stats-card strong,
+html[data-theme='dark'] .danger-zone h3,
+html[data-theme='dark'] .theme-choice-btn strong {
   color: #f1fbff !important;
 }
 
-html[data-theme="dark"] .panel p,
-html[data-theme="dark"] .panel-note,
-html[data-theme="dark"] .sync-status,
-html[data-theme="dark"] .transaction-meta,
-html[data-theme="dark"] label,
-html[data-theme="dark"] .theme-choice-btn small,
-
-html[data-theme="dark"] .empty-state {
+html[data-theme='dark'] .panel p,
+html[data-theme='dark'] .panel-note,
+html[data-theme='dark'] .sync-status,
+html[data-theme='dark'] .transaction-meta,
+html[data-theme='dark'] label,
+html[data-theme='dark'] .theme-choice-btn small,
+html[data-theme='dark'] .empty-state {
   color: #9fb0b7 !important;
 }
 
-html[data-theme="dark"] .quick-balance,
-html[data-theme="dark"] .home-balance,
-
-html[data-theme="dark"] .panel.quick-balance {
+html[data-theme='dark'] .quick-balance,
+html[data-theme='dark'] .home-balance,
+html[data-theme='dark'] .panel.quick-balance {
   background: linear-gradient(135deg, rgba(12, 140, 116, 0.92), rgba(21, 63, 109, 0.96)) !important;
 }
-html[data-theme="dark"] .sidebar {
-  background: linear-gradient(180deg, rgba(10,18,28,0.96), rgba(8,14,22,0.98)) !important;
-  border-right: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 14px 0 40px rgba(0,0,0,0.32);
-}
-html[data-theme="dark"] .sidebar-account {
-  background: linear-gradient(180deg, rgba(23,38,49,0.92), rgba(16,26,35,0.88)), linear-gradient(135deg, rgba(70, 195, 182, 0.16), rgba(255,255,255,0.03)) !important;
+
+
+/* ---------- 12. Yan menü  (html[data-theme='dark'] .sidebar) ---------- */
+html[data-theme='dark'] .sidebar {
+  background: linear-gradient(180deg, rgba(10, 18, 28, 0.96), rgba(8, 14, 22, 0.98)) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 14px 0 40px rgba(0, 0, 0, 0.32);
 }
 
-html[data-theme="dark"] .sidebar-account .auth-badge,
+html[data-theme='dark'] .sidebar-account {
+  background:
+    linear-gradient(180deg, rgba(23, 38, 49, 0.92), rgba(16, 26, 35, 0.88)),
+    linear-gradient(135deg, rgba(70, 195, 182, 0.16), rgba(255, 255, 255, 0.03)) !important;
+}
 
-html[data-theme="dark"] .panel .auth-badge {
-  background: linear-gradient(135deg, rgba(34, 199, 178, 0.98), rgba(86, 225, 208, 0.95)) !important;
+html[data-theme='dark'] .sidebar-account .auth-badge,
+html[data-theme='dark'] .panel .auth-badge {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 199, 178, 0.98),
+    rgba(86, 225, 208, 0.95)
+  ) !important;
   color: #0c3630 !important;
 }
 
-html[data-theme="dark"] .nav-item,
-html[data-theme="dark"] .ghost-btn,
-html[data-theme="dark"] .file-trigger,
-html[data-theme="dark"] .text-btn,
-html[data-theme="dark"] .logout-btn,
-
-html[data-theme="dark"] .theme-choice-btn {
-  background: linear-gradient(180deg, rgba(28,39,50,0.84), rgba(20,29,38,0.78)) !important;
+html[data-theme='dark'] .nav-item,
+html[data-theme='dark'] .ghost-btn,
+html[data-theme='dark'] .file-trigger,
+html[data-theme='dark'] .text-btn,
+html[data-theme='dark'] .logout-btn,
+html[data-theme='dark'] .theme-choice-btn {
+  background: linear-gradient(180deg, rgba(28, 39, 50, 0.84), rgba(20, 29, 38, 0.78)) !important;
   color: #ecf8fb !important;
-  border: 1px solid rgba(154,182,197,0.14) !important;
+  border: 1px solid rgba(154, 182, 197, 0.14) !important;
 }
 
-html[data-theme="dark"] .nav-item:hover,
-html[data-theme="dark"] .nav-item.active,
-
-html[data-theme="dark"] .theme-choice-btn.active {
+html[data-theme='dark'] .nav-item:hover,
+html[data-theme='dark'] .nav-item.active,
+html[data-theme='dark'] .theme-choice-btn.active {
   background: linear-gradient(135deg, rgba(33, 137, 144, 0.34), rgba(38, 64, 89, 0.54)) !important;
 }
-html[data-theme="dark"] .theme-choice-swatch.light {
+
+html[data-theme='dark'] .theme-choice-swatch.light {
   background: linear-gradient(135deg, #dfeceb, #caece7 52%, #a9ddd3);
 }
-html[data-theme="dark"] .theme-choice-swatch.dark {
+
+html[data-theme='dark'] .theme-choice-swatch.dark {
   background: linear-gradient(135deg, #0e1720, #173041 52%, #26506d);
 }
 
-html[data-theme="dark"] .auth-form input,
-html[data-theme="dark"] .entry-form input,
-html[data-theme="dark"] .entry-form select,
-html[data-theme="dark"] .entry-form textarea,
-html[data-theme="dark"] .profile-form input,
-html[data-theme="dark"] .profile-form select,
-html[data-theme="dark"] .profile-form textarea,
-html[data-theme="dark"] .danger-zone input,
-html[data-theme="dark"] .range-filter input,
-html[data-theme="dark"] .filters input,
-html[data-theme="dark"] .filters select,
-html[data-theme="dark"] .date-filter select,
-html[data-theme="dark"] .sync-textarea,
-html[data-theme="dark"] .modal-card input,
-html[data-theme="dark"] .modal-card select,
-
-html[data-theme="dark"] .modal-card textarea {
-  background: linear-gradient(180deg, rgba(20,30,38,0.92), rgba(17,25,33,0.88)) !important;
+html[data-theme='dark'] .auth-form input,
+html[data-theme='dark'] .entry-form input,
+html[data-theme='dark'] .entry-form select,
+html[data-theme='dark'] .entry-form textarea,
+html[data-theme='dark'] .profile-form input,
+html[data-theme='dark'] .profile-form select,
+html[data-theme='dark'] .profile-form textarea,
+html[data-theme='dark'] .danger-zone input,
+html[data-theme='dark'] .range-filter input,
+html[data-theme='dark'] .filters input,
+html[data-theme='dark'] .filters select,
+html[data-theme='dark'] .date-filter select,
+html[data-theme='dark'] .sync-textarea,
+html[data-theme='dark'] .modal-card input,
+html[data-theme='dark'] .modal-card select,
+html[data-theme='dark'] .modal-card textarea {
+  background: linear-gradient(180deg, rgba(20, 30, 38, 0.92), rgba(17, 25, 33, 0.88)) !important;
   color: #eefafd !important;
   border: 1px solid rgba(151, 183, 199, 0.16) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-html[data-theme="dark"] input::placeholder,
-
-html[data-theme="dark"] textarea::placeholder {
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
   color: #79909b !important;
 }
 
-html[data-theme="dark"] .modal-backdrop,
-
-html[data-theme="dark"] .pdf-preview-overlay {
+html[data-theme='dark'] .modal-backdrop,
+html[data-theme='dark'] .pdf-preview-overlay {
   background: rgba(4, 8, 12, 0.52) !important;
 }
-html[data-theme="dark"] .payment-card {
+
+html[data-theme='dark'] .payment-card {
   filter: saturate(1.12) brightness(1.02) contrast(1.05);
 }
+
+
+/* ---------- 13. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .theme-switcher {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ---------- 14. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .pdf-preview-toolbar span {
     font-size: 0.86rem;
@@ -777,7 +871,6 @@ html[data-theme="dark"] .payment-card {
 button,
 input,
 select,
-
 textarea {
   font-family: inherit;
 }
@@ -797,7 +890,6 @@ label,
 .text-btn,
 .theme-choice-btn strong,
 .user-chip,
-
 .auth-badge {
   font-weight: var(--app-font-weight-strong, 700);
 }
@@ -807,14 +899,17 @@ label,
 .theme-choice-btn small,
 .account-label,
 .sync-status,
-
 .auth-status {
   font-weight: var(--app-font-weight, 500);
 }
+
+
+/* ---------- 15. Ayarlar panel ana  (.settings-panel-main) ---------- */
 .settings-panel-main {
   display: grid;
   gap: 22px;
 }
+
 .settings-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -823,43 +918,56 @@ label,
   max-width: none;
   width: 100%;
 }
+
 .settings-block {
   display: grid;
   gap: 16px;
   width: 100%;
 }
+
 .compact-heading {
   margin-bottom: 0;
 }
+
 .settings-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   max-width: none;
 }
+
+
+/* ---------- 16. Yazı tipi boyut denetim  (.font-size-control) ---------- */
 .font-size-control {
   display: grid;
   gap: 12px;
   max-width: 100%;
 }
+
 .font-size-headline {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
+
 .font-size-actions {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr) 72px;
   gap: 12px;
   align-items: center;
 }
+
 .font-size-actions button {
   min-height: 48px;
 }
+
 #settingsFontSize {
   width: 100%;
 }
+
+
+/* ---------- 17. Ayarlar önizleme kart  (.settings-preview-card) ---------- */
 .settings-preview-card {
   padding: 18px;
   border-radius: 24px;
@@ -867,12 +975,17 @@ label,
   background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(255, 255, 255, 0.84));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
+
 .settings-preview-card p:last-child {
   margin-bottom: 0;
 }
+
 .settings-actions > button {
   width: 100%;
 }
+
+
+/* ---------- 18. Bildirim ayarlar kart  (.notification-settings-card) ---------- */
 .notification-settings-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -882,27 +995,32 @@ label,
   border: 1px solid rgba(20, 184, 166, 0.18);
   border-radius: 22px;
   background:
-    linear-gradient(135deg, rgba(204, 251, 241, 0.48), rgba(255, 255, 255, 0.80)),
-    rgba(255, 255, 255, 0.70);
+    linear-gradient(135deg, rgba(204, 251, 241, 0.48), rgba(255, 255, 255, 0.8)),
+    rgba(255, 255, 255, 0.7);
 }
 
 .notification-settings-card strong,
-
 .notification-settings-card small {
   display: block;
 }
+
 .notification-settings-card small {
   margin-top: 4px;
   color: var(--muted);
   font-weight: var(--app-font-weight, 500);
 }
+
 .notification-settings-card button {
   min-width: 170px;
 }
+
 .notification-settings-card .ios-switch {
   min-width: 0;
   width: auto;
 }
+
+
+/* ---------- 19. İos switch  (.ios-switch) ---------- */
 .ios-switch {
   display: inline-flex;
   align-items: center;
@@ -916,6 +1034,7 @@ label,
   box-shadow: none !important;
   cursor: pointer;
 }
+
 .ios-switch-track {
   position: relative;
   width: 58px;
@@ -925,8 +1044,11 @@ label,
   border: 1px solid rgba(15, 118, 110, 0.18);
   background: #cbd5e1;
   box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.18);
-  transition: background 180ms ease, border-color 180ms ease;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
 }
+
 .ios-switch-thumb {
   position: absolute;
   top: 2px;
@@ -938,105 +1060,123 @@ label,
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
   transition: transform 180ms ease;
 }
+
 .ios-switch.is-on .ios-switch-track {
   border-color: rgba(16, 185, 129, 0.42);
   background: linear-gradient(135deg, #2dd4bf, #10b981);
 }
+
 .ios-switch.is-on .ios-switch-thumb {
   transform: translateX(24px);
 }
+
 .ios-switch-text {
   min-width: 58px;
   text-align: left;
 }
+
 .ios-switch:disabled {
   cursor: not-allowed;
   opacity: 0.64;
 }
+
 #categoryManageModal .modal-actions {
   position: sticky;
   bottom: 0;
   z-index: 4;
   padding-top: 16px;
   margin-top: 18px;
-  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.96) 28%, rgba(255,255,255,0.98) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.96) 28%,
+    rgba(255, 255, 255, 0.98) 100%
+  );
 }
 
-html[data-theme="dark"] .category-topline,
-html[data-theme="dark"] .category-topline span,
-html[data-theme="dark"] .category-breakdown strong,
-html[data-theme="dark"] .wealth-legend-row strong,
-html[data-theme="dark"] .wealth-legend-row span,
-html[data-theme="dark"] #summaryView .panel > p,
-
-html[data-theme="dark"] #summaryView .panel span {
+html[data-theme='dark'] .category-topline,
+html[data-theme='dark'] .category-topline span,
+html[data-theme='dark'] .category-breakdown strong,
+html[data-theme='dark'] .wealth-legend-row strong,
+html[data-theme='dark'] .wealth-legend-row span,
+html[data-theme='dark'] #summaryView .panel > p,
+html[data-theme='dark'] #summaryView .panel span {
   color: #eaf7fb !important;
 }
-html[data-theme="dark"] .category-bar {
+
+html[data-theme='dark'] .category-bar {
   background: rgba(228, 241, 245, 0.18);
 }
-html[data-theme="dark"] .settings-preview-card {
+
+html[data-theme='dark'] .settings-preview-card {
   background: linear-gradient(135deg, rgba(32, 176, 159, 0.12), rgba(18, 26, 34, 0.92));
   border-color: rgba(151, 183, 199, 0.16);
 }
-html[data-theme="dark"] .notification-settings-card {
+
+html[data-theme='dark'] .notification-settings-card {
   border-color: rgba(94, 224, 209, 0.18);
   background:
     linear-gradient(135deg, rgba(20, 184, 166, 0.13), rgba(15, 23, 32, 0.88)),
     rgba(17, 24, 34, 0.84);
 }
-html[data-theme="dark"] .ios-switch {
+
+html[data-theme='dark'] .ios-switch {
   color: #f0fafc;
 }
-html[data-theme="dark"] .ios-switch-track {
-  border-color: rgba(151, 183, 199, 0.20);
+
+html[data-theme='dark'] .ios-switch-track {
+  border-color: rgba(151, 183, 199, 0.2);
   background: #334155;
 }
-html[data-theme="dark"] .ios-switch.is-on .ios-switch-track {
-  border-color: rgba(94, 224, 209, 0.40);
+
+html[data-theme='dark'] .ios-switch.is-on .ios-switch-track {
+  border-color: rgba(94, 224, 209, 0.4);
   background: linear-gradient(135deg, #2dd4bf, #059669);
 }
-html[data-theme="dark"] #categoryManageModal .modal-actions {
-  background: linear-gradient(180deg, rgba(18,26,34,0), rgba(18,26,34,0.94) 30%, rgba(18,26,34,0.98) 100%);
+
+html[data-theme='dark'] #categoryManageModal .modal-actions {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 26, 34, 0),
+    rgba(18, 26, 34, 0.94) 30%,
+    rgba(18, 26, 34, 0.98) 100%
+  );
 }
 
-html[data-theme="dark"] .category-row,
-html[data-theme="dark"] .category-breakdown,
-html[data-theme="dark"] .summary-card,
-html[data-theme="dark"] .history-panel,
-
-html[data-theme="dark"] .user-chip {
+html[data-theme='dark'] .category-row,
+html[data-theme='dark'] .category-breakdown,
+html[data-theme='dark'] .summary-card,
+html[data-theme='dark'] .history-panel,
+html[data-theme='dark'] .user-chip {
   color: #d9ebf1;
 }
 
-html[data-theme="dark"] .ghost-btn,
-html[data-theme="dark"] .logout-btn,
-html[data-theme="dark"] .text-btn,
-
-html[data-theme="dark"] .theme-choice-btn {
+html[data-theme='dark'] .ghost-btn,
+html[data-theme='dark'] .logout-btn,
+html[data-theme='dark'] .text-btn,
+html[data-theme='dark'] .theme-choice-btn {
   color: #f0fafc !important;
 }
 
-html[data-theme="dark"] .danger-lite-btn,
-
-html[data-theme="dark"] .danger-btn {
+html[data-theme='dark'] .danger-lite-btn,
+html[data-theme='dark'] .danger-btn {
   color: #fff8f6 !important;
 }
 
-html[data-theme="dark"] .transaction-amount.income,
-
-html[data-theme="dark"] .payment-card-amount.income {
+html[data-theme='dark'] .transaction-amount.income,
+html[data-theme='dark'] .payment-card-amount.income {
   color: #7cf0cc !important;
 }
 
-html[data-theme="dark"] .transaction-amount.expense,
-
-html[data-theme="dark"] .payment-card-amount.expense {
+html[data-theme='dark'] .transaction-amount.expense,
+html[data-theme='dark'] .payment-card-amount.expense {
   color: #ff9a86 !important;
 }
+
+
+/* ---------- 20. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   .settings-grid,
-  
   .settings-form-grid {
     grid-template-columns: 1fr;
   }
@@ -1053,101 +1193,115 @@ html[data-theme="dark"] .payment-card-amount.expense {
     justify-content: space-between;
   }
 }
-html[data-theme="dark"] .topbar {
+
+
+/* ---------- 21. Üst çubuk  (html[data-theme='dark'] .topbar) ---------- */
+html[data-theme='dark'] .topbar {
   background: linear-gradient(135deg, rgba(17, 25, 33, 0.92), rgba(12, 19, 28, 0.88)) !important;
   border: 1px solid rgba(136, 168, 183, 0.18) !important;
-  box-shadow: 0 18px 42px rgba(3, 8, 14, 0.34), inset 0 1px 0 rgba(255,255,255,0.03) !important;
+  box-shadow:
+    0 18px 42px rgba(3, 8, 14, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
 }
 
-html[data-theme="dark"] .topbar h1,
-html[data-theme="dark"] .topbar strong {
+html[data-theme='dark'] .topbar h1,
+html[data-theme='dark'] .topbar strong {
   color: #f2fbff !important;
 }
 
-html[data-theme="dark"] .topbar p {
+html[data-theme='dark'] .topbar p {
   color: #b9d0da !important;
 }
-html[data-theme="dark"] .topbar .panel-kicker {
+
+html[data-theme='dark'] .topbar .panel-kicker {
   color: #77ead8 !important;
 }
-html[data-theme="dark"] .topbar .user-chip {
-  background: linear-gradient(135deg, rgba(32, 176, 159, 0.28), rgba(64, 131, 197, 0.22)) !important;
+
+html[data-theme='dark'] .topbar .user-chip {
+  background: linear-gradient(
+    135deg,
+    rgba(32, 176, 159, 0.28),
+    rgba(64, 131, 197, 0.22)
+  ) !important;
   border: 1px solid rgba(138, 206, 195, 0.28) !important;
   color: #eafcff !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 26px rgba(0,0,0,0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 26px rgba(0, 0, 0, 0.18) !important;
 }
 
-html[data-theme="dark"] #paymentAccountModal .modal-actions,
-html[data-theme="dark"] #paymentAccountPayModal .modal-actions,
-html[data-theme="dark"] #assetEditModal .modal-actions,
-html[data-theme="dark"] #categoryAddModal .modal-actions,
-html[data-theme="dark"] #transactionEditModal .modal-actions,
-html[data-theme="dark"] #besModal .modal-actions,
 
-html[data-theme="dark"] #paymentAccountRecordsModal .modal-actions {
+/* ---------- 22. Paymentaccountmodal  (html[data-theme='dark'] #paymentAccountM) ---------- */
+html[data-theme='dark'] #paymentAccountModal .modal-actions,
+html[data-theme='dark'] #paymentAccountPayModal .modal-actions,
+html[data-theme='dark'] #assetEditModal .modal-actions,
+html[data-theme='dark'] #categoryAddModal .modal-actions,
+html[data-theme='dark'] #transactionEditModal .modal-actions,
+html[data-theme='dark'] #besModal .modal-actions,
+html[data-theme='dark'] #paymentAccountRecordsModal .modal-actions {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   padding: 0 !important;
 }
 
-html[data-theme="dark"] #paymentAccountModal .modal-actions > button,
-html[data-theme="dark"] #paymentAccountPayModal .modal-actions > button,
-html[data-theme="dark"] #assetEditModal .modal-actions > button,
-html[data-theme="dark"] #categoryAddModal .modal-actions > button,
-html[data-theme="dark"] #transactionEditModal .modal-actions > button,
-html[data-theme="dark"] #besModal .modal-actions > button,
-
-html[data-theme="dark"] #paymentAccountRecordsModal .modal-actions > button {
+html[data-theme='dark'] #paymentAccountModal .modal-actions > button,
+html[data-theme='dark'] #paymentAccountPayModal .modal-actions > button,
+html[data-theme='dark'] #assetEditModal .modal-actions > button,
+html[data-theme='dark'] #categoryAddModal .modal-actions > button,
+html[data-theme='dark'] #transactionEditModal .modal-actions > button,
+html[data-theme='dark'] #besModal .modal-actions > button,
+html[data-theme='dark'] #paymentAccountRecordsModal .modal-actions > button {
   min-height: 52px !important;
   width: 100% !important;
 }
 
-html[data-theme="dark"] #paymentAccountModal .ghost-btn,
-html[data-theme="dark"] #paymentAccountPayModal .ghost-btn,
-html[data-theme="dark"] #assetEditModal .ghost-btn,
-html[data-theme="dark"] #categoryAddModal .ghost-btn,
-html[data-theme="dark"] #transactionEditModal .ghost-btn,
-html[data-theme="dark"] #besModal .ghost-btn,
-
-html[data-theme="dark"] #paymentAccountRecordsModal .ghost-btn {
+html[data-theme='dark'] #paymentAccountModal .ghost-btn,
+html[data-theme='dark'] #paymentAccountPayModal .ghost-btn,
+html[data-theme='dark'] #assetEditModal .ghost-btn,
+html[data-theme='dark'] #categoryAddModal .ghost-btn,
+html[data-theme='dark'] #transactionEditModal .ghost-btn,
+html[data-theme='dark'] #besModal .ghost-btn,
+html[data-theme='dark'] #paymentAccountRecordsModal .ghost-btn {
   background: linear-gradient(135deg, rgba(69, 81, 96, 0.92), rgba(50, 61, 75, 0.96)) !important;
   border: 1px solid rgba(141, 162, 181, 0.22) !important;
   color: #f3fbff !important;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.05) !important;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 
-html[data-theme="dark"] #paymentAccountModal .primary-btn,
-html[data-theme="dark"] #paymentAccountPayModal .primary-btn,
-html[data-theme="dark"] #assetEditModal .primary-btn,
-html[data-theme="dark"] #categoryAddModal .primary-btn,
-html[data-theme="dark"] #transactionEditModal .primary-btn,
-html[data-theme="dark"] #besModal .primary-btn,
-html[data-theme="dark"] #paymentAccountRecordsModal .primary-btn,
-html[data-theme="dark"] #paymentAccountModal .success-btn,
-html[data-theme="dark"] #paymentAccountPayModal .success-btn,
-html[data-theme="dark"] #assetEditModal .success-btn,
-html[data-theme="dark"] #categoryAddModal .success-btn,
-html[data-theme="dark"] #transactionEditModal .success-btn,
-html[data-theme="dark"] #besModal .success-btn,
-
-html[data-theme="dark"] #paymentAccountRecordsModal .success-btn {
+html[data-theme='dark'] #paymentAccountModal .primary-btn,
+html[data-theme='dark'] #paymentAccountPayModal .primary-btn,
+html[data-theme='dark'] #assetEditModal .primary-btn,
+html[data-theme='dark'] #categoryAddModal .primary-btn,
+html[data-theme='dark'] #transactionEditModal .primary-btn,
+html[data-theme='dark'] #besModal .primary-btn,
+html[data-theme='dark'] #paymentAccountRecordsModal .primary-btn,
+html[data-theme='dark'] #paymentAccountModal .success-btn,
+html[data-theme='dark'] #paymentAccountPayModal .success-btn,
+html[data-theme='dark'] #assetEditModal .success-btn,
+html[data-theme='dark'] #categoryAddModal .success-btn,
+html[data-theme='dark'] #transactionEditModal .success-btn,
+html[data-theme='dark'] #besModal .success-btn,
+html[data-theme='dark'] #paymentAccountRecordsModal .success-btn {
   color: #07332e !important;
 }
 
-html[data-theme="dark"] #paymentAccountModal .modal-card .panel-heading p,
-html[data-theme="dark"] #paymentAccountModal .modal-card .panel-heading h2,
-html[data-theme="dark"] #paymentAccountModal .modal-card .panel-note,
-html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-heading p,
-html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-heading h2,
-
-html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
+html[data-theme='dark'] #paymentAccountModal .modal-card .panel-heading p,
+html[data-theme='dark'] #paymentAccountModal .modal-card .panel-heading h2,
+html[data-theme='dark'] #paymentAccountModal .modal-card .panel-note,
+html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-heading p,
+html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-heading h2,
+html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
   color: #e9f7fb !important;
 }
+
+
+/* ---------- 23. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .topbar-menu,
   .topbar-menu.sidebar-toggle,
-  
   .sidebar-toggle.topbar-menu {
     top: max(16px, env(safe-area-inset-top)) !important;
     left: max(16px, env(safe-area-inset-left)) !important;
@@ -1156,8 +1310,10 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
     padding: 12px !important;
     border-radius: 18px !important;
     background: linear-gradient(180deg, rgba(26, 56, 82, 0.92), rgba(16, 38, 58, 0.96)) !important;
-    border: 1px solid rgba(255,255,255,0.16) !important;
-    box-shadow: 0 14px 30px rgba(8, 22, 35, 0.26), inset 0 1px 0 rgba(255,255,255,0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow:
+      0 14px 30px rgba(8, 22, 35, 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     overflow: visible !important;
@@ -1165,11 +1321,10 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
 
   .topbar-menu span,
   .topbar-menu.sidebar-toggle span,
-  
   .sidebar-toggle.topbar-menu span {
     width: 24px !important;
     background: #ffffff !important;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.02);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02);
   }
 
   #entryModal .modal-card,
@@ -1178,7 +1333,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #paymentAccountModal .modal-card,
   #paymentAccountPayModal .modal-card,
   #paymentAccountRecordsModal .modal-card,
-  
   #assetEditModal .modal-card {
     display: flex !important;
     flex-direction: column !important;
@@ -1191,7 +1345,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #paymentAccountModal form,
   #paymentAccountPayModal form,
   #paymentAccountRecordsModal .profile-form,
-  
   #assetEditModal form {
     flex: 1 1 auto;
     min-height: 0;
@@ -1203,7 +1356,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   }
 
   #entryModal .entry-form > button.primary-btn,
-  
   #besModal .profile-form > button.primary-btn {
     position: sticky !important;
     bottom: 68px !important;
@@ -1217,7 +1369,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #paymentAccountModal .auth-actions,
   #paymentAccountPayModal .auth-actions,
   #paymentAccountRecordsModal .modal-actions,
-  
   #assetEditModal .auth-actions {
     position: sticky !important;
     bottom: 0 !important;
@@ -1225,7 +1376,12 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
     margin-top: 14px !important;
     padding-top: 12px !important;
     padding-bottom: calc(4px + env(safe-area-inset-bottom)) !important;
-    background: linear-gradient(180deg, rgba(245,249,248,0), rgba(245,249,248,0.96) 24%, rgba(245,249,248,0.99) 100%) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 249, 248, 0),
+      rgba(245, 249, 248, 0.96) 24%,
+      rgba(245, 249, 248, 0.99) 100%
+    ) !important;
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
@@ -1236,32 +1392,38 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #paymentAccountModal .auth-actions > button,
   #paymentAccountPayModal .auth-actions > button,
   #paymentAccountRecordsModal .modal-actions > button,
-  
   #assetEditModal .auth-actions > button {
     min-height: 52px !important;
   }
 }
+
 @media (max-width: 768px) {
-  html[data-theme="dark"] .topbar-menu,
-  html[data-theme="dark"] .topbar-menu.sidebar-toggle,
-  
-  html[data-theme="dark"] .sidebar-toggle.topbar-menu {
+  html[data-theme='dark'] .topbar-menu,
+  html[data-theme='dark'] .topbar-menu.sidebar-toggle,
+  html[data-theme='dark'] .sidebar-toggle.topbar-menu {
     background: linear-gradient(180deg, rgba(16, 29, 43, 0.94), rgba(10, 20, 31, 0.98)) !important;
     border-color: rgba(151, 183, 199, 0.18) !important;
-    box-shadow: 0 16px 34px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.05) !important;
+    box-shadow:
+      0 16px 34px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
   }
 
-  html[data-theme="dark"] #entryModal .modal-actions,
-  html[data-theme="dark"] #besModal .modal-actions,
-  html[data-theme="dark"] #transactionEditModal .auth-actions,
-  html[data-theme="dark"] #paymentAccountModal .auth-actions,
-  html[data-theme="dark"] #paymentAccountPayModal .auth-actions,
-  html[data-theme="dark"] #paymentAccountRecordsModal .modal-actions,
-  
-  html[data-theme="dark"] #assetEditModal .auth-actions {
-    background: linear-gradient(180deg, rgba(11,18,26,0), rgba(11,18,26,0.94) 24%, rgba(11,18,26,0.98) 100%) !important;
+  html[data-theme='dark'] #entryModal .modal-actions,
+  html[data-theme='dark'] #besModal .modal-actions,
+  html[data-theme='dark'] #transactionEditModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountPayModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountRecordsModal .modal-actions,
+  html[data-theme='dark'] #assetEditModal .auth-actions {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 18, 26, 0),
+      rgba(11, 18, 26, 0.94) 24%,
+      rgba(11, 18, 26, 0.98) 100%
+    ) !important;
   }
 }
+
 @media (max-width: 768px) {
   .brand-block #mobileMenuButton.sidebar-toggle {
     width: 52px !important;
@@ -1284,7 +1446,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #transactionEditModal .modal-card,
   #assetEditModal .modal-card,
   #paymentAccountModal .modal-card,
-  
   #paymentAccountPayModal .modal-card {
     position: relative !important;
     overflow: hidden !important;
@@ -1295,7 +1456,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #transactionEditModal #transactionEditForm,
   #assetEditModal #assetEditForm,
   #paymentAccountModal #paymentAccountForm,
-  
   #paymentAccountPayModal #paymentAccountPayForm {
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -1304,7 +1464,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   }
 
   #entryModal .modal-actions,
-  
   #besModal .modal-actions {
     position: absolute !important;
     left: 16px !important;
@@ -1313,13 +1472,17 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
     z-index: 20 !important;
     margin-top: 0 !important;
     padding: 10px 0 0 !important;
-    background: linear-gradient(180deg, rgba(245,249,248,0), rgba(245,249,248,0.96) 26%, rgba(245,249,248,0.99) 100%) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 249, 248, 0),
+      rgba(245, 249, 248, 0.96) 26%,
+      rgba(245, 249, 248, 0.99) 100%
+    ) !important;
   }
 
   #transactionEditModal .auth-actions,
   #assetEditModal .auth-actions,
   #paymentAccountModal .auth-actions,
-  
   #paymentAccountPayModal .auth-actions {
     position: sticky !important;
     left: 0 !important;
@@ -1329,7 +1492,12 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
     margin-top: 16px !important;
     padding-top: 14px !important;
     padding-bottom: calc(4px + env(safe-area-inset-bottom)) !important;
-    background: linear-gradient(180deg, rgba(245,249,248,0), rgba(245,249,248,0.96) 26%, rgba(245,249,248,0.99) 100%) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 249, 248, 0),
+      rgba(245, 249, 248, 0.96) 26%,
+      rgba(245, 249, 248, 0.99) 100%
+    ) !important;
   }
 
   #entryModal .modal-actions > button,
@@ -1337,7 +1505,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #transactionEditModal .auth-actions > button,
   #assetEditModal .auth-actions > button,
   #paymentAccountModal .auth-actions > button,
-  
   #paymentAccountPayModal .auth-actions > button {
     min-height: 52px !important;
     width: 100% !important;
@@ -1348,22 +1515,27 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #transactionEditModal .auth-actions > button + button,
   #assetEditModal .auth-actions > button + button,
   #paymentAccountModal .auth-actions > button + button,
-  
   #paymentAccountPayModal .auth-actions > button + button {
     margin-top: 10px !important;
   }
 }
+
 @media (max-width: 768px) {
-  html[data-theme="dark"] #entryModal .modal-actions,
-  html[data-theme="dark"] #besModal .modal-actions,
-  html[data-theme="dark"] #transactionEditModal .auth-actions,
-  html[data-theme="dark"] #assetEditModal .auth-actions,
-  html[data-theme="dark"] #paymentAccountModal .auth-actions,
-  
-  html[data-theme="dark"] #paymentAccountPayModal .auth-actions {
-    background: linear-gradient(180deg, rgba(11,18,26,0), rgba(11,18,26,0.94) 26%, rgba(11,18,26,0.985) 100%) !important;
+  html[data-theme='dark'] #entryModal .modal-actions,
+  html[data-theme='dark'] #besModal .modal-actions,
+  html[data-theme='dark'] #transactionEditModal .auth-actions,
+  html[data-theme='dark'] #assetEditModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountPayModal .auth-actions {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 18, 26, 0),
+      rgba(11, 18, 26, 0.94) 26%,
+      rgba(11, 18, 26, 0.985) 100%
+    ) !important;
   }
 }
+
 @media (max-width: 768px) {
   #entryModal .modal-card,
   #besModal .modal-card,
@@ -1371,7 +1543,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #assetEditModal .modal-card,
   #paymentAccountModal .modal-card,
   #paymentAccountPayModal .modal-card,
-  
   #paymentAccountRecordsModal .modal-card {
     display: flex !important;
     flex-direction: column !important;
@@ -1387,7 +1558,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #paymentAccountPayModal #paymentAccountPayForm,
   #paymentAccountRecordsModal .modal-card > .profile-form,
   #paymentAccountRecordsModal .modal-card > .panel,
-  
   #paymentAccountRecordsModal .modal-card > div:not(.modal-actions) {
     flex: 1 1 auto;
     min-height: 0;
@@ -1403,7 +1573,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #assetEditModal .auth-actions,
   #paymentAccountModal .auth-actions,
   #paymentAccountPayModal .auth-actions,
-  
   #paymentAccountRecordsModal .modal-actions {
     position: absolute !important;
     left: 16px !important;
@@ -1412,7 +1581,12 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
     z-index: 30 !important;
     margin: 0 !important;
     padding: 12px 0 0 !important;
-    background: linear-gradient(180deg, rgba(245,249,248,0), rgba(245,249,248,0.96) 26%, rgba(245,249,248,0.99) 100%) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 249, 248, 0),
+      rgba(245, 249, 248, 0.96) 26%,
+      rgba(245, 249, 248, 0.99) 100%
+    ) !important;
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
@@ -1423,7 +1597,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #assetEditModal .auth-actions > button,
   #paymentAccountModal .auth-actions > button,
   #paymentAccountPayModal .auth-actions > button,
-  
   #paymentAccountRecordsModal .modal-actions > button {
     width: 100% !important;
     min-height: 52px !important;
@@ -1435,7 +1608,6 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #assetEditModal .auth-actions > button + button,
   #paymentAccountModal .auth-actions > button + button,
   #paymentAccountPayModal .auth-actions > button + button,
-  
   #paymentAccountRecordsModal .modal-actions > button + button {
     margin-top: 10px !important;
   }
@@ -1444,45 +1616,54 @@ html[data-theme="dark"] #paymentAccountPayModal .modal-card .panel-note {
   #assetEditModal #assetEditStatus,
   #paymentAccountModal #paymentAccountStatus,
   #paymentAccountPayModal #paymentAccountPayStatus,
-  
   #entryModal #entryFormStatus {
     padding-bottom: 8px !important;
   }
 }
-@media (max-width: 768px) {
-  html[data-theme="dark"] #entryModal .modal-actions,
-html[data-theme="dark"] #besModal .modal-actions,
-html[data-theme="dark"] #transactionEditModal .auth-actions,
-html[data-theme="dark"] #assetEditModal .auth-actions,
-html[data-theme="dark"] #paymentAccountModal .auth-actions,
-html[data-theme="dark"] #paymentAccountPayModal .auth-actions,
 
-html[data-theme="dark"] #paymentAccountRecordsModal .modal-actions {
-    background: linear-gradient(180deg, rgba(11,18,26,0), rgba(11,18,26,0.94) 26%, rgba(11,18,26,0.985) 100%) !important;
+@media (max-width: 768px) {
+  html[data-theme='dark'] #entryModal .modal-actions,
+  html[data-theme='dark'] #besModal .modal-actions,
+  html[data-theme='dark'] #transactionEditModal .auth-actions,
+  html[data-theme='dark'] #assetEditModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountPayModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountRecordsModal .modal-actions {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 18, 26, 0),
+      rgba(11, 18, 26, 0.94) 26%,
+      rgba(11, 18, 26, 0.985) 100%
+    ) !important;
   }
 }
-html[data-theme="dark"] {
+
+html[data-theme='dark'] {
   color-scheme: dark;
 }
 
-html[data-theme="dark"] select,
-html[data-theme="dark"] select option,
 
-html[data-theme="dark"] select optgroup {
+/* ---------- 24. Düğmeler ve form öğeleri ---------- */
+html[data-theme='dark'] select,
+html[data-theme='dark'] select option,
+html[data-theme='dark'] select optgroup {
   background-color: #0f1922 !important;
   color: #eaf7fb !important;
 }
-html[data-theme="dark"] select {
+
+html[data-theme='dark'] select {
   border-color: rgba(93, 126, 145, 0.34) !important;
   box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.06) !important;
 }
-html[data-theme="dark"] select:focus {
+
+html[data-theme='dark'] select:focus {
   border-color: rgba(74, 222, 207, 0.68) !important;
   box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16) !important;
 }
 
-.modal-card .auth-actions,
 
+/* ---------- 25. Pencere kart  (.modal-card .auth-actions) ---------- */
+.modal-card .auth-actions,
 .modal-card .modal-actions {
   box-sizing: border-box !important;
   display: grid !important;
@@ -1496,13 +1677,11 @@ html[data-theme="dark"] select:focus {
 }
 
 .modal-card .auth-actions:has(> button:only-child),
-
 .modal-card .modal-actions:has(> button:only-child) {
   grid-template-columns: 1fr !important;
 }
 
 .modal-card .auth-actions > button,
-
 .modal-card .modal-actions > button {
   width: 100% !important;
   max-width: 100% !important;
@@ -1512,10 +1691,12 @@ html[data-theme="dark"] select:focus {
 }
 
 .modal-card .auth-actions > button + button,
-
 .modal-card .modal-actions > button + button {
   margin-top: 0 !important;
 }
+
+
+/* ---------- 26. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .modal-backdrop {
     justify-content: center !important;
@@ -1525,13 +1706,14 @@ html[data-theme="dark"] select:focus {
   .modal-card,
   .delete-modal,
   .confirm-modal,
-  
   .wide-modal {
     display: flex !important;
     flex-direction: column !important;
     width: calc(100vw - 24px) !important;
     max-width: calc(100vw - 24px) !important;
-    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    max-height: calc(
+      100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    ) !important;
     min-height: 0 !important;
     margin: auto !important;
     overflow: hidden !important;
@@ -1540,14 +1722,12 @@ html[data-theme="dark"] select:focus {
 
   .modal-card > .panel-heading,
   .modal-card form > .panel-heading,
-  
   .modal-card .profile-form > .panel-heading {
     flex: 0 0 auto !important;
     margin-bottom: 12px !important;
   }
 
   #entryModal #entryFormMount,
-  
   #besModal #besFormMount {
     flex: 1 1 auto !important;
     min-height: 0 !important;
@@ -1558,7 +1738,6 @@ html[data-theme="dark"] select:focus {
   }
 
   #entryModal #entryForm,
-  
   #besModal #besForm {
     padding-bottom: 0 !important;
   }
@@ -1566,7 +1745,6 @@ html[data-theme="dark"] select:focus {
   #entryModal .modal-actions,
   #besModal .modal-actions,
   #genericConfirmModal .modal-actions,
-  
   #categoryManageModal .modal-actions {
     position: relative !important;
     inset: auto !important;
@@ -1577,18 +1755,22 @@ html[data-theme="dark"] select:focus {
     z-index: 3 !important;
     margin: 12px 0 0 !important;
     padding: 12px 0 calc(2px + env(safe-area-inset-bottom)) !important;
-    background: linear-gradient(180deg, rgba(245,249,248,0), rgba(245,249,248,0.96) 28%, rgba(245,249,248,0.99) 100%) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 249, 248, 0),
+      rgba(245, 249, 248, 0.96) 28%,
+      rgba(245, 249, 248, 0.99) 100%
+    ) !important;
     backdrop-filter: blur(14px) saturate(140%);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
   }
 
   #assetEditModal .modal-card > form,
-#categoryAddModal .modal-card > form,
-#transactionEditModal .modal-card > form,
-#paymentAccountModal .modal-card > form,
-#paymentAccountPayModal .modal-card > form,
-
-#deleteAccountModal .modal-card > form {
+  #categoryAddModal .modal-card > form,
+  #transactionEditModal .modal-card > form,
+  #paymentAccountModal .modal-card > form,
+  #paymentAccountPayModal .modal-card > form,
+  #deleteAccountModal .modal-card > form {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     max-height: 100% !important;
@@ -1599,14 +1781,13 @@ html[data-theme="dark"] select:focus {
   }
 
   #assetEditModal .auth-actions,
-#categoryAddModal .auth-actions,
-#transactionEditModal .auth-actions,
-#paymentAccountModal .auth-actions,
-#paymentAccountPayModal .auth-actions,
-#deleteAccountModal .auth-actions,
-#confirmDeleteAccountModal .auth-actions,
-
-#confirmPaymentAccountDeleteModal .auth-actions {
+  #categoryAddModal .auth-actions,
+  #transactionEditModal .auth-actions,
+  #paymentAccountModal .auth-actions,
+  #paymentAccountPayModal .auth-actions,
+  #deleteAccountModal .auth-actions,
+  #confirmDeleteAccountModal .auth-actions,
+  #confirmPaymentAccountDeleteModal .auth-actions {
     position: sticky !important;
     inset: auto !important;
     left: auto !important;
@@ -1616,14 +1797,18 @@ html[data-theme="dark"] select:focus {
     z-index: 8 !important;
     margin: 14px 0 0 !important;
     padding: 12px 0 calc(2px + env(safe-area-inset-bottom)) !important;
-    background: linear-gradient(180deg, rgba(245,249,248,0), rgba(245,249,248,0.96) 28%, rgba(245,249,248,0.99) 100%) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 249, 248, 0),
+      rgba(245, 249, 248, 0.96) 28%,
+      rgba(245, 249, 248, 0.99) 100%
+    ) !important;
     backdrop-filter: blur(14px) saturate(140%);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
   }
 
   #paymentAccountRecordsModal .modal-card > .profile-form,
   #confirmDeleteAccountModal .modal-card > .profile-form,
-  
   #confirmPaymentAccountDeleteModal .modal-card > .profile-form {
     display: flex !important;
     flex-direction: column !important;
@@ -1634,7 +1819,6 @@ html[data-theme="dark"] select:focus {
   }
 
   #paymentAccountRecordsModal .account-records-list,
-  
   #categoryManageModal .category-manage-list {
     flex: 1 1 auto !important;
     min-height: 0 !important;
@@ -1647,7 +1831,6 @@ html[data-theme="dark"] select:focus {
 
   #paymentAccountRecordsModal .auth-actions,
   #confirmDeleteAccountModal .auth-actions,
-  
   #confirmPaymentAccountDeleteModal .auth-actions {
     position: relative !important;
     inset: auto !important;
@@ -1662,7 +1845,6 @@ html[data-theme="dark"] select:focus {
   .modal-card .auth-actions,
   .modal-card .modal-actions,
   .modal-card .auth-actions:has(> button:only-child),
-  
   .modal-card .modal-actions:has(> button:only-child) {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
@@ -1671,43 +1853,47 @@ html[data-theme="dark"] select:focus {
   }
 
   .modal-card .auth-actions > button,
-  
   .modal-card .modal-actions > button {
     min-height: 52px !important;
     width: 100% !important;
     margin: 0 !important;
   }
 }
-@media (max-width: 768px) {
-  html[data-theme="dark"] #entryModal .modal-actions,
-html[data-theme="dark"] #besModal .modal-actions,
-html[data-theme="dark"] #genericConfirmModal .modal-actions,
-html[data-theme="dark"] #categoryManageModal .modal-actions,
-html[data-theme="dark"] #assetEditModal .auth-actions,
-html[data-theme="dark"] #categoryAddModal .auth-actions,
-html[data-theme="dark"] #transactionEditModal .auth-actions,
-html[data-theme="dark"] #paymentAccountModal .auth-actions,
-html[data-theme="dark"] #paymentAccountPayModal .auth-actions,
-html[data-theme="dark"] #deleteAccountModal .auth-actions,
-html[data-theme="dark"] #confirmDeleteAccountModal .auth-actions,
-html[data-theme="dark"] #confirmPaymentAccountDeleteModal .auth-actions,
 
-html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions {
-    background: linear-gradient(180deg, rgba(11,18,26,0), rgba(11,18,26,0.94) 28%, rgba(11,18,26,0.985) 100%) !important;
+@media (max-width: 768px) {
+  html[data-theme='dark'] #entryModal .modal-actions,
+  html[data-theme='dark'] #besModal .modal-actions,
+  html[data-theme='dark'] #genericConfirmModal .modal-actions,
+  html[data-theme='dark'] #categoryManageModal .modal-actions,
+  html[data-theme='dark'] #assetEditModal .auth-actions,
+  html[data-theme='dark'] #categoryAddModal .auth-actions,
+  html[data-theme='dark'] #transactionEditModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountPayModal .auth-actions,
+  html[data-theme='dark'] #deleteAccountModal .auth-actions,
+  html[data-theme='dark'] #confirmDeleteAccountModal .auth-actions,
+  html[data-theme='dark'] #confirmPaymentAccountDeleteModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountRecordsModal .auth-actions {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 18, 26, 0),
+      rgba(11, 18, 26, 0.94) 28%,
+      rgba(11, 18, 26, 0.985) 100%
+    ) !important;
   }
 }
+
 @media (max-width: 768px) {
   :root {
-    --modal-footer-gap: 10px;
-    --modal-footer-space: 158px;
+    --modal-footer-gap:          10px;
+    --modal-footer-space:        158px;
     --modal-footer-single-space: 94px;
-    --modal-side-padding: 18px;
+    --modal-side-padding:        18px;
   }
 
   .modal-card,
   .delete-modal,
   .confirm-modal,
-  
   .wide-modal {
     position: relative !important;
   }
@@ -1721,7 +1907,6 @@ html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions {
   #transactionEditModal .auth-actions,
   #paymentAccountModal .auth-actions,
   #paymentAccountPayModal .auth-actions,
-  
   #deleteAccountModal .auth-actions {
     position: absolute !important;
     left: var(--modal-side-padding) !important;
@@ -1735,7 +1920,12 @@ html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions {
     padding: 12px 0 max(8px, env(safe-area-inset-bottom)) !important;
     grid-template-columns: 1fr !important;
     gap: var(--modal-footer-gap) !important;
-    background: linear-gradient(180deg, rgba(245,249,248,0), rgba(245,249,248,0.96) 24%, rgba(245,249,248,1) 100%) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 249, 248, 0),
+      rgba(245, 249, 248, 0.96) 24%,
+      rgba(245, 249, 248, 1) 100%
+    ) !important;
     border-radius: 0 0 18px 18px;
     backdrop-filter: blur(16px) saturate(145%);
     -webkit-backdrop-filter: blur(16px) saturate(145%);
@@ -1750,7 +1940,6 @@ html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions {
   #transactionEditModal .auth-actions:has(> button:only-child),
   #paymentAccountModal .auth-actions:has(> button:only-child),
   #paymentAccountPayModal .auth-actions:has(> button:only-child),
-  
   #deleteAccountModal .auth-actions:has(> button:only-child) {
     grid-template-columns: 1fr !important;
   }
@@ -1764,7 +1953,6 @@ html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions {
   #transactionEditModal .auth-actions > button,
   #paymentAccountModal .auth-actions > button,
   #paymentAccountPayModal .auth-actions > button,
-  
   #deleteAccountModal .auth-actions > button {
     min-height: 52px !important;
     width: 100% !important;
@@ -1779,13 +1967,11 @@ html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions {
   #transactionEditModal .modal-card > form,
   #paymentAccountModal .modal-card > form,
   #paymentAccountPayModal .modal-card > form,
-  
   #deleteAccountModal .modal-card > form {
     padding-bottom: var(--modal-footer-space) !important;
   }
 
   #categoryManageModal .category-manage-list,
-  
   #paymentAccountRecordsModal .account-records-list {
     padding-bottom: var(--modal-footer-single-space) !important;
   }
@@ -1793,17 +1979,21 @@ html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions {
     padding-bottom: var(--modal-footer-single-space) !important;
   }
 
-  html[data-theme="dark"] #entryModal .modal-actions,
-  html[data-theme="dark"] #besModal .modal-actions,
-  html[data-theme="dark"] #categoryManageModal .modal-actions,
-  html[data-theme="dark"] #paymentAccountRecordsModal .auth-actions,
-  html[data-theme="dark"] #assetEditModal .auth-actions,
-  html[data-theme="dark"] #categoryAddModal .auth-actions,
-  html[data-theme="dark"] #transactionEditModal .auth-actions,
-  html[data-theme="dark"] #paymentAccountModal .auth-actions,
-  html[data-theme="dark"] #paymentAccountPayModal .auth-actions,
-  
-  html[data-theme="dark"] #deleteAccountModal .auth-actions {
-    background: linear-gradient(180deg, rgba(11,18,26,0), rgba(11,18,26,0.94) 24%, rgba(11,18,26,0.99) 100%) !important;
+  html[data-theme='dark'] #entryModal .modal-actions,
+  html[data-theme='dark'] #besModal .modal-actions,
+  html[data-theme='dark'] #categoryManageModal .modal-actions,
+  html[data-theme='dark'] #paymentAccountRecordsModal .auth-actions,
+  html[data-theme='dark'] #assetEditModal .auth-actions,
+  html[data-theme='dark'] #categoryAddModal .auth-actions,
+  html[data-theme='dark'] #transactionEditModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountModal .auth-actions,
+  html[data-theme='dark'] #paymentAccountPayModal .auth-actions,
+  html[data-theme='dark'] #deleteAccountModal .auth-actions {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 18, 26, 0),
+      rgba(11, 18, 26, 0.94) 24%,
+      rgba(11, 18, 26, 0.99) 100%
+    ) !important;
   }
 }

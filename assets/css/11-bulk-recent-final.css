@@ -1,31 +1,52 @@
+/* ============================================================================
+   Akış Bütçe — Toplu son final
+   ----------------------------------------------------------------------------
+   Bu dosya toplu son final ile ilgili görünüm (stil) kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bu dosyada 37 bölüm vardır; her bölüm
+   "---------- N. Bölüm adı ----------" satırıyla başlar.
+   ============================================================================ */
+
+/* ---------- 1. Toplu kayıt panel  (.bulk-entry-panel) ---------- */
 .bulk-entry-panel {
   margin-top: 18px;
   overflow: hidden;
 }
+
+
+/* ---------- 2. Bulkentrymodal  (#bulkEntryModal .bulk-entry-modal) ---------- */
 #bulkEntryModal .bulk-entry-modal {
   width: min(1180px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
 }
+
 #bulkEntryModal .modal-body-scroll {
   min-width: 0;
   overflow-x: hidden;
 }
+
 #bulkEntryModal .bulk-entry-form {
   width: 100%;
   min-width: 0;
 }
+
+
+/* ---------- 3. Toplu kayıt form  (.bulk-entry-form) ---------- */
 .bulk-entry-form {
   display: grid;
   gap: 14px;
   width: 100%;
   min-width: 0;
 }
+
 .bulk-entry-rows {
   display: grid;
   gap: 12px;
   width: 100%;
   min-width: 0;
 }
+
 .bulk-entry-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -38,6 +59,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.72);
 }
+
 .bulk-entry-main-row,
 .bulk-entry-account-row,
 .bulk-entry-choice-row {
@@ -62,6 +84,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
+
 .bulk-entry-choice-group {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -88,6 +111,7 @@
 .bulk-entry-choice-group > .bulk-entry-debt-payment-options {
   grid-column: 2;
 }
+
 .bulk-entry-row-number {
   display: inline-grid;
   place-items: center;
@@ -100,6 +124,7 @@
   color: var(--text);
   font-weight: 800;
 }
+
 .bulk-entry-row label {
   display: flex;
   min-width: 0;
@@ -128,8 +153,8 @@
   cursor: pointer;
 }
 
-.bulk-entry-row .bulk-entry-installment-toggle input[type="checkbox"],
-.bulk-entry-row .bulk-entry-debt-payment-toggle input[type="checkbox"] {
+.bulk-entry-row .bulk-entry-installment-toggle input[type='checkbox'],
+.bulk-entry-row .bulk-entry-debt-payment-toggle input[type='checkbox'] {
   width: 20px !important;
   height: 20px !important;
   min-width: 20px !important;
@@ -150,6 +175,7 @@
   gap: 6px;
   min-width: 0;
 }
+
 .bulk-entry-note-field {
   grid-column: 1 / -1;
   align-self: start;
@@ -166,6 +192,7 @@
   font-size: 0.78rem;
   line-height: 1.4;
 }
+
 .bulk-entry-form input,
 .bulk-entry-form select {
   width: 100%;
@@ -177,11 +204,13 @@
   color: var(--text);
   font: inherit;
 }
+
 .bulk-entry-form input:focus,
 .bulk-entry-form select:focus {
   outline: 2px solid rgba(9, 166, 129, 0.24);
   border-color: rgba(9, 166, 129, 0.55);
 }
+
 .bulk-entry-remove {
   display: inline-flex;
   grid-column: 1 / -1;
@@ -193,6 +222,7 @@
   padding-inline: 10px;
   text-align: center;
 }
+
 .bulk-entry-row-error {
   grid-column: 1 / -1;
   min-height: 18px;
@@ -201,6 +231,7 @@
   font-size: 0.82rem;
   font-weight: 700;
 }
+
 .bulk-entry-actions {
   display: flex;
   flex-wrap: wrap;
@@ -208,46 +239,57 @@
   width: 100%;
   min-width: 0;
 }
+
 .bulk-entry-actions > button {
   flex: 1 1 160px;
   min-width: 0;
 }
+
 #bulkEntryModal .bulk-entry-actions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   align-items: stretch;
   width: 100%;
 }
+
 #bulkEntryModal .bulk-entry-actions > button {
   width: 100%;
   min-width: 0;
 }
-html[data-theme="dark"] .bulk-entry-row {
+
+html[data-theme='dark'] .bulk-entry-row {
   border-color: rgba(148, 163, 184, 0.2);
   background: rgba(15, 23, 42, 0.68);
 }
 
-html[data-theme="dark"] .bulk-entry-row-number {
+html[data-theme='dark'] .bulk-entry-row-number {
   background: rgba(45, 212, 191, 0.16);
   color: #f8fafc;
 }
 
-html[data-theme="dark"] .bulk-entry-row .bulk-entry-installment-toggle,
-html[data-theme="dark"] .bulk-entry-row .bulk-entry-debt-payment-toggle {
+html[data-theme='dark'] .bulk-entry-row .bulk-entry-installment-toggle,
+html[data-theme='dark'] .bulk-entry-row .bulk-entry-debt-payment-toggle {
   border-color: rgba(148, 163, 184, 0.24);
   background: rgba(15, 23, 42, 0.58);
 }
-html[data-theme="dark"] .bulk-entry-form input,
-html[data-theme="dark"] .bulk-entry-form select {
+
+html[data-theme='dark'] .bulk-entry-form input,
+html[data-theme='dark'] .bulk-entry-form select {
   background: rgba(15, 23, 42, 0.88);
   border-color: rgba(148, 163, 184, 0.24);
   color: var(--text);
 }
+
+
+/* ---------- 4. Uyarlama: genişliği en az 721px olan ekranlar ---------- */
 @media (min-width: 721px) {
   .bulk-entry-debt-payment-options p {
     display: none;
   }
 }
+
+
+/* ---------- 5. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .bulk-entry-panel {
     margin-top: 14px;
@@ -316,9 +358,11 @@ html[data-theme="dark"] .bulk-entry-form select {
     line-height: 1.15 !important;
   }
 }
+
 .modal-backdrop {
   z-index: 20000 !important;
 }
+
 @media (max-width: 768px) {
   #cardsView .payment-account-list,
   .payment-account-list {
@@ -352,7 +396,8 @@ html[data-theme="dark"] .bulk-entry-form select {
     min-height: clamp(218px, 60vw, 272px) !important;
     max-height: none !important;
     margin-inline: auto !important;
-    padding: clamp(14px, 3.7vw, 18px) clamp(90px, 25vw, 112px) clamp(14px, 3.8vw, 18px) clamp(14px, 4vw, 18px) !important;
+    padding: clamp(14px, 3.7vw, 18px) clamp(90px, 25vw, 112px) clamp(14px, 3.8vw, 18px)
+      clamp(14px, 4vw, 18px) !important;
     border-radius: clamp(18px, 5vw, 24px) !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
@@ -386,7 +431,7 @@ html[data-theme="dark"] .bulk-entry-form select {
   .payment-card-bank {
     display: block !important;
     max-width: 100% !important;
-    font-size: clamp(0.50rem, 1.55vw, 0.62rem) !important;
+    font-size: clamp(0.5rem, 1.55vw, 0.62rem) !important;
     line-height: 1.05 !important;
     letter-spacing: 0.07em !important;
     white-space: nowrap !important;
@@ -504,7 +549,7 @@ html[data-theme="dark"] .bulk-entry-form select {
   .payment-card-details span {
     display: block !important;
     margin: 0 0 1px !important;
-    font-size: clamp(0.40rem, 1.25vw, 0.48rem) !important;
+    font-size: clamp(0.4rem, 1.25vw, 0.48rem) !important;
     line-height: 1.02 !important;
     letter-spacing: 0.03em !important;
     white-space: normal !important;
@@ -515,7 +560,7 @@ html[data-theme="dark"] .bulk-entry-form select {
   .payment-card-details strong {
     display: block !important;
     margin: 0 !important;
-    font-size: clamp(0.50rem, 1.55vw, 0.62rem) !important;
+    font-size: clamp(0.5rem, 1.55vw, 0.62rem) !important;
     line-height: 1.04 !important;
     white-space: normal !important;
     overflow-wrap: break-word !important;
@@ -601,6 +646,9 @@ html[data-theme="dark"] .bulk-entry-form select {
     justify-content: center !important;
   }
 }
+
+
+/* ---------- 6. Uyarlama: genişliği en fazla 360px olan ekranlar ---------- */
 @media (max-width: 360px) {
   #cardsView .payment-card,
   #cardsView .payment-card.bank_account,
@@ -617,7 +665,7 @@ html[data-theme="dark"] .bulk-entry-form select {
 
   #cardsView .payment-card h3,
   .payment-card h3 {
-    font-size: 0.80rem !important;
+    font-size: 0.8rem !important;
   }
 
   #cardsView .payment-card-number,
@@ -642,9 +690,12 @@ html[data-theme="dark"] .bulk-entry-form select {
     height: 27px !important;
     min-height: 27px !important;
     max-height: 27px !important;
-    font-size: 0.60rem !important;
+    font-size: 0.6rem !important;
   }
 }
+
+
+/* ---------- 7. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #appShell.app-shell:not([hidden]),
   .app-shell:not([hidden]) {
@@ -699,6 +750,9 @@ html[data-theme="dark"] .bulk-entry-form select {
     visibility: visible !important;
   }
 }
+
+
+/* ---------- 8. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .payment-card.credit_card .payment-card-actions,
   #cardsView .payment-card.credit_card .auth-actions.payment-card-actions,
@@ -713,6 +767,9 @@ html[data-theme="dark"] .bulk-entry-form select {
     align-content: center !important;
   }
 }
+
+
+/* ---------- 9. Uyarlama: genişliği en fazla 360px olan ekranlar ---------- */
 @media (max-width: 360px) {
   #cardsView .payment-card.credit_card .payment-card-actions,
   .payment-card.credit_card .payment-card-actions {
@@ -722,6 +779,7 @@ html[data-theme="dark"] .bulk-entry-form select {
     transform: translateY(-50%) !important;
   }
 }
+
 #recentTransactionsModal .modal-actions {
   display: flex !important;
   justify-content: center !important;
@@ -729,6 +787,7 @@ html[data-theme="dark"] .bulk-entry-form select {
   width: 100% !important;
   padding-top: 12px !important;
 }
+
 #recentTransactionsModal #closeRecentTransactionsButton {
   flex: 0 1 min(100%, 520px) !important;
   width: min(100%, 520px) !important;
@@ -739,6 +798,9 @@ html[data-theme="dark"] .bulk-entry-form select {
   text-align: center !important;
   white-space: nowrap !important;
 }
+
+
+/* ---------- 10. Recenttransactionslist  (#recentTransactionsList .transaction-ite) ---------- */
 #recentTransactionsList .transaction-item,
 .recent-transactions-modal #recentTransactionsList .transaction-item {
   display: grid !important;
@@ -748,10 +810,12 @@ html[data-theme="dark"] .bulk-entry-form select {
   width: 100% !important;
   min-width: 0 !important;
 }
+
 #recentTransactionsList .transaction-item > div:first-child {
   min-width: 0 !important;
   max-width: 100% !important;
 }
+
 #recentTransactionsList .transaction-side,
 .recent-transactions-modal #recentTransactionsList .transaction-side {
   display: grid !important;
@@ -764,12 +828,14 @@ html[data-theme="dark"] .bulk-entry-form select {
   min-width: max-content !important;
   max-width: none !important;
 }
+
 #recentTransactionsList .transaction-side .transaction-amount {
   min-width: 104px !important;
   margin-right: 0 !important;
   text-align: right !important;
   white-space: nowrap !important;
 }
+
 #recentTransactionsList .transaction-side .edit-transaction-btn,
 #recentTransactionsList .transaction-side .delete-transaction-btn,
 .recent-transactions-modal #recentTransactionsList .transaction-side button {
@@ -791,12 +857,17 @@ html[data-theme="dark"] .bulk-entry-form select {
   writing-mode: horizontal-tb !important;
   text-orientation: mixed !important;
 }
+
 #recentTransactionsList .transaction-side .edit-transaction-btn {
   min-width: 92px !important;
 }
+
 #recentTransactionsList .transaction-side .delete-transaction-btn {
   min-width: 58px !important;
 }
+
+
+/* ---------- 11. Uyarlama: genişliği en fazla 700px olan ekranlar ---------- */
 @media (max-width: 700px) {
   #recentTransactionsList .transaction-item,
   .recent-transactions-modal #recentTransactionsList .transaction-item {
@@ -819,6 +890,9 @@ html[data-theme="dark"] .bulk-entry-form select {
     text-align: left !important;
   }
 }
+
+
+/* ---------- 12. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   #recentTransactionsList .transaction-side,
   .recent-transactions-modal #recentTransactionsList .transaction-side {
@@ -840,9 +914,13 @@ html[data-theme="dark"] .bulk-entry-form select {
     min-width: 0 !important;
   }
 }
+
 :root {
   --mobile-bottom-safe-buffer: max(24px, calc(env(safe-area-inset-bottom) + 14px));
 }
+
+
+/* ---------- 13. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #appShell.app-shell:not([hidden]) > .workspace,
   .app-shell:not([hidden]) > .workspace,
@@ -856,13 +934,16 @@ html[data-theme="dark"] .bulk-entry-form select {
   }
 
   .view-section.active::after {
-    content: "";
+    content: '';
     display: block;
     width: 100%;
     height: 0;
     flex: 0 0 auto;
   }
 }
+
+
+/* ---------- 14. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     :root {
@@ -886,6 +967,9 @@ html[data-theme="dark"] .bulk-entry-form select {
     }
   }
 }
+
+
+/* ---------- 15. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   html.akis-pwa-standalone,
   html.akis-pwa-standalone body,
@@ -917,10 +1001,13 @@ html[data-theme="dark"] .bulk-entry-form select {
     -ms-overflow-style: none !important;
   }
 }
+
+
+/* ---------- 16. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     html.akis-pwa-standalone #appShell.app-shell:not([hidden]) > .workspace,
-html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
+    html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     html.akis-pwa-standalone .workspace {
       -webkit-overflow-scrolling: auto !important;
     }
@@ -933,24 +1020,40 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     }
   }
 }
+
 #paymentAccountRecordsModal .account-records-list,
-#paymentAccountRecordsModal .modal-card.modal-layout-standard > .modal-body-scroll > .profile-form > .account-records-list {
+#paymentAccountRecordsModal
+  .modal-card.modal-layout-standard
+  > .modal-body-scroll
+  > .profile-form
+  > .account-records-list {
   display: grid !important;
   gap: 18px !important;
   row-gap: 18px !important;
   padding-bottom: 18px !important;
 }
+
 #paymentAccountRecordsModal .account-records-list .account-record-item {
   margin: 0 !important;
 }
+
+
+/* ---------- 17. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   #paymentAccountRecordsModal .account-records-list,
-  #paymentAccountRecordsModal .modal-card.modal-layout-standard > .modal-body-scroll > .profile-form > .account-records-list {
+  #paymentAccountRecordsModal
+    .modal-card.modal-layout-standard
+    > .modal-body-scroll
+    > .profile-form
+    > .account-records-list {
     gap: 22px !important;
     row-gap: 22px !important;
     padding-bottom: 22px !important;
   }
 }
+
+
+/* ---------- 18. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #appShell.app-shell.menu-open > #topbarMenuButton.topbar-menu,
   .app-shell.menu-open > #topbarMenuButton.topbar-menu {
@@ -970,6 +1073,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     z-index: 2 !important;
   }
 }
+
+
+/* ---------- 19. Appshell  (#appShell.app-shell:not([hidden]) > .sid) ---------- */
 #appShell.app-shell:not([hidden]) > .sidebar,
 .app-shell:not([hidden]) > .sidebar {
   display: flex !important;
@@ -997,6 +1103,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
+
+
+/* ---------- 20. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.mobile-menu-open,
   body.mobile-menu-open {
@@ -1034,6 +1143,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     z-index: 2 !important;
   }
 }
+
+
+/* ---------- 21. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #historyView .history-heading,
   #historyView .panel-heading.history-heading {
@@ -1050,15 +1162,15 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
       minmax(0, 0.76fr)
       minmax(0, 0.76fr)
       minmax(0, 0.86fr)
-      minmax(0, 0.90fr)
+      minmax(0, 0.9fr)
       minmax(0, 1.04fr)
       minmax(0, 1.28fr)
       minmax(0, 0.58fr)
       minmax(0, 0.92fr)
-      minmax(0, 0.90fr)
+      minmax(0, 0.9fr)
       minmax(0, 0.72fr)
       minmax(0, 0.66fr) !important;
-    grid-template-areas: "start end type payment account searchInput searchBtn clear recent excel pdf" !important;
+    grid-template-areas: 'start end type payment account searchInput searchBtn clear recent excel pdf' !important;
     align-items: end !important;
     gap: 10px !important;
     width: 100% !important;
@@ -1070,20 +1182,42 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     scrollbar-width: none !important;
   }
 
-  #historyView .history-filters > .range-filter:nth-of-type(1) { grid-area: start !important; }
-  #historyView .history-filters > .range-filter:nth-of-type(2) { grid-area: end !important; }
+  #historyView .history-filters > .range-filter:nth-of-type(1) {
+    grid-area: start !important;
+  }
+  #historyView .history-filters > .range-filter:nth-of-type(2) {
+    grid-area: end !important;
+  }
   #historyView .history-filters > #filterType,
-  #historyView .history-filters > .custom-filter-select[data-for="filterType"] { grid-area: type !important; }
+  #historyView .history-filters > .custom-filter-select[data-for='filterType'] {
+    grid-area: type !important;
+  }
   #historyView .history-filters > #filterPaymentMethod,
-  #historyView .history-filters > .custom-filter-select[data-for="filterPaymentMethod"] { grid-area: payment !important; }
+  #historyView .history-filters > .custom-filter-select[data-for='filterPaymentMethod'] {
+    grid-area: payment !important;
+  }
   #historyView .history-filters > #filterPaymentAccount,
-  #historyView .history-filters > .custom-filter-select[data-for="filterPaymentAccount"] { grid-area: account !important; }
-  #historyView .history-filters > #searchInput { grid-area: searchInput !important; }
-  #historyView .history-filters > #historySearchButton { grid-area: searchBtn !important; }
-  #historyView .history-filters > #clearHistoryRangeButton { grid-area: clear !important; }
-  #historyView .history-filters > #openRecentTransactionsButton { grid-area: recent !important; }
-  #historyView .history-filters > #exportExcelButton { grid-area: excel !important; }
-  #historyView .history-filters > #exportPdfButton { grid-area: pdf !important; }
+  #historyView .history-filters > .custom-filter-select[data-for='filterPaymentAccount'] {
+    grid-area: account !important;
+  }
+  #historyView .history-filters > #searchInput {
+    grid-area: searchInput !important;
+  }
+  #historyView .history-filters > #historySearchButton {
+    grid-area: searchBtn !important;
+  }
+  #historyView .history-filters > #clearHistoryRangeButton {
+    grid-area: clear !important;
+  }
+  #historyView .history-filters > #openRecentTransactionsButton {
+    grid-area: recent !important;
+  }
+  #historyView .history-filters > #exportExcelButton {
+    grid-area: excel !important;
+  }
+  #historyView .history-filters > #exportPdfButton {
+    grid-area: pdf !important;
+  }
 
   #historyView .history-filters > *,
   #historyView .history-filters > .range-filter,
@@ -1113,7 +1247,7 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     height: 44px !important;
     padding-inline: 12px !important;
     border-radius: 14px !important;
-    font-size: 0.80rem !important;
+    font-size: 0.8rem !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -1128,6 +1262,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     text-align: center !important;
   }
 }
+
+
+/* ---------- 22. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #historyView .history-heading,
   #historyView .panel-heading.history-heading {
@@ -1144,6 +1281,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     margin: 0 !important;
   }
 }
+
+
+/* ---------- 23. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html:not(.history-compact-layout) body #appShell #historyView .history-heading,
   html.history-compact-layout body #appShell #historyView .history-heading,
@@ -1168,14 +1308,14 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
       minmax(0, 0.74fr)
       minmax(0, 0.82fr)
       minmax(0, 0.86fr)
-      minmax(0, 1.00fr)
+      minmax(0, 1fr)
       minmax(0, 1.24fr)
       minmax(0, 0.58fr)
       minmax(0, 0.84fr)
       minmax(0, 0.82fr)
       minmax(0, 0.68fr)
       minmax(0, 0.62fr) !important;
-    grid-template-areas: "start end type payment account searchInput searchBtn clear recent excel pdf" !important;
+    grid-template-areas: 'start end type payment account searchInput searchBtn clear recent excel pdf' !important;
     align-items: end !important;
     gap: 10px !important;
     width: 100% !important;
@@ -1187,38 +1327,98 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     scrollbar-width: none !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > .range-filter:nth-of-type(1),
-  html.history-compact-layout body #appShell #historyView .history-filters > .range-filter:nth-of-type(1) {
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .range-filter:nth-of-type(1),
+  html.history-compact-layout
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .range-filter:nth-of-type(1) {
     grid-area: start !important;
     grid-column: auto !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > .range-filter:nth-of-type(2),
-  html.history-compact-layout body #appShell #historyView .history-filters > .range-filter:nth-of-type(2) {
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .range-filter:nth-of-type(2),
+  html.history-compact-layout
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .range-filter:nth-of-type(2) {
     grid-area: end !important;
     grid-column: auto !important;
   }
 
   html:not(.history-compact-layout) body #appShell #historyView .history-filters > #filterType,
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > .custom-filter-select[data-for="filterType"],
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .custom-filter-select[data-for='filterType'],
   html.history-compact-layout body #appShell #historyView .history-filters > #filterType,
-  html.history-compact-layout body #appShell #historyView .history-filters > .custom-filter-select[data-for="filterType"] {
+  html.history-compact-layout
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .custom-filter-select[data-for='filterType'] {
     grid-area: type !important;
     grid-column: auto !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > #filterPaymentMethod,
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > .custom-filter-select[data-for="filterPaymentMethod"],
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #filterPaymentMethod,
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .custom-filter-select[data-for='filterPaymentMethod'],
   html.history-compact-layout body #appShell #historyView .history-filters > #filterPaymentMethod,
-  html.history-compact-layout body #appShell #historyView .history-filters > .custom-filter-select[data-for="filterPaymentMethod"] {
+  html.history-compact-layout
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .custom-filter-select[data-for='filterPaymentMethod'] {
     grid-area: payment !important;
     grid-column: auto !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > #filterPaymentAccount,
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > .custom-filter-select[data-for="filterPaymentAccount"],
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #filterPaymentAccount,
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .custom-filter-select[data-for='filterPaymentAccount'],
   html.history-compact-layout body #appShell #historyView .history-filters > #filterPaymentAccount,
-  html.history-compact-layout body #appShell #historyView .history-filters > .custom-filter-select[data-for="filterPaymentAccount"] {
+  html.history-compact-layout
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > .custom-filter-select[data-for='filterPaymentAccount'] {
     grid-area: account !important;
     grid-column: auto !important;
   }
@@ -1229,25 +1429,55 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     grid-column: auto !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > #historySearchButton,
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #historySearchButton,
   html.history-compact-layout body #appShell #historyView .history-filters > #historySearchButton {
     grid-area: searchBtn !important;
     grid-column: auto !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > #clearHistoryRangeButton,
-  html.history-compact-layout body #appShell #historyView .history-filters > #clearHistoryRangeButton {
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #clearHistoryRangeButton,
+  html.history-compact-layout
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #clearHistoryRangeButton {
     grid-area: clear !important;
     grid-column: auto !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > #openRecentTransactionsButton,
-  html.history-compact-layout body #appShell #historyView .history-filters > #openRecentTransactionsButton {
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #openRecentTransactionsButton,
+  html.history-compact-layout
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #openRecentTransactionsButton {
     grid-area: recent !important;
     grid-column: auto !important;
   }
 
-  html:not(.history-compact-layout) body #appShell #historyView .history-filters > #exportExcelButton,
+  html:not(.history-compact-layout)
+    body
+    #appShell
+    #historyView
+    .history-filters
+    > #exportExcelButton,
   html.history-compact-layout body #appShell #historyView .history-filters > #exportExcelButton {
     grid-area: excel !important;
     grid-column: auto !important;
@@ -1271,7 +1501,7 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
   html body #appShell #historyView .history-filters > .range-filter {
     display: grid !important;
     gap: 6px !important;
-    font-size: 0.70rem !important;
+    font-size: 0.7rem !important;
   }
 
   html body #appShell #historyView .history-filters .custom-filter-trigger,
@@ -1304,6 +1534,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     text-align: center !important;
   }
 }
+
+
+/* ---------- 24. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #assetsView #assetList .transaction-item {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1341,6 +1574,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     text-align: center !important;
   }
 }
+
+
+/* ---------- 25. Transactionlist  (#transactionList .transaction-item) ---------- */
 #transactionList .transaction-item {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
@@ -1407,6 +1643,8 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
   min-width: 58px !important;
 }
 
+
+/* ---------- 26. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   #transactionList .transaction-item {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1428,6 +1666,8 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
   }
 }
 
+
+/* ---------- 27. Uyarlama: genişliği en fazla 600px olan ekranlar ---------- */
 @media (max-width: 600px) {
   #transactionList .transaction-side {
     grid-template-columns: minmax(82px, 1fr) 58px !important;
@@ -1445,11 +1685,14 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     min-width: 0 !important;
   }
 }
+
 #recentTransactionsList .transaction-side,
 .recent-transactions-modal #recentTransactionsList .transaction-side {
   grid-template-columns: max-content 92px 58px !important;
 }
 
+
+/* ---------- 28. Uyarlama: genişliği en fazla 700px olan ekranlar ---------- */
 @media (max-width: 700px) {
   #recentTransactionsList .transaction-side,
   .recent-transactions-modal #recentTransactionsList .transaction-side {
@@ -1467,6 +1710,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     min-width: 0 !important;
   }
 }
+
+
+/* ---------- 29. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #assetsView #assetList .transaction-item {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1514,6 +1760,9 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     word-break: normal !important;
   }
 }
+
+
+/* ---------- 30. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #appShell.app-shell:not([hidden]),
   .app-shell:not([hidden]) {
@@ -1553,10 +1802,13 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     overscroll-behavior-y: auto !important;
   }
 }
+
 #entryView .entry-primary-actions {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+
+/* ---------- 31. Bankimportmodal  (#bankImportModal .storage-actions) ---------- */
 #bankImportModal .storage-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1580,6 +1832,8 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
   grid-template-columns: minmax(0, 1fr);
 }
 
+
+/* ---------- 32. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #entryView #openBankImportModalButton {
     grid-column: 1 / -1;
@@ -1589,6 +1843,7 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
 @media (max-width: 640px) {
   #assetsView #assetList .transaction-side {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) !important;
@@ -1603,6 +1858,8 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
   }
 }
 
+
+/* ---------- 33. Toplu kayıt satır üst çubuk  (.bulk-entry-row-topbar) ---------- */
 /* v323 - Coklu kayit satirlarini tek sablonla baslat; sil butonunu satir sag ustundeki eksi simgesine donustur. */
 .bulk-entry-row-topbar {
   display: flex;
@@ -1646,17 +1903,21 @@ html.akis-pwa-standalone .app-shell:not([hidden]) > .workspace,
   transform: translateY(1px);
 }
 
+
+/* ---------- 34. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .bulk-entry-row .bulk-entry-main-row {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-html[data-theme="dark"] .bulk-entry-remove-icon {
+html[data-theme='dark'] .bulk-entry-remove-icon {
   background: color-mix(in srgb, var(--surface) 82%, transparent);
   border-color: rgba(255, 255, 255, 0.12);
 }
 
+
+/* ---------- 35. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 /* v324 - Eksi butonunu ustteki arti butonuyla ayni olcege yaklastir. */
 @media (max-width: 640px) {
   .bulk-entry-remove-icon {
@@ -1668,6 +1929,8 @@ html[data-theme="dark"] .bulk-entry-remove-icon {
   }
 }
 
+
+/* ---------- 36. Toplu kayıt satır sayı  (.bulk-entry-row-number) ---------- */
 /* v325 - Kayıt numarası rozetini eksi butonuyla aynı boyuta getir. */
 .bulk-entry-row-number {
   margin-top: 0 !important;
@@ -1704,6 +1967,8 @@ html[data-theme="dark"] .bulk-entry-remove-icon {
   padding: 0 !important;
 }
 
+
+/* ---------- 37. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   .bulk-entry-row-topbar {
     grid-template-columns: 40px minmax(0, 1fr) 40px !important;

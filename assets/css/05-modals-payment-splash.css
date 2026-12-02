@@ -1,3 +1,26 @@
+/* ============================================================================
+   Akış Bütçe — Pencereler ödeme açılış ekranı
+   ----------------------------------------------------------------------------
+   Bu dosya pencereler ödeme açılış ekranı ile ilgili görünüm (stil)
+   kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Pencere backdrop  (.modal-backdrop)
+     2. Uyarlama: genişliği en fazla 980px olan ekranlar
+     3. Uyarlama: genişliği en az 981px olan ekranlar
+     4. Uyarlama: genişliği en fazla 720px olan ekranlar
+     5. Ödeme hesap araç çubuğu  (.payment-account-toolbar .panel-heading)
+     6. Uyarlama: genişliği en fazla 720px olan ekranlar
+     7. Pencere kart  (.modal-card)
+     8. Renk alan  (.color-field)
+     9. Ödeme hesap liste  (.payment-account-list)
+     10. Uyarlama: genişliği en fazla 720px olan ekranlar
+     11. Pencere kart  (.modal-card .auth-actions)
+     12. Uyarlama: genişliği en fazla 540px olan ekranlar
+   ============================================================================ */
+
+/* ---------- 1. Pencere backdrop  (.modal-backdrop) ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -7,6 +30,7 @@
   padding: 18px;
   background: rgba(7, 20, 18, 0.42);
 }
+
 .modal-card {
   width: min(460px, 100%);
   padding: 20px;
@@ -15,28 +39,35 @@
   background: #fff;
   box-shadow: var(--shadow);
 }
+
 .delete-modal {
   width: min(560px, 100%);
   padding: clamp(20px, 4vw, 30px);
 }
+
 .confirm-modal {
   width: min(520px, 100%);
   padding: clamp(20px, 4vw, 30px);
 }
+
 .wide-modal {
   width: min(760px, 100%);
   max-height: min(86vh, 760px);
   overflow: auto;
 }
+
 .modal-actions {
   margin-top: 12px;
 }
+
 .profile-form .panel-heading {
   margin-bottom: 6px;
 }
+
+
+/* ---------- 2. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .app-shell,
-  
   .app-shell.sidebar-expanded {
     grid-template-columns: 1fr;
   }
@@ -76,10 +107,7 @@
     transform: translateX(0);
   }
   .workspace {
-    padding:
-      max(12px, env(safe-area-inset-top))
-      14px
-      max(18px, env(safe-area-inset-bottom));
+    padding: max(12px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
   }
   .topbar {
     position: relative;
@@ -102,7 +130,6 @@
   .entry-grid,
   .home-overview-grid,
   .wealth-chart-layout,
-  
   .login-card {
     grid-template-columns: 1fr;
   }
@@ -110,24 +137,26 @@
     min-height: 250px;
   }
 }
+
+
+/* ---------- 3. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   .topbar-menu {
     display: none;
   }
 }
+
+
+/* ---------- 4. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .login-screen {
-    padding:
-      max(12px, env(safe-area-inset-top))
-      max(12px, env(safe-area-inset-right))
-      max(16px, env(safe-area-inset-bottom))
-      max(12px, env(safe-area-inset-left));
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
 
   .login-card,
   .login-copy,
   .panel,
-  
   .topbar {
     padding: 16px;
   }
@@ -139,16 +168,12 @@
   }
   .modal-backdrop {
     align-items: end;
-    padding:
-      max(12px, env(safe-area-inset-top))
-      max(12px, env(safe-area-inset-right))
-      max(12px, env(safe-area-inset-bottom))
-      max(12px, env(safe-area-inset-left));
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
 
   .delete-modal,
   .confirm-modal,
-  
   .wide-modal {
     max-height: min(88dvh, 720px);
     overflow: auto;
@@ -165,7 +190,6 @@
   .transaction-side,
   .storage-actions,
   .auth-actions,
-  
   .filters {
     flex-direction: column;
     align-items: stretch;
@@ -187,13 +211,11 @@
 
   .filters,
   .filters select,
-  
   .date-filter-group {
     width: 100%;
   }
 
   .date-filter-group,
-  
   .compact-form {
     grid-template-columns: 1fr;
   }
@@ -205,14 +227,19 @@
     justify-content: flex-start;
   }
 }
+
+
+/* ---------- 5. Ödeme hesap araç çubuğu  (.payment-account-toolbar .panel-heading) ---------- */
 .payment-account-toolbar .panel-heading {
   align-items: center;
 }
+
 .payment-account-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 18px;
 }
+
 .payment-card {
   position: relative;
   isolation: isolate;
@@ -231,14 +258,14 @@
 }
 
 .payment-card::before,
-
 .payment-card::after {
-  content: "";
+  content: '';
   position: absolute;
   border-radius: 999px;
   pointer-events: none;
   z-index: -1;
 }
+
 .payment-card::before {
   width: 190px;
   height: 190px;
@@ -246,34 +273,42 @@
   top: -60px;
   background: rgba(255, 255, 255, 0.16);
 }
+
 .payment-card::after {
   width: 140px;
   height: 140px;
   left: -42px;
   bottom: -56px;
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.1);
 }
+
 .payment-card.bank_account {
   background:
-    radial-gradient(circle at 15% 8%, rgba(255, 255, 255, 0.80), transparent 28%),
+    radial-gradient(circle at 15% 8%, rgba(255, 255, 255, 0.8), transparent 28%),
     linear-gradient(135deg, #0f4c81 0%, #17805f 48%, #86efac 100%);
 }
+
 .payment-card.cash {
   background:
-    radial-gradient(circle at 15% 8%, rgba(255, 255, 255, 0.80), transparent 28%),
+    radial-gradient(circle at 15% 8%, rgba(255, 255, 255, 0.8), transparent 28%),
     linear-gradient(135deg, #365314 0%, #17805f 52%, #bef264 100%);
 }
+
 .payment-card-shine {
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.18) 42%, transparent 54%);
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 42%,
+    transparent 54%
+  );
   opacity: 0.68;
   pointer-events: none;
 }
 
 .payment-card-top,
 .payment-card-chip-line,
-
 .payment-card-bottom {
   position: relative;
   display: flex;
@@ -284,7 +319,6 @@
 
 .payment-card-bank,
 .payment-card-small,
-
 .payment-card-details span {
   display: block;
   color: rgba(248, 255, 253, 0.72);
@@ -293,14 +327,16 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
 .payment-card h3 {
   max-width: 18ch;
   margin: 5px 0 0;
   color: #fff;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(1.25rem, 2.4vw, 1.65rem);
   line-height: 1.08;
 }
+
 .payment-card-logo {
   position: relative;
   width: 56px;
@@ -309,9 +345,8 @@
 }
 
 .payment-card-logo::before,
-
 .payment-card-logo::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 3px;
   width: 30px;
@@ -319,16 +354,20 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.62);
 }
+
 .payment-card-logo::before {
   left: 0;
 }
+
 .payment-card-logo::after {
   right: 0;
   background: rgba(255, 255, 255, 0.34);
 }
+
 .payment-card-chip-line {
   align-items: center;
 }
+
 .payment-card-chip {
   position: relative;
   width: 50px;
@@ -340,6 +379,7 @@
     linear-gradient(135deg, #fef3c7, #d6a535);
   box-shadow: inset 0 0 0 1px rgba(92, 64, 23, 0.2);
 }
+
 .payment-card-contactless {
   display: inline-flex;
   align-items: center;
@@ -347,6 +387,7 @@
   margin-right: auto;
   color: rgba(255, 255, 255, 0.75);
 }
+
 .payment-card-contactless i {
   display: block;
   width: 8px;
@@ -356,12 +397,15 @@
   border-radius: 0 999px 999px 0;
   opacity: 0.75;
 }
+
 .payment-card-contactless i:nth-child(2) {
   height: 24px;
 }
+
 .payment-card-contactless i:nth-child(3) {
   height: 30px;
 }
+
 .payment-card-badge {
   display: inline-flex;
   align-items: center;
@@ -374,20 +418,23 @@
   font-weight: 900;
   white-space: nowrap;
 }
+
 .payment-card-number {
   margin: 2px 0 0;
   color: rgba(255, 255, 255, 0.94);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(1.25rem, 3vw, 1.75rem);
   font-weight: 800;
   letter-spacing: 0.12em;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.24);
 }
+
 .payment-card-details {
   position: relative;
   display: grid;
   gap: 10px 16px;
 }
+
 .payment-card-details strong {
   display: block;
   margin-top: 2px;
@@ -395,23 +442,28 @@
   font-size: 0.92rem;
   line-height: 1.25;
 }
+
 .payment-card-bottom {
   margin-top: 2px;
 }
+
 .payment-card-amount {
   display: block;
   margin-top: 4px;
   color: #fff;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(1.35rem, 2.6vw, 2rem);
   line-height: 1;
 }
+
 .payment-card-amount.expense {
   color: #fee2e2;
 }
+
 .payment-card-amount.income {
   color: #dcfce7;
 }
+
 .payment-card-note {
   max-width: 170px;
   margin: 0;
@@ -421,6 +473,7 @@
   line-height: 1.35;
   text-align: right;
 }
+
 .payment-card-actions {
   position: relative;
   justify-content: flex-end;
@@ -428,29 +481,33 @@
 }
 
 .payment-card-actions .success-btn,
-
 .payment-card-actions .ghost-btn {
   min-height: 38px;
   padding: 8px 12px;
   border-radius: 999px;
 }
+
 .payment-card-actions .ghost-btn {
   background: rgba(255, 255, 255, 0.16);
   color: #fff;
 }
+
 .payment-card-actions .danger-lite-btn {
   background: rgba(254, 226, 226, 0.18);
   color: #fff;
 }
+
 .payment-card-actions .success-btn:disabled {
   cursor: not-allowed;
   opacity: 0.48;
   transform: none;
 }
+
+
+/* ---------- 6. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .payment-account-toolbar .panel-heading,
   .payment-card-top,
-  
   .payment-card-bottom {
     align-items: stretch;
     flex-direction: column;
@@ -469,6 +526,9 @@
     justify-content: flex-start;
   }
 }
+
+
+/* ---------- 7. Pencere kart  (.modal-card) ---------- */
 .modal-card {
   border-radius: 14px;
 }
@@ -479,16 +539,17 @@
 .modal-card input,
 .modal-card select,
 .modal-card textarea,
-
 .modal-card button {
   font-size: 15px;
 }
+
 .modal-card h2 {
   margin: 0;
   font-size: clamp(20px, 3vw, 24px);
   line-height: 1.2;
   font-weight: 900;
 }
+
 .modal-card .panel-kicker {
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -496,11 +557,11 @@
 }
 
 .modal-card .panel-note,
-
 .modal-card .sync-status {
   font-size: 14px;
   line-height: 1.45;
 }
+
 .modal-card label {
   gap: 7px;
   font-size: 14px;
@@ -509,12 +570,12 @@
 
 .modal-card input,
 .modal-card select,
-
 .modal-card textarea {
   min-height: 46px;
   font-size: 16px;
   border-radius: 10px;
 }
+
 .modal-card textarea {
   min-height: 92px;
 }
@@ -522,7 +583,6 @@
 .modal-card .primary-btn,
 .modal-card .ghost-btn,
 .modal-card .success-btn,
-
 .modal-card .danger-btn {
   min-height: 44px;
   padding: 10px 16px;
@@ -530,6 +590,9 @@
   font-size: 15px;
   font-weight: 900;
 }
+
+
+/* ---------- 8. Renk alan  (.color-field) ---------- */
 .color-field {
   display: flex;
   align-items: center;
@@ -540,7 +603,8 @@
   border-radius: 10px;
   background: #fff;
 }
-.color-field input[type="color"] {
+
+.color-field input[type='color'] {
   width: 52px;
   height: 34px;
   min-height: 34px;
@@ -548,21 +612,27 @@
   border: 0;
   background: transparent;
 }
+
 .color-field span {
   color: var(--muted);
   font-size: 13px;
   font-weight: 800;
 }
+
 #exportExcelButton {
   background: #17805f;
   color: #fff;
   border-color: #17805f;
 }
+
 #exportPdfButton {
   background: #c74e39;
   color: #fff;
   border-color: #c74e39;
 }
+
+
+/* ---------- 9. Ödeme hesap liste  (.payment-account-list) ---------- */
 .payment-account-list {
   grid-template-columns: repeat(auto-fit, minmax(292px, 360px));
   align-items: start;
@@ -570,7 +640,6 @@
 
 .payment-card,
 .payment-card.bank_account,
-
 .payment-card.cash {
   --card-color: #173f5f;
   min-height: 0;
@@ -581,15 +650,17 @@
   background:
     radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.62), transparent 26%),
     radial-gradient(circle at 92% 0%, rgba(255, 255, 255, 0.18), transparent 30%),
-    linear-gradient(135deg, rgba(0, 0, 0, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.24) 0%, rgba(255, 255, 255, 0.1) 100%),
     var(--card-color);
 }
+
 .payment-card::before {
   width: 145px;
   height: 145px;
   right: -58px;
   top: -48px;
 }
+
 .payment-card::after {
   width: 110px;
   height: 110px;
@@ -599,75 +670,85 @@
 
 .payment-card-top,
 .payment-card-chip-line,
-
 .payment-card-bottom {
   gap: 10px;
 }
 
 .payment-card-bank,
 .payment-card-small,
-
 .payment-card-details span {
   font-size: 0.64rem;
 }
+
 .payment-card h3 {
   max-width: 16ch;
   margin-top: 3px;
   font-size: clamp(1.06rem, 2vw, 1.32rem);
 }
+
 .payment-card-logo {
   width: 48px;
   height: 30px;
 }
 
 .payment-card-logo::before,
-
 .payment-card-logo::after {
   width: 26px;
   height: 26px;
 }
+
 .payment-card-chip {
   width: 42px;
   height: 31px;
   border-radius: 8px;
 }
+
 .payment-card-contactless i {
   width: 7px;
   height: 15px;
 }
+
 .payment-card-contactless i:nth-child(2) {
   height: 20px;
 }
+
 .payment-card-contactless i:nth-child(3) {
   height: 25px;
 }
+
 .payment-card-badge {
   min-height: 26px;
   padding: 5px 9px;
   font-size: 0.62rem;
 }
+
 .payment-card-number {
   margin-top: 0;
   font-size: clamp(1.04rem, 2.4vw, 1.38rem);
-  letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
 }
+
 .payment-card-details {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px 10px;
 }
+
 .payment-card-details strong {
   font-size: 0.78rem;
   line-height: 1.16;
 }
+
 .payment-card-amount {
   margin-top: 2px;
   font-size: clamp(1.02rem, 2vw, 1.34rem);
 }
+
 .payment-card-note {
   max-width: 138px;
   font-size: 0.68rem;
   line-height: 1.24;
 }
+
 .payment-card-actions {
   right: 14px;
   bottom: 13px;
@@ -675,12 +756,14 @@
 }
 
 .payment-card-actions .success-btn,
-
 .payment-card-actions .ghost-btn {
   min-height: 32px;
   padding: 6px 10px;
   font-size: 0.78rem;
 }
+
+
+/* ---------- 10. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .payment-account-list {
     grid-template-columns: 1fr;
@@ -688,7 +771,6 @@
 
   .payment-card,
   .payment-card.bank_account,
-  
   .payment-card.cash {
     width: 100%;
     max-width: 360px;
@@ -696,7 +778,6 @@
   }
 
   .payment-card-top,
-  
   .payment-card-bottom {
     flex-direction: row;
     align-items: flex-start;
@@ -713,8 +794,9 @@
   }
 }
 
-.modal-card .auth-actions,
 
+/* ---------- 11. Pencere kart  (.modal-card .auth-actions) ---------- */
+.modal-card .auth-actions,
 .modal-card .modal-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(150px, 230px));
@@ -726,13 +808,11 @@
 }
 
 .modal-card .auth-actions:has(> button:only-child),
-
 .modal-card .modal-actions:has(> button:only-child) {
   grid-template-columns: minmax(180px, 360px);
 }
 
 .modal-card .auth-actions > button,
-
 .modal-card .modal-actions > button {
   width: 100%;
   min-height: 50px;
@@ -742,7 +822,6 @@
 }
 
 .modal-card .entry-form > button.primary-btn,
-
 .modal-card .compact-form > button.primary-btn {
   grid-column: 1 / -1;
   width: min(360px, 100%);
@@ -750,13 +829,16 @@
   border-radius: 12px;
   font-size: 16px;
 }
+
 .modal-card .sync-status {
   grid-column: 1 / -1;
   text-align: center;
 }
+
+
+/* ---------- 12. Uyarlama: genişliği en fazla 540px olan ekranlar ---------- */
 @media (max-width: 540px) {
   .modal-card .auth-actions,
-  
   .modal-card .modal-actions {
     grid-template-columns: 1fr;
   }

@@ -1,26 +1,64 @@
+/* ============================================================================
+   Akış Bütçe — Cihaz polish
+   ----------------------------------------------------------------------------
+   Bu dosya cihaz polish ile ilgili görünüm (stil) kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Uyarlama: dokunmatik cihazlar
+     2. Uyarlama: genişliği en az 981px olan ekranlar
+     3. Sayfa kökü
+     4. Uyarlama: genişliği en az 981px olan ekranlar
+     5. Uyarlama: dokunmatik cihazlar
+     6. Sayfa kökü
+     7. Uyarlama: genişliği en fazla 980px olan ekranlar
+   ============================================================================ */
+
 /* v494 — Device polish found by the multi-device layout audit
    (iPhone SE/15, Android 360/412, iPad portrait/landscape, laptop, desktop). */
 
+/* ---------- 1. Uyarlama: dokunmatik cihazlar ---------- */
 /* 1. iOS zooms the page when a focused field is under 16px. Keep form fields at
       16px on touch devices (iPhone, iPad, Android tablets) so focus never zooms. */
 @media (pointer: coarse) {
-  html.modern-budget body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  html.modern-budget
+    body
+    :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
     font-size: max(16px, 1em) !important;
   }
 }
 
 /* 2. Record, savings and BES cards: the "…" button sits in the top-right corner,
       so long titles must wrap before it instead of running underneath. */
-html.modern-budget .transaction-item:has(> .transaction-overflow-button) > [role="button"] .transaction-title,
-html.modern-budget .transaction-item:has(> .transaction-overflow-button) > .transaction-content .transaction-title {
+html.modern-budget
+  .transaction-item:has(> .transaction-overflow-button)
+  > [role='button']
+  .transaction-title,
+html.modern-budget
+  .transaction-item:has(> .transaction-overflow-button)
+  > .transaction-content
+  .transaction-title {
   padding-right: 50px;
   overflow-wrap: anywhere;
 }
+
+
+/* ---------- 2. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
-  html.modern-budget .transaction-item:has(> .transaction-overflow-button) > [role="button"] .transaction-title,
-  html.modern-budget .transaction-item:has(> .transaction-overflow-button) > .transaction-content .transaction-title { padding-right: 0; }
+  html.modern-budget
+    .transaction-item:has(> .transaction-overflow-button)
+    > [role='button']
+    .transaction-title,
+  html.modern-budget
+    .transaction-item:has(> .transaction-overflow-button)
+    > .transaction-content
+    .transaction-title {
+    padding-right: 0;
+  }
 }
 
+
+/* ---------- 3. Sayfa kökü ---------- */
 /* 3. Card/account tiles: long names and types were cut at the descenders.
       Show up to two full lines, then an ellipsis. */
 html.modern-budget .payment-card-details strong {
@@ -35,7 +73,11 @@ html.modern-budget .payment-card-details strong {
   padding-bottom: 1px;
   overflow-wrap: anywhere;
 }
-html.modern-budget .payment-card-details > div { height: auto !important; overflow: visible !important; }
+
+html.modern-budget .payment-card-details > div {
+  height: auto !important;
+  overflow: visible !important;
+}
 
 /* 4. Settings: row labels left-aligned next to their icon on every screen size,
       clearer spacing above group titles, centred readable column on wide screens. */
@@ -43,12 +85,16 @@ html.modern-budget #settingsView .preferences-link {
   text-align: left !important;
   justify-content: flex-start !important;
 }
+
 html.modern-budget #settingsView .preferences-link > span:not(:last-child),
 html.modern-budget #settingsView .preferences-link > span:only-of-type {
   flex: 1 1 auto;
   min-width: 0;
   text-align: left !important;
 }
+
+
+/* ---------- 4. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html.modern-budget #settingsView.view-section.active {
     max-width: 760px;
@@ -58,45 +104,98 @@ html.modern-budget #settingsView .preferences-link > span:only-of-type {
   }
 }
 
+
+/* ---------- 5. Uyarlama: dokunmatik cihazlar ---------- */
 /* 5. Touch targets on tablets: compact debt header link must stay tappable. */
 @media (pointer: coarse) {
-  html.modern-budget .debt-record-topline :is(button, [role="button"]) { min-height: 36px; }
+  html.modern-budget .debt-record-topline :is(button, [role='button']) {
+    min-height: 36px;
+  }
 }
 
-html.modern-budget #settingsView .preferences-section + .preferences-section { margin-top: 14px !important; }
-html.modern-budget #settingsView .preferences-section > h3 { margin-bottom: 8px !important; padding-left: 4px; }
+
+/* ---------- 6. Sayfa kökü ---------- */
+html.modern-budget #settingsView .preferences-section + .preferences-section {
+  margin-top: 14px !important;
+}
+
+html.modern-budget #settingsView .preferences-section > h3 {
+  margin-bottom: 8px !important;
+  padding-left: 4px;
+}
 
 /* 6. Rapor AI dock orb must stay visible even when the dock hides inactive labels. */
-html.modern-budget .mobile-dock .rc-dock-ai .rc-dock-orb { display: grid !important; }
+html.modern-budget .mobile-dock .rc-dock-ai .rc-dock-orb {
+  display: grid !important;
+}
 
 /* 7. v495: receivable collected with more money than owed. */
-html.modern-budget .debt-record-finance .debt-overpaid strong { color: #11865f; }
-html.modern-budget[data-theme="dark"] .debt-record-finance .debt-overpaid strong { color: #5fd6a4; }
+html.modern-budget .debt-record-finance .debt-overpaid strong {
+  color: #11865f;
+}
+
+html.modern-budget[data-theme='dark'] .debt-record-finance .debt-overpaid strong {
+  color: #5fd6a4;
+}
 
 /* v500: Kart/hesap kayıtları penceresinde üst özet satırı başlık çubuğunun altında kalmasın. */
 html #paymentAccountRecordsModal .modal-body-scroll > .profile-form > .panel-heading {
   margin: 0 !important;
   padding: 14px 0 0 !important;
 }
+
 html #paymentAccountRecordsModal #paymentAccountRecordsSummary {
   margin: 0 !important;
   padding: 10px 14px !important;
   border-radius: 14px;
-  background: var(--surface-soft, rgba(0, 0, 0, .03));
-  border: 1px solid var(--stroke, rgba(0, 0, 0, .08));
+  background: var(--surface-soft, rgba(0, 0, 0, 0.03));
+  border: 1px solid var(--stroke, rgba(0, 0, 0, 0.08));
   color: var(--muted);
   font-size: 13.5px !important;
   line-height: 1.5 !important;
   text-align: center;
   overflow-wrap: anywhere;
 }
-html #paymentAccountRecordsModal #paymentAccountRecordsSummary:empty { display: none; }
-html #paymentAccountRecordsModal .modal-body-scroll > .profile-form > .panel-heading > div { width: 100%; min-width: 0; }
-/* Başlık çubuğunun hemen altındaki sabit bilgi satırı (tüm pencereler) çubuğun altında kalmasın. */
-html.modern-budget body .modal-backdrop .modal-card.modal-layout-standard > .unified-modal-nav + .panel-heading.modal-fixed-heading { margin-top: 0 !important; padding-top: 14px !important; }
-html .modal-card.modal-layout-standard > .unified-modal-nav + .panel-heading.modal-fixed-heading .panel-note { margin: 0 !important; }
-html.modern-budget body :is(#recentTransactionsModal, #paymentAccountRecordsModal) .modal-card > .unified-modal-nav + .modal-fixed-heading { padding-top: 12px !important; }
 
+html #paymentAccountRecordsModal #paymentAccountRecordsSummary:empty {
+  display: none;
+}
+
+html #paymentAccountRecordsModal .modal-body-scroll > .profile-form > .panel-heading > div {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Başlık çubuğunun hemen altındaki sabit bilgi satırı (tüm pencereler) çubuğun altında kalmasın. */
+html.modern-budget
+  body
+  .modal-backdrop
+  .modal-card.modal-layout-standard
+  > .unified-modal-nav
+  + .panel-heading.modal-fixed-heading {
+  margin-top: 0 !important;
+  padding-top: 14px !important;
+}
+
+html
+  .modal-card.modal-layout-standard
+  > .unified-modal-nav
+  + .panel-heading.modal-fixed-heading
+  .panel-note {
+  margin: 0 !important;
+}
+
+html.modern-budget
+  body
+  :is(#recentTransactionsModal, #paymentAccountRecordsModal)
+  .modal-card
+  > .unified-modal-nav
+  + .modal-fixed-heading {
+  padding-top: 12px !important;
+}
+
+
+/* ---------- 7. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 /* v501: Mobilde "Gösterilecek dönem" filtresi ayrı bir kutu gibi değil, pencerenin kendi zemininde dursun. */
 @media (max-width: 980px) {
   html.modern-budget body #paymentAccountRecordsModal .account-records-filter,
@@ -109,6 +208,10 @@ html.modern-budget body :is(#recentTransactionsModal, #paymentAccountRecordsModa
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  html.modern-budget body #paymentAccountRecordsModal .account-records-filter { min-height: 0 !important; }
-  html.modern-budget body #paymentAccountRecordsModal .account-records-filter label { padding: 2px 0 4px !important; }
+  html.modern-budget body #paymentAccountRecordsModal .account-records-filter {
+    min-height: 0 !important;
+  }
+  html.modern-budget body #paymentAccountRecordsModal .account-records-filter label {
+    padding: 2px 0 4px !important;
+  }
 }

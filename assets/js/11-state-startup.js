@@ -1,3 +1,18 @@
+// ============================================================================
+//  Akış Bütçe — Durum açılış
+// ----------------------------------------------------------------------------
+//  Bu dosya durum açılış ile ilgili kodları içerir.
+//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
+//
+//  Bölümler:
+//    1. Ayarlar, sabitler ve durum
+//    2. Başlangıç ve olay bağlantıları
+// ============================================================================
+
+// ============================================================================
+//  1) AYARLAR, SABİTLER VE DURUM
+// ============================================================================
+
 let firebaseAuth = null;
 
 let firebaseDb = null;
@@ -22,47 +37,47 @@ let lastCloudProfileRefreshAt = 0;
 
 let firestorePersistenceEnabled = false;
 
-let activeView = "homeView";
+let activeView = 'homeView';
 
-let selectedYear = "all";
+let selectedYear = 'all';
 
-let selectedMonth = "all";
+let selectedMonth = 'all';
 
-let selectedDay = "all";
+let selectedDay = 'all';
 
 let currentHistoryPage = 1;
 
-let currentHistorySearch = "";
+let currentHistorySearch = '';
 
 let editingAssetId = null;
 
-let editingTransactionId = "";
+let editingTransactionId = '';
 
-let editingBesId = "";
+let editingBesId = '';
 
-let duzenlenenBorcAlacakId = "";
+let duzenlenenBorcAlacakId = '';
 
-let aktifBorcAlacakOdemeKayitId = "";
-let aktifBorcAlacakOdemeTaksitId = "";
-let aktifBorcAlacakSekmesi = "debts";
+let aktifBorcAlacakOdemeKayitId  = '';
+let aktifBorcAlacakOdemeTaksitId = '';
+let aktifBorcAlacakSekmesi       = 'debts';
 
-let editingPaymentAccountId = "";
+let editingPaymentAccountId = '';
 
-let payingPaymentAccountId = "";
+let payingPaymentAccountId = '';
 
-let deletingPaymentAccountId = "";
+let deletingPaymentAccountId = '';
 
-let viewingPaymentAccountRecordsId = "";
+let viewingPaymentAccountRecordsId = '';
 
-let viewingPaymentAccountRecordsPeriod = "";
+let viewingPaymentAccountRecordsPeriod = '';
 
 let isPaymentAccountRecordsFilterInteracting = false;
 
 let paymentAccountRecordsInteractionTimer = null;
 
-let pendingDeletePassword = "";
-let pendingDeleteEmailChallenge = "";
-let pendingDeleteEmailVerifiedToken = "";
+let pendingDeletePassword = '';
+let pendingDeleteEmailChallenge = '';
+let pendingDeleteEmailVerifiedToken = '';
 let deleteCodeRequestInFlight = false;
 
 let pendingGenericConfirmAction = null;
@@ -112,6 +127,12 @@ let pdfJsModule = null;
 let tesseractLoadPromise = null;
 
 let startupSplashFinished = false;
+
+
+
+// ============================================================================
+//  2) BAŞLANGIÇ VE OLAY BAĞLANTILARI
+// ============================================================================
 
 preventAppZoomGestures();
 init();

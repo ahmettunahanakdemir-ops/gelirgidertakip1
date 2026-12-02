@@ -1,13 +1,25 @@
+/* ============================================================================
+   Akış Bütçe — Oturum formlar
+   ----------------------------------------------------------------------------
+   Bu dosya oturum formlar ile ilgili görünüm (stil) kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Giriş ekran  (.login-screen)
+     2. Oturum form  (.auth-form)
+     3. Birincil düğme  (.primary-btn)
+     4. Danger bölge  (.danger-zone)
+   ============================================================================ */
+
+/* ---------- 1. Giriş ekran  (.login-screen) ---------- */
 .login-screen {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding:
-    max(24px, env(safe-area-inset-top))
-    max(24px, env(safe-area-inset-right))
-    max(24px, env(safe-area-inset-bottom))
-    max(24px, env(safe-area-inset-left));
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
 }
+
 .login-card {
   width: min(940px, 100%);
   display: grid;
@@ -20,6 +32,7 @@
   background: rgba(255, 255, 255, 0.92);
   box-shadow: var(--shadow);
 }
+
 .login-copy {
   position: relative;
   overflow: hidden;
@@ -34,47 +47,55 @@
   background: linear-gradient(180deg, #ffffff, #f3fbf8);
   color: var(--text);
 }
+
 .login-copy > * {
   display: none;
 }
+
 .login-copy::before {
-  content: "";
+  content: '';
   position: relative;
   z-index: 1;
   width: min(210px, 58vw);
   aspect-ratio: 1;
   border-radius: 48px;
-  background: url("../../icon-180.png") center / cover no-repeat;
+  background: url('../../icon-180.png') center / cover no-repeat;
   box-shadow: 0 24px 46px rgba(17, 35, 28, 0.16);
 }
+
 .login-copy::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 14px;
   border-radius: 8px;
-  background: url("../../login-pattern.svg") center / cover no-repeat;
+  background: url('../../login-pattern.svg') center / cover no-repeat;
   opacity: 0.92;
 }
 
+
+/* ---------- 2. Oturum form  (.auth-form) ---------- */
 .auth-form,
 .entry-form,
-
 .profile-form {
   display: grid;
   gap: 14px;
 }
+
 .auth-panel-stack {
   display: grid;
   align-content: center;
 }
+
 .auth-form {
   align-content: center;
   padding: 8px;
 }
+
 .auth-panel-heading {
   display: grid;
   gap: 6px;
 }
+
 .auth-panel-heading h2 {
   margin: 0;
   font-size: clamp(1.6rem, 4vw, 2.1rem);
@@ -85,7 +106,6 @@
 .profile-form label,
 .danger-zone label,
 .range-filter,
-
 .date-filter {
   display: grid;
   gap: 8px;
@@ -106,7 +126,6 @@
 .filters input,
 .filters select,
 .date-filter select,
-
 .sync-textarea {
   width: 100%;
   border: 1px solid var(--stroke);
@@ -131,24 +150,25 @@
 .filters input:focus,
 .filters select:focus,
 .date-filter select:focus,
-
 .sync-textarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
 }
+
 .profile-form textarea {
   resize: vertical;
 }
 
 .auth-actions,
 .storage-actions,
-
 .filters {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
+
+/* ---------- 3. Birincil düğme  (.primary-btn) ---------- */
 .primary-btn,
 .ghost-btn,
 .text-btn,
@@ -157,11 +177,14 @@
 .logout-btn,
 .file-trigger,
 .sidebar-toggle,
-
 .nav-item {
   border: 0;
-  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
+
 .primary-btn {
   min-height: 48px;
   padding: 13px 16px;
@@ -176,13 +199,11 @@
 .file-trigger:hover,
 .success-btn:hover,
 .danger-btn:hover,
-
 .logout-btn:hover {
   transform: translateY(-1px);
 }
 
 .ghost-btn,
-
 .file-trigger {
   display: inline-flex;
   align-items: center;
@@ -196,7 +217,6 @@
 }
 
 .success-btn,
-
 .danger-btn {
   display: inline-flex;
   align-items: center;
@@ -207,12 +227,15 @@
   color: #fff;
   font-weight: 900;
 }
+
 .success-btn {
   background: var(--income);
 }
+
 .danger-btn {
   background: var(--expense);
 }
+
 .text-btn {
   justify-self: start;
   min-height: 34px;
@@ -224,13 +247,15 @@
 
 .auth-status,
 .sync-status,
-
 .panel-note {
   margin: 0;
   color: var(--muted);
   line-height: 1.6;
   font-weight: 700;
 }
+
+
+/* ---------- 4. Danger bölge  (.danger-zone) ---------- */
 .danger-zone {
   display: grid;
   gap: 14px;
@@ -240,10 +265,12 @@
   border-radius: 8px;
   background: rgba(255, 248, 246, 0.78);
 }
+
 .danger-zone h3 {
   margin: 0 0 6px;
   font-size: 1.18rem;
 }
+
 .danger-kicker {
   color: var(--expense);
 }

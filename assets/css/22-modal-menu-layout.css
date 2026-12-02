@@ -1,3 +1,16 @@
+/* ============================================================================
+   Akış Bütçe — Pencere menü yerleşim
+   ----------------------------------------------------------------------------
+   Bu dosya pencere menü yerleşim ile ilgili görünüm (stil) kurallarını
+   içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Sayfa kökü
+     2. Uyarlama: genişliği en fazla 980px olan ekranlar
+   ============================================================================ */
+
+/* ---------- 1. Sayfa kökü ---------- */
 html.modern-budget .payment-card-overflow-menu {
   position: fixed;
   z-index: 10002;
@@ -12,6 +25,7 @@ html.modern-budget #bankImportModal #bankImportMenu {
   padding: 6px !important;
   box-sizing: border-box;
 }
+
 html.modern-budget #bankImportModal #bankImportMenu .bank-import-menu-item {
   display: grid !important;
   grid-template-columns: 20px minmax(0, 1fr) !important;
@@ -24,12 +38,14 @@ html.modern-budget #bankImportModal #bankImportMenu .bank-import-menu-item {
   text-align: left !important;
   box-sizing: border-box;
 }
+
 html.modern-budget #bankImportModal #bankImportMenu .bank-import-menu-item > svg {
   grid-column: 1;
   width: 20px !important;
   height: 20px !important;
   margin: 0 !important;
 }
+
 html.modern-budget #bankImportModal #bankImportMenu .bank-import-menu-item > span {
   grid-column: 2;
   justify-content: flex-start !important;
@@ -59,15 +75,47 @@ html.modern-budget #settingsView .preferences-reset-row {
   font-size: 16px !important;
   text-align: left !important;
 }
-.preferences-reset-row svg { width: 22px; height: 22px; flex: 0 0 22px; color: var(--accent); }
-.preferences-reset-row span { min-width: 0; overflow-wrap: anywhere; }
 
+.preferences-reset-row svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  color: var(--accent);
+}
+
+.preferences-reset-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* ---------- 2. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
-  html.modern-budget :is(#besModal, #paymentAccountModal, #debtModal, #recentTransactionsModal, #paymentAccountRecordsModal, #assetEditModal, #transactionEditModal) > .modal-card {
+  html.modern-budget
+    :is(
+      #besModal,
+      #paymentAccountModal,
+      #debtModal,
+      #recentTransactionsModal,
+      #paymentAccountRecordsModal,
+      #assetEditModal,
+      #transactionEditModal
+    )
+    > .modal-card {
     padding: 0 !important;
     overflow: hidden !important;
   }
-  html.modern-budget :is(#besModal, #paymentAccountModal, #debtModal, #recentTransactionsModal, #paymentAccountRecordsModal, #transactionEditModal) .modal-card > .unified-modal-nav {
+  html.modern-budget
+    :is(
+      #besModal,
+      #paymentAccountModal,
+      #debtModal,
+      #recentTransactionsModal,
+      #paymentAccountRecordsModal,
+      #transactionEditModal
+    )
+    .modal-card
+    > .unified-modal-nav {
     display: grid !important;
     grid-template-columns: 72px minmax(0, 1fr) 72px !important;
     grid-template-rows: auto !important;
@@ -85,7 +133,16 @@ html.modern-budget #settingsView .preferences-reset-row {
     background: var(--surface-soft) !important;
     box-sizing: border-box;
   }
-  html.modern-budget :is(#besModal, #paymentAccountModal, #debtModal, #recentTransactionsModal, #paymentAccountRecordsModal) .unified-modal-nav .unified-modal-title,
+  html.modern-budget
+    :is(
+      #besModal,
+      #paymentAccountModal,
+      #debtModal,
+      #recentTransactionsModal,
+      #paymentAccountRecordsModal
+    )
+    .unified-modal-nav
+    .unified-modal-title,
   html.modern-budget #paymentAccountRecordsModal #paymentAccountRecordsTitle,
   html.modern-budget #transactionEditModal #transactionEditTitle {
     grid-column: 2 !important;
@@ -101,9 +158,45 @@ html.modern-budget #settingsView .preferences-reset-row {
     white-space: normal !important;
     overflow-wrap: anywhere !important;
   }
-  html.modern-budget :is(#besModal, #paymentAccountModal, #debtModal, #recentTransactionsModal, #paymentAccountRecordsModal, #transactionEditModal) .unified-modal-cancel { grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important; }
-  html.modern-budget :is(#besModal, #paymentAccountModal, #debtModal, #recentTransactionsModal, #paymentAccountRecordsModal, #transactionEditModal) .unified-modal-nav-actions { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; min-width: 0 !important; }
-  html.modern-budget :is(#besModal, #paymentAccountModal, #debtModal, #recentTransactionsModal, #paymentAccountRecordsModal, #transactionEditModal) .unified-modal-nav-button,
+  html.modern-budget
+    :is(
+      #besModal,
+      #paymentAccountModal,
+      #debtModal,
+      #recentTransactionsModal,
+      #paymentAccountRecordsModal,
+      #transactionEditModal
+    )
+    .unified-modal-cancel {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+  }
+  html.modern-budget
+    :is(
+      #besModal,
+      #paymentAccountModal,
+      #debtModal,
+      #recentTransactionsModal,
+      #paymentAccountRecordsModal,
+      #transactionEditModal
+    )
+    .unified-modal-nav-actions {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    min-width: 0 !important;
+  }
+  html.modern-budget
+    :is(
+      #besModal,
+      #paymentAccountModal,
+      #debtModal,
+      #recentTransactionsModal,
+      #paymentAccountRecordsModal,
+      #transactionEditModal
+    )
+    .unified-modal-nav-button,
   html.modern-budget #recentTransactionsModal #closeRecentTransactionsButton {
     width: 72px !important;
     min-width: 72px !important;
@@ -117,7 +210,9 @@ html.modern-budget #settingsView .preferences-reset-row {
     box-sizing: border-box;
   }
   html.modern-budget #besModal :is(#closeBesModalButton, #besSubmitButton),
-  html.modern-budget #paymentAccountModal :is(#closePaymentAccountModalButton, #paymentAccountSubmitButton),
+  html.modern-budget
+    #paymentAccountModal
+    :is(#closePaymentAccountModalButton, #paymentAccountSubmitButton),
   html.modern-budget #debtModal :is(#closeDebtModalButton, #debtSubmitButton),
   html.modern-budget #paymentAccountRecordsModal #closePaymentAccountRecordsButton,
   html.modern-budget #assetEditModal :is(#closeAssetEditModalButton, #assetEditSubmitButton) {
@@ -130,15 +225,51 @@ html.modern-budget #settingsView .preferences-reset-row {
     margin: 0 !important;
     padding: 0 8px !important;
   }
-  html.modern-budget :is(#besModal, #paymentAccountModal, #debtModal, #recentTransactionsModal, #paymentAccountRecordsModal, #transactionEditModal) .modal-body-scroll { padding: 16px !important; margin: 0 !important; }
-  html.modern-budget #transactionEditModal #transactionEditForm > .panel-heading { display: none !important; }
-  html.modern-budget :is(#recentTransactionsModal, #paymentAccountRecordsModal) .modal-fixed-heading { padding: 0 16px 8px !important; margin: 0 !important; }
-  html.modern-budget :is(#recentTransactionsModal, #paymentAccountRecordsModal) .modal-fixed-heading .panel-note { margin: 0 !important; }
-  html.modern-budget #debtModal .unified-modal-nav.has-secondary-action { grid-template-columns: 72px minmax(0, 1fr) auto !important; }
-  html.modern-budget #debtModal .unified-modal-nav-actions { display: flex !important; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-  html.modern-budget #debtModal .unified-modal-nav.has-secondary-action .unified-modal-title { font-size: 14px !important; }
+  html.modern-budget
+    :is(
+      #besModal,
+      #paymentAccountModal,
+      #debtModal,
+      #recentTransactionsModal,
+      #paymentAccountRecordsModal,
+      #transactionEditModal
+    )
+    .modal-body-scroll {
+    padding: 16px !important;
+    margin: 0 !important;
+  }
+  html.modern-budget #transactionEditModal #transactionEditForm > .panel-heading {
+    display: none !important;
+  }
+  html.modern-budget
+    :is(#recentTransactionsModal, #paymentAccountRecordsModal)
+    .modal-fixed-heading {
+    padding: 0 16px 8px !important;
+    margin: 0 !important;
+  }
+  html.modern-budget
+    :is(#recentTransactionsModal, #paymentAccountRecordsModal)
+    .modal-fixed-heading
+    .panel-note {
+    margin: 0 !important;
+  }
+  html.modern-budget #debtModal .unified-modal-nav.has-secondary-action {
+    grid-template-columns: 72px minmax(0, 1fr) auto !important;
+  }
+  html.modern-budget #debtModal .unified-modal-nav-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  html.modern-budget #debtModal .unified-modal-nav.has-secondary-action .unified-modal-title {
+    font-size: 14px !important;
+  }
 
-  html.modern-budget #assetEditModal #assetEditForm { padding: 16px !important; margin: 0 !important; }
+  html.modern-budget #assetEditModal #assetEditForm {
+    padding: 16px !important;
+    margin: 0 !important;
+  }
   html.modern-budget #assetEditModal .asset-entry-modal-nav {
     display: grid !important;
     grid-template-columns: 72px minmax(0, 1fr) 72px !important;
@@ -165,17 +296,28 @@ html.modern-budget #settingsView .preferences-reset-row {
     white-space: normal !important;
     text-align: center !important;
   }
-  html.modern-budget #assetEditModal #closeAssetEditModalButton { grid-column: 1 !important; grid-row: 1 !important; }
-  html.modern-budget #assetEditModal #assetEditSubmitButton { grid-column: 3 !important; grid-row: 1 !important; }
+  html.modern-budget #assetEditModal #closeAssetEditModalButton {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  html.modern-budget #assetEditModal #assetEditSubmitButton {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+  }
 
-  html.modern-budget #settingsView [data-settings-page="typography"] .preferences-header {
+  html.modern-budget #settingsView [data-settings-page='typography'] .preferences-header {
     grid-template-columns: 44px minmax(0, 1fr) 44px !important;
     grid-template-rows: auto !important;
   }
-  html.modern-budget #settingsView [data-settings-page="typography"] .preferences-header h2 { grid-row: 1 !important; grid-column: 2 !important; }
-  html.modern-budget #settingsView [data-settings-page="typography"] .preferences-header-spacer { min-width: 44px !important; }
+  html.modern-budget #settingsView [data-settings-page='typography'] .preferences-header h2 {
+    grid-row: 1 !important;
+    grid-column: 2 !important;
+  }
+  html.modern-budget #settingsView [data-settings-page='typography'] .preferences-header-spacer {
+    min-width: 44px !important;
+  }
 
-  html.modern-budget #settingsView [data-settings-page="help"] {
+  html.modern-budget #settingsView [data-settings-page='help'] {
     position: fixed;
     inset: 0;
     z-index: 80;
@@ -188,7 +330,7 @@ html.modern-budget #settingsView .preferences-reset-row {
     box-sizing: border-box;
     animation: none;
   }
-  html.modern-budget #settingsView [data-settings-page="help"] > .preferences-header {
+  html.modern-budget #settingsView [data-settings-page='help'] > .preferences-header {
     position: relative !important;
     top: 0 !important;
     flex: 0 0 auto;
@@ -196,7 +338,7 @@ html.modern-budget #settingsView .preferences-reset-row {
     padding: 0 0 16px !important;
     background: var(--bg);
   }
-  html.modern-budget #settingsView [data-settings-page="help"] > .preferences-content {
+  html.modern-budget #settingsView [data-settings-page='help'] > .preferences-content {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;

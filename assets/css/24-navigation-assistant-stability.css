@@ -1,9 +1,24 @@
+/* ============================================================================
+   Akış Bütçe — Gezinme asistan stability
+   ----------------------------------------------------------------------------
+   Bu dosya gezinme asistan stability ile ilgili görünüm (stil) kurallarını
+   içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Uyarlama: genişliği en az 981px olan ekranlar
+     2. Uyarlama: genişliği en az 981px olan ekranlar, hareketi azaltmayı seçen kullanıcılar
+     3. Sayfa kökü
+     4. Uyarlama: genişliği en az 981px olan ekranlar
+   ============================================================================ */
+
+/* ---------- 1. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 /* v445: A fixed sidebar needs viewport-independent widths in both states. */
 @media (min-width: 981px) {
   html.modern-budget #appShell.app-shell:not([hidden]),
   html.modern-budget #appShell.app-shell.sidebar-expanded:not([hidden]) {
     grid-template-columns: 66px minmax(0, 1fr) !important;
-    transition: grid-template-columns 220ms cubic-bezier(.2, .75, .25, 1) !important;
+    transition: grid-template-columns 220ms cubic-bezier(0.2, 0.75, 0.25, 1) !important;
   }
 
   html.modern-budget #appShell.app-shell.sidebar-expanded:not([hidden]) {
@@ -13,7 +28,9 @@
   html.modern-budget body #appShell.app-shell > #sidebar.sidebar {
     width: 66px !important;
     max-width: 66px !important;
-    transition: width 220ms cubic-bezier(.2, .75, .25, 1), max-width 220ms cubic-bezier(.2, .75, .25, 1) !important;
+    transition:
+      width 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      max-width 220ms cubic-bezier(0.2, 0.75, 0.25, 1) !important;
   }
 
   html.modern-budget body #appShell.app-shell.sidebar-expanded > #sidebar.sidebar {
@@ -32,6 +49,8 @@
   }
 }
 
+
+/* ---------- 2. Uyarlama: genişliği en az 981px olan ekranlar, hareketi azaltmayı seçen kullanıcılar ---------- */
 @media (min-width: 981px) and (prefers-reduced-motion: reduce) {
   html.modern-budget #appShell.app-shell:not([hidden]),
   html.modern-budget #appShell.app-shell.sidebar-expanded:not([hidden]) {
@@ -44,11 +63,13 @@
   }
 }
 
-html.modern-budget[data-mobile-platform="ios"] {
-  --assistant-safe-top: env(safe-area-inset-top, 0px);
-  --assistant-safe-right: env(safe-area-inset-right, 0px);
+
+/* ---------- 3. Sayfa kökü ---------- */
+html.modern-budget[data-mobile-platform='ios'] {
+  --assistant-safe-top:    env(safe-area-inset-top, 0px);
+  --assistant-safe-right:  env(safe-area-inset-right, 0px);
   --assistant-safe-bottom: env(safe-area-inset-bottom, 0px);
-  --assistant-safe-left: env(safe-area-inset-left, 0px);
+  --assistant-safe-left:   env(safe-area-inset-left, 0px);
 }
 
 html.modern-budget .budget-assistant-launcher,
@@ -63,6 +84,8 @@ html.modern-budget .budget-assistant-launcher img {
   pointer-events: none;
 }
 
+
+/* ---------- 4. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 /* v446: Keep tablet actions readable and installed-app controls below safe areas. */
 @media (min-width: 981px) {
   html.modern-budget {
@@ -81,8 +104,16 @@ html.modern-budget .budget-assistant-launcher img {
     padding-top: calc(28px + var(--shell-safe-top)) !important;
   }
 
-  html.modern-budget body #appShell.app-shell:not([hidden]) > .workspace > .shell-toolbar.is-desktop-fixed,
-  html.modern-budget body #appShell.app-shell.sidebar-expanded:not([hidden]) > .workspace > .shell-toolbar.is-desktop-fixed,
+  html.modern-budget
+    body
+    #appShell.app-shell:not([hidden])
+    > .workspace
+    > .shell-toolbar.is-desktop-fixed,
+  html.modern-budget
+    body
+    #appShell.app-shell.sidebar-expanded:not([hidden])
+    > .workspace
+    > .shell-toolbar.is-desktop-fixed,
   html.modern-budget #settingsView .preferences-header {
     top: var(--shell-safe-top) !important;
   }

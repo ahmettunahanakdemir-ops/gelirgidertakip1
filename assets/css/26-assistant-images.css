@@ -1,17 +1,88 @@
-.assistant-image-tray { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 16px; }
-.assistant-image-tray[hidden] { display:none; }
-.assistant-image-tray img { width:64px; height:64px; object-fit:contain; border:1px solid var(--stroke); border-radius:6px; }
-.budget-assistant-panel > .budget-assistant-icon-button { margin:0 16px 6px; width:44px; height:44px; flex-shrink:0; }
+/* ============================================================================
+   Akış Bütçe — Asistan görseller
+   ----------------------------------------------------------------------------
+   Bu dosya asistan görseller ile ilgili görünüm (stil) kurallarını içerir.
+   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
+
+   Bölümler:
+     1. Asistan görsel tray  (.assistant-image-tray)
+     2. Sayfa kökü
+   ============================================================================ */
+
+/* ---------- 1. Asistan görsel tray  (.assistant-image-tray) ---------- */
+.assistant-image-tray {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.assistant-image-tray[hidden] {
+  display: none;
+}
+
+.assistant-image-tray img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+}
+
+.budget-assistant-panel > .budget-assistant-icon-button {
+  margin: 0 16px 6px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+
+/* ---------- 2. Sayfa kökü ---------- */
 html.modern-budget .budget-assistant-panel > .modal-backdrop.assistant-inline-import {
-  position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
-  max-width:none!important; max-height:none!important; padding:0!important; margin:0!important;
-  transform:none!important; overflow:hidden!important; background:var(--surface)!important; z-index:2!important; display:block!important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  overflow: hidden !important;
+  background: var(--surface) !important;
+  z-index: 2 !important;
+  display: block !important;
 }
-html.modern-budget .budget-assistant-panel > #bankImportPreviewModal.assistant-inline-import { z-index:3!important; }
-html.modern-budget .budget-assistant-panel > .modal-backdrop.assistant-inline-import[hidden] { display:none!important; }
+
+html.modern-budget .budget-assistant-panel > #bankImportPreviewModal.assistant-inline-import {
+  z-index: 3 !important;
+}
+
+html.modern-budget .budget-assistant-panel > .modal-backdrop.assistant-inline-import[hidden] {
+  display: none !important;
+}
+
 html.modern-budget .budget-assistant-panel > .assistant-inline-import > .modal-card {
-  position:relative!important; inset:auto!important; transform:none!important;
-  width:100%!important; max-width:none!important; height:100%!important; max-height:100%!important;
-  min-width:0!important; margin:0!important; border-radius:0!important; overflow:auto!important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  overflow: auto !important;
 }
-.assistant-inline-import [data-luna-status] { margin:12px; padding:12px; color:var(--text); background:var(--surface); border:1px solid var(--stroke); border-radius:6px; white-space:normal; }
+
+.assistant-inline-import [data-luna-status] {
+  margin: 12px;
+  padding: 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  white-space: normal;
+}
