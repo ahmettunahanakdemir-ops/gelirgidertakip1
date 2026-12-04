@@ -946,6 +946,57 @@ function syncTransactionTrackingFields() {
 
 let transactionEditGuard = null;
 
+function transactionEditPaymentTargets() {
+  return [...document.querySelectorAll('#transactionEditPaymentTargets input:checked')]
+    .sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+}
+
+function setupTransactionEditPayment(item) {
+  const panel = document.getElementById('transactionEditPaymentLink');
+  const list = document.getElementById('transactionEditPaymentTargets');
+  const hint = document.getElementById('transactionEditPaymentHint');
+  const type = transactionTypeInput.value;
+  const linked = Boolean(item?.debtPaymentId || ['split-payment', 'split-collection'].includes(item?.debtAction));
+  panel.hidden = type === 'transfer' && !linked;
+  list.replaceChildren();
+  document.getElementById('transactionEditPaymentLegend').textContent =
+    type === 'expense' ? 'Mevcut borçları öde' : 'Mevcut alacakları tahsil et';
+  if (linked) {
+    hint.textContent = 'Bu hareket zaten bir ödeme veya tahsilata bağlı.';
+    return;
+  }
+  const eligible = borcAlacakKayitlari.filter(row => row.status === 'open' && row.amount > 0 &&
+    row.kind === (type === 'income' ? 'receivable' : 'debt') && row.sourceTransactionId !== item?.id);
+  hint.textContent = eligible.length ? 'Kayıtları ödeme sırasına göre işaretle.' : 'Bağlanabilecek açık kayıt yok.';
+  for (const row of eligible) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    const caption = document.createElement('span');
+    const name = `${row.person} · ${borcAlacakTarihiniYaz(row.dueDate || row.startDate)} · Kalan ${currency.format(row.amount)}`;
+    input.type = 'checkbox';
+    input.value = row.id;
+    caption.textContent = name;
+    input.addEventListener('change', () => {
+      if (input.checked) input.dataset.order = String(eligible.length + 1);
+      const selected = transactionEditPaymentTargets();
+      selected.forEach((field, index) => { field.dataset.order = String(index + 1); });
+      list.querySelectorAll('input').forEach(field => {
+        field.nextElementSibling.textContent = (field.checked ? field.dataset.order + '. ' : '') + field.dataset.caption;
+      });
+      hint.textContent = selected.length
+        ? `${selected.length} kayıt seçildi. Tutar sırayla düşülür; fazlası hesap hareketinde kalır.`
+        : 'Kayıtları ödeme sırasına göre işaretle.';
+    });
+    input.dataset.caption = name;
+    label.append(input, caption);
+    list.append(label);
+  }
+}
+
+transactionTypeInput?.addEventListener('change', () => {
+  if (!transactionEditModal.hidden) setupTransactionEditPayment(transactions.find(row => row.id === editingTransactionId));
+});
+
 function editTransaction(item, guard = null) {
   transactionEditGuard = guard;
   editingTransactionId = item.id;
@@ -997,11 +1048,17 @@ function editTransaction(item, guard = null) {
   syncTransactionTransferVisibility();
   transactionEditStatus.textContent = '';
   syncTransactionEditHeaderLayout();
+  setupTransactionEditPayment(item);
   transactionEditModal.hidden = false;
-  setTimeout(() => {
-    transactionTitleInput.focus();
-    transactionTitleInput.select();
-  }, 0);
+  const scrollBody = transactionEditModal.querySelector('.modal-body-scroll');
+  if (scrollBody) scrollBody.scrollTop = 0;
+  if (window.innerWidth > 980) {
+    setTimeout(() => {
+      if (transactionEditModal.hidden) return;
+      transactionTitleInput.focus({ preventScroll: true });
+      transactionTitleInput.select();
+    }, 0);
+  }
 }
 
 function closeTransactionEditModal() {
@@ -1144,6 +1201,26 @@ function saveTransactionEdit(event) {
   if (previousTransaction?.debtPaymentId) {
     nextTransaction.debtAppliedAmount = amount;
   }
+  const paymentIds = transactionEditPaymentTargets().map(input => input.value);
+  let paymentPlan;
+  if (paymentIds.length) {
+    if (!previousTransaction || previousTransaction.debtPaymentId || takipSecili || paymentIds.some(id =>
+      borcAlacakKayitlari.some(row => row.id === id && row.sourceTransactionId === editingTransactionId)
+    )) {
+      transactionEditStatus.textContent = 'Bu hareketi bağlamak için Borçlarım takibini kapat ve farklı bir açık kayıt seç.';
+      return;
+    }
+    paymentPlan = borcAlacakSiraliOdemePlani(nextTransaction, paymentIds);
+    if (paymentPlan.error) {
+      transactionEditStatus.textContent = paymentPlan.error;
+      return;
+    }
+    Object.assign(nextTransaction, borcAlacakGelirGiderOdemesiniHazirla(nextTransaction, paymentIds[0]));
+    if (paymentIds.length > 1 || paymentPlan.extra > 0) {
+      nextTransaction.debtAction = type === 'income' ? 'split-collection' : 'split-payment';
+    }
+    nextTransaction.debtAppliedAmount = roundMoney(amount - paymentPlan.extra);
+  }
 
   if (!validateTransactionPayment(nextTransaction, transactionEditStatus)) {
     return;
@@ -1211,6 +1288,13 @@ function saveTransactionEdit(event) {
   }
   if (typeof borcAlacakGelirGiderDuzenlemesiniUygula === 'function') {
     borcAlacakGelirGiderDuzenlemesiniUygula(previousTransaction, nextTransaction);
+  }
+  if (paymentPlan) {
+    paymentPlan.pays.forEach((pay, index) => borcAlacakGelirGiderOdemesiniUygula({
+      ...nextTransaction, amount: pay.amount, debtReceivableId: pay.id,
+      debtPaymentId: index === 0 ? nextTransaction.debtPaymentId : crypto.randomUUID(),
+    }, { persist: false, renderLists: false }));
+    borcAlacakKayitlariniKaliciKaydet();
   }
 
   if (revertedPaymentAccount || appliedPaymentAccount || cleanedPaymentAccount) {

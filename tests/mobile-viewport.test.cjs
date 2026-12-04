@@ -198,6 +198,50 @@ let checks = 0;
   }
   console.log('PASS keyboard-visible fields in entry/account/asset/BES/debt/category dialogs');
   await page.evaluate(() => {
+    document.querySelectorAll('.modal-backdrop').forEach(el => { el.hidden = true; });
+    document.activeElement.blur();
+    editTransaction({id:'qa-edit', title:'Scroll test', type:'expense', amount:50, date:'2026-12-02', paymentMethod:'cash'});
+  });
+  const editor = page.locator('#transactionEditModal');
+  const editorBody = editor.locator('.modal-body-scroll');
+  assert.ok(await editor.evaluate(el => !el.contains(document.activeElement)));
+  assert.equal(await editor.locator('.modal-card').evaluate(el => getComputedStyle(el).overflowY), 'hidden');
+  const header = editor.locator('.unified-modal-nav');
+  const headerTop = (await header.boundingBox()).y;
+  await editorBody.hover();
+  await page.mouse.wheel(0, 1000);
+  await page.waitForFunction(() => document.querySelector('#transactionEditModal .modal-body-scroll').scrollTop > 100);
+  assert.equal((await header.boundingBox()).y, headerTop);
+  assert.ok(await editor.locator('button[type="submit"]').isVisible());
+  checks++;
+  console.log('PASS mobile transaction editor scrolls without shifting Save/Cancel header');
+  await page.evaluate(() => {
+    closeTransactionEditModal();
+    paymentAccounts = [{id:'qa-bank', type:'bank_account', name:'QA', balance:250}];
+    borcAlacakKayitlari = ['a','b'].map(id => borcAlacakKaydiniNormalizeEt({
+      id, person:id, kind:'receivable', listType:'receivable', originalAmount:100,
+      startDate:'2026-12-01', payments:[],
+    }));
+    transactions = [{id:'qa-income', title:'Mevcut havale', amount:250, type:'income',
+      category:transactionCategories.income[0], date:'2026-12-02', paymentMethod:'bank_account',
+      paymentAccountId:'qa-bank'}];
+    editTransaction(transactions[0]);
+  });
+  await page.locator('#transactionEditPaymentTargets input[value="b"]').check();
+  await page.locator('#transactionEditPaymentTargets input[value="a"]').check();
+  assert.deepEqual(await page.evaluate(() => transactionEditPaymentTargets().map(input => input.value)), ['b','a']);
+  await editor.locator('button[type="submit"]').click();
+  await editor.waitFor({state:'hidden'});
+  const linked = await page.evaluate(() => ({
+    count: transactions.length, amount: transactions[0].amount, applied: transactions[0].debtAppliedAmount,
+    balance: paymentAccounts[0].balance,
+    remaining: borcAlacakKayitlari.map(row => row.amount),
+    linkedIds: borcAlacakKayitlari.map(row => row.payments[0].transactionId),
+  }));
+  assert.deepEqual(linked, {count:1, amount:250, applied:200, balance:250, remaining:[0,0], linkedIds:['qa-income','qa-income']});
+  checks++;
+  console.log('PASS existing income links to two receivables without duplicating the transaction');
+  await page.evaluate(() => {
     document.querySelectorAll('.modal-backdrop').forEach(el => {
       el.hidden = true;
     });

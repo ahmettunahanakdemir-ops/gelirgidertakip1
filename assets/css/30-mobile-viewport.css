@@ -83,6 +83,22 @@ html.modern-budget .custom-filter-option:is(:hover, :focus-visible, .is-active) 
     overscroll-behavior: contain;
     scroll-padding-block: 16px 32px;
   }
+  html:root.modern-budget body #transactionEditModal.modal-backdrop:not([hidden]) > .modal-card {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  html:root.modern-budget body #transactionEditModal > .modal-card > .modal-body-scroll {
+    flex: 1 1 auto !important;
+    overflow: hidden auto !important;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+  }
+  html:root.modern-budget body #transactionEditModal #transactionEditForm {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
   html.modern-budget .modal-backdrop :is(input, textarea, select) {
     font-size: max(16px, 1rem);
     scroll-margin-block: 16px;
@@ -166,3 +182,7 @@ html.modern-budget .custom-filter-option:is(:hover, :focus-visible, .is-active) 
   flex: 0 0 20px; width: 20px; min-width: 20px; height: 20px;
   min-height: 20px; margin: 0; accent-color: var(--accent);
 }
+#transactionEditPaymentLink[hidden] { display: none !important; }
+.debt-payment-target-list > label { display: flex; align-items: center; min-height: 44px; gap: 8px; padding: 6px; }
+.debt-payment-target-list input[type='checkbox'] { flex: 0 0 20px; width: 20px; min-height: 20px; accent-color: var(--accent); }
+.debt-payment-target-list span { min-width: 0; overflow-wrap: anywhere; }
