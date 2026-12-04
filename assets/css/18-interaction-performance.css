@@ -1,25 +1,8 @@
-/* ============================================================================
-   Akış Bütçe — Etkileşim performance
-   ----------------------------------------------------------------------------
-   Bu dosya etkileşim performance ile ilgili görünüm (stil) kurallarını
-   içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Sayfa kökü
-     2. Uyarlama: hareketi azaltmayı seçen kullanıcılar
-     3. Sayfa kökü
-     4. Uyarlama: dokunmatik cihazlar
-   ============================================================================ */
-
-/* ---------- 1. Sayfa kökü ---------- */
 html.modern-budget :is(button, a, [role='button'], .file-trigger) {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-
-/* ---------- 2. Uyarlama: hareketi azaltmayı seçen kullanıcılar ---------- */
 @media (prefers-reduced-motion: reduce) {
   html.modern-budget :is(button, [role='button'], .file-trigger),
   html.modern-budget .modal-card {
@@ -28,8 +11,6 @@ html.modern-budget :is(button, a, [role='button'], .file-trigger) {
   }
 }
 
-
-/* ---------- 3. Sayfa kökü ---------- */
 html.modern-budget :is(button, [role='button'], .file-trigger) {
   transition-duration: 80ms !important;
   transition-delay: 0s !important;
@@ -74,8 +55,6 @@ html.modern-budget[data-interaction-modality='keyboard']
   outline-offset: 3px;
 }
 
-
-/* ---------- 4. Uyarlama: dokunmatik cihazlar ---------- */
 @media (hover: none) and (pointer: coarse) {
   html.modern-budget .modal-backdrop,
   html.modern-budget .mobile-dock,

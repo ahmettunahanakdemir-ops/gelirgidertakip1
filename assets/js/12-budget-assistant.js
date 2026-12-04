@@ -1,50 +1,12 @@
-// ============================================================================
-//  Akış Bütçe — Bütçe asistan
-// ----------------------------------------------------------------------------
-//  Bu dosya bütçe asistan ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: setStatus, scrollMessagesToEnd, resizeAssistantInput,
-//  appendMessage, addPromptButtons, formatMoney, numberToTurkishWords,
-//  parseLocalizedNumber ve 15 tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Başlangıç ve olay bağlantıları
-//    3. Ayarlar, sabitler ve durum (devam)
-//    4. Başlangıç ve olay bağlantıları (devam)
-//    5. Ayarlar, sabitler ve durum (devam)
-//    6. Fonksiyonlar
-//    7. Ayarlar, sabitler ve durum (devam)
-//    8. Fonksiyonlar (devam)
-//    9. Başlangıç ve olay bağlantıları (devam)
-//    10. Fonksiyonlar (devam)
-//    11. Başlangıç ve olay bağlantıları (devam)
-//    12. Ayarlar, sabitler ve durum (devam)
-//    13. Başlangıç ve olay bağlantıları (devam)
-//    14. Ayarlar, sabitler ve durum (devam)
-//    15. Fonksiyonlar (devam)
-//    16. Başlangıç ve olay bağlantıları (devam)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  Sayfa yüklenince bir kez çalışan bölüm (IIFE).
-//  İçindeki değişkenler dışarıya sızmaz.
-// ----------------------------------------------------------------------------
 // Assistant UI, speech and accessibility. Luna owns all conversational decisions.
 (() => {
-  // ==========================================================================
-  //  1) AYARLAR, SABİTLER VE DURUM
-  // ==========================================================================
-
-  let latestSpokenReply       = '';
-  let assistantSpeaking       = false;
-  let assistantScrollY        = null;
+  let latestSpokenReply = '';
+  let assistantSpeaking = false;
+  let assistantScrollY = null;
   let assistantViewportHeight = 0;
-  let assistantScrollFrame    = null;
-  let assistantCloseTimer     = null;
-  const mascotSource            = 'assets/images/budget-assistant-mascot.png';
-
-  // Asistan hızlı istemler.
+  let assistantScrollFrame = null;
+  let assistantCloseTimer = null;
+  const mascotSource = 'assets/images/budget-assistant-mascot.png';
   const assistantQuickPrompts = [
     'Bu ayın özeti',
     'En çok hangi kategoriye harcadım?',
@@ -57,12 +19,6 @@
   ];
 
   const launcher = document.createElement('button');
-
-
-  // ==========================================================================
-  //  2) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-  // ==========================================================================
-
   launcher.type = 'button';
   launcher.className = 'budget-assistant-launcher';
   launcher.setAttribute('aria-label', 'Akış Bütçe Asistanını aç');
@@ -70,18 +26,7 @@
   launcher.title = 'Sürükleyerek taşı; açmak için dokun';
   launcher.innerHTML = `<img src="${mascotSource}" alt="" />`;
 
-
-  // ==========================================================================
-  //  3) AYARLAR, SABİTLER VE DURUM (DEVAM)
-  // ==========================================================================
-
   const panel = document.createElement('section');
-
-
-  // ==========================================================================
-  //  4) BAŞLANGIÇ VE OLAY BAĞLANTILARI (DEVAM)
-  // ==========================================================================
-
   panel.className = 'budget-assistant-panel';
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
@@ -106,19 +51,12 @@
 
   document.body.append(launcher, panel);
 
-
-  // ==========================================================================
-  //  5) AYARLAR, SABİTLER VE DURUM (DEVAM)
-  // ==========================================================================
-
   const messageList = panel.querySelector('[data-assistant-messages]');
-  const input       = panel.querySelector('[data-assistant-input]');
-  const status      = panel.querySelector('[data-assistant-status]');
-  const micButton   = panel.querySelector('[data-assistant-mic]');
+  const input = panel.querySelector('[data-assistant-input]');
+  const status = panel.querySelector('[data-assistant-status]');
+  const micButton = panel.querySelector('[data-assistant-mic]');
   const speakButton = panel.querySelector('[data-assistant-speak]');
-  const tools       = createBudgetLunaTools();
-
-  // Uzak.
+  const tools = createBudgetLunaTools();
   const remote = createBudgetAssistantRemote({
     getUser: () => currentUser,
     tools,
@@ -131,61 +69,34 @@
     onImage: () => panel.dispatchEvent(new Event('assistant-request-image')),
   });
 
-
-  // ==========================================================================
-  //  6) FONKSİYONLAR
-  // ==========================================================================
-
-  // --------------------------------------------------------------------------
-  //  setStatus(message = '')
-  //  Durum değerini ayarlar.
-  // --------------------------------------------------------------------------
   function setStatus(message = '') {
     if (status.textContent !== message) status.textContent = message;
     status.hidden = !message;
   }
 
-
-  // --------------------------------------------------------------------------
-  //  scrollMessagesToEnd()
-  //  End hedefine mesajlar konumuna kaydırır.
-  // --------------------------------------------------------------------------
   function scrollMessagesToEnd() {
     if (assistantScrollFrame !== null) return;
-
     assistantScrollFrame = requestAnimationFrame(() => {
       assistantScrollFrame = null;
       messageList.scrollTop = messageList.scrollHeight;
     });
   }
 
-
-  // --------------------------------------------------------------------------
-  //  resizeAssistantInput()
-  //  Asistan giriş alanı boyutunu ayarlar.
-  // --------------------------------------------------------------------------
   function resizeAssistantInput() {
     input.style.height = '44px';
     input.style.height = `${Math.min(112, Math.max(44, input.scrollHeight))}px`;
   }
 
-
-  // --------------------------------------------------------------------------
-  //  appendMessage(text, role = 'assistant')
-  //  Mesaj öğesini sona ekler.
-  // --------------------------------------------------------------------------
   function appendMessage(text, role = 'assistant') {
     if (role === 'assistant' && assistantSpeaking) stopAssistantSpeech();
     const bubble = document.createElement('article');
     bubble.className = `budget-assistant-message is-${role}`;
-
     if (role === 'assistant') {
       const avatar = document.createElement('span');
       avatar.className = 'budget-assistant-message-avatar';
       avatar.innerHTML = `<img src="${mascotSource}" alt="" />`;
       bubble.append(avatar);
     }
-
     const copy = document.createElement('p');
     copy.textContent = text;
     bubble.append(copy);
@@ -195,15 +106,9 @@
     return bubble;
   }
 
-
-  // --------------------------------------------------------------------------
-  //  addPromptButtons(prompts)
-  //  İstem düğmeler ekler.
-  // --------------------------------------------------------------------------
   function addPromptButtons(prompts) {
     const group = document.createElement('div');
     group.className = 'budget-assistant-prompts';
-
     prompts.forEach(prompt => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -212,27 +117,15 @@
       button.addEventListener('click', () => sendAssistantInput(prompt, { source: 'prompt' }));
       group.append(button);
     });
-
     messageList.append(group);
     scrollMessagesToEnd();
   }
 
-
-  // --------------------------------------------------------------------------
-  //  formatMoney(amount)
-  //  Para değerini biçimlendirir.
-  // --------------------------------------------------------------------------
   function formatMoney(amount) {
     return currency.format(Number(amount || 0));
   }
 
-
-  // --------------------------------------------------------------------------
-  //  numberToTurkishWords(value)
-  //  Türkçe kelimeler hedefine sayı işlemini yapar.
-  // --------------------------------------------------------------------------
   function numberToTurkishWords(value) {
-
     const ones = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
     const tens = [
       '',
@@ -252,20 +145,17 @@
     if (number >= 1e15) return String(number);
 
     const groups = [];
-
     while (number > 0) {
       groups.push(number % 1000);
       number = Math.floor(number / 1000);
     }
-
     const words = [];
-
     for (let index = groups.length - 1; index >= 0; index -= 1) {
       const group = groups[index];
       if (!group) continue;
-      const hundreds  = Math.floor(group / 100);
+      const hundreds = Math.floor(group / 100);
       const remainder = group % 100;
-      const parts     = [];
+      const parts = [];
       if (hundreds) parts.push(hundreds === 1 ? 'yüz' : `${ones[hundreds]} yüz`);
       if (remainder >= 10) parts.push(tens[Math.floor(remainder / 10)]);
       if (remainder % 10) parts.push(ones[remainder % 10]);
@@ -276,18 +166,11 @@
           : `${groupWords}${scales[index] ? ` ${scales[index]}` : ''}`
       );
     }
-
     return words.join(' ');
   }
 
-
-  // --------------------------------------------------------------------------
-  //  parseLocalizedNumber(value)
-  //  Localized sayı metnini çözümler.
-  // --------------------------------------------------------------------------
   function parseLocalizedNumber(value) {
     const raw = String(value || '').replace(/\s/g, '');
-
     if (raw.includes(',')) {
       const [whole, fraction = ''] = raw.split(',', 2);
       return {
@@ -295,28 +178,19 @@
         fraction: fraction.replace(/\D/g, ''),
       };
     }
-
     const pieces = raw.split('.');
-
     if (pieces.length > 1 && pieces[pieces.length - 1].length === 3) {
       return { whole: Number(pieces.join('')) || 0, fraction: '' };
     }
-
     if (pieces.length > 1) {
       return {
         whole: Number(pieces.slice(0, -1).join('')) || 0,
         fraction: pieces[pieces.length - 1].replace(/\D/g, ''),
       };
     }
-
     return { whole: Number(raw) || 0, fraction: '' };
   }
 
-
-  // --------------------------------------------------------------------------
-  //  moneyToTurkishWords(value)
-  //  Türkçe kelimeler hedefine para işlemini yapar.
-  // --------------------------------------------------------------------------
   function moneyToTurkishWords(value) {
     const negative = /^\s*-/.test(value);
     const numeric = value
@@ -330,11 +204,6 @@
     return `${negative ? 'eksi ' : ''}${parts.join(' ')}`;
   }
 
-
-  // --------------------------------------------------------------------------
-  //  decimalToTurkishWords(value)
-  //  Türkçe kelimeler hedefine decimal işlemini yapar.
-  // --------------------------------------------------------------------------
   function decimalToTurkishWords(value) {
     const normalized = String(value).replace(',', '.');
     const [whole, fraction = ''] = normalized.split('.');
@@ -343,11 +212,6 @@
       : numberToTurkishWords(whole);
   }
 
-
-  // --------------------------------------------------------------------------
-  //  ordinalToTurkishWords(value)
-  //  Türkçe kelimeler hedefine ordinal işlemini yapar.
-  // --------------------------------------------------------------------------
   function ordinalToTurkishWords(value) {
     const ordinals = [
       '',
@@ -375,16 +239,8 @@
     return ordinals[Number(value)] || `${numberToTurkishWords(value)} sıradaki`;
   }
 
-
-  // --------------------------------------------------------------------------
-  //  prepareAssistantSpeech(text)
-  //  Asistan konuşma hazırlığını yapar.
-  // --------------------------------------------------------------------------
   function prepareAssistantSpeech(text) {
-
     const years = [];
-
-    // Protect yıl işlemini yapar.
     const protectYear = year => {
       years.push(year);
       return `YILKORUMA${years.length - 1}SON`;
@@ -410,42 +266,31 @@
         `${numberToTurkishWords(day)} ${months[Number(month)] || numberToTurkishWords(month)} ${protectYear(year)}`
     );
     spoken = spoken.replace(/\b(?:19|20)\d{2}\b/g, protectYear);
-
     spoken = spoken.replace(
       /-?₺\s*\d[\d.,]*|-?\d[\d.,]*\s*(?:TL|TRY|lira(?:s[ıi])?)\b/giu,
       amount => moneyToTurkishWords(amount)
     );
-
     spoken = spoken.replace(
       /%\s*(-?\d[\d.,]*)|(-?\d[\d.,]*)\s*%/g,
       (_, before, after) => `yüzde ${decimalToTurkishWords(before || after)}`
     );
-
     spoken = spoken.replace(
       /\b(\d{1,2}):(\d{2})\b/g,
       (_, hour, minute) => `${numberToTurkishWords(hour)} ${numberToTurkishWords(minute)}`
     );
-
     spoken = spoken.replace(
       /(^|\n)(\s*)(\d{1,2})\.\s+(?=\S)/g,
       (_, line, spacing, number) => `${line}${spacing}${ordinalToTurkishWords(number)}. `
     );
-
     spoken = spoken.replace(/\b\d[\d.,]*\b/g, number => {
       const parsed = parseLocalizedNumber(number);
       return parsed.fraction
         ? `${numberToTurkishWords(parsed.whole)} virgül ${[...parsed.fraction].map(digit => numberToTurkishWords(digit)).join(' ')}`
         : numberToTurkishWords(parsed.whole);
     });
-
     return spoken.replace(/YILKORUMA(\d+)SON/g, (_, index) => years[Number(index)] || '');
   }
 
-
-  // --------------------------------------------------------------------------
-  //  updateSpeakButton()
-  //  Speak düğme bilgisini günceller.
-  // --------------------------------------------------------------------------
   function updateSpeakButton() {
     speakButton.setAttribute(
       'aria-label',
@@ -456,34 +301,22 @@
     window.lucide?.createIcons();
   }
 
-
-  // --------------------------------------------------------------------------
-  //  stopAssistantSpeech()
-  //  Asistan konuşma işlemini durdurur.
-  // --------------------------------------------------------------------------
   function stopAssistantSpeech() {
     speaker.cancel();
     assistantSpeaking = false;
     updateSpeakButton();
   }
 
-
-  // --------------------------------------------------------------------------
-  //  sendAssistantInput(value = input.value, { focus = true, source = 'typed', im…)
-  //  Asistan giriş alanı gönderir.
-  // --------------------------------------------------------------------------
   function sendAssistantInput(
     value = input.value,
     { focus = true, source = 'typed', images = [] } = {}
   ) {
     const message = String(value || '').trim();
     if (!message || message.length > 2000) return;
-
     if (assistantCloseTimer !== null) {
       clearTimeout(assistantCloseTimer);
       assistantCloseTimer = null;
     }
-
     stopAssistantSpeech();
     messageList.querySelectorAll('.budget-assistant-prompts').forEach(group => group.remove());
     appendMessage(message, 'user');
@@ -493,16 +326,10 @@
     void remote.request(message, { images });
     if (focus && window.innerWidth > 980) input.focus({ preventScroll: true });
   }
-
   panel.addEventListener('assistant-image-message', event => {
     sendAssistantInput(event.detail.message, { source: 'image', images: event.detail.images });
   });
 
-
-  // --------------------------------------------------------------------------
-  //  openAssistant()
-  //  Asistan bölümünü açar.
-  // --------------------------------------------------------------------------
   function openAssistant() {
     if (assistantCloseTimer !== null) window.clearTimeout(assistantCloseTimer);
     assistantCloseTimer = null;
@@ -514,11 +341,6 @@
     scrollMessagesToEnd();
   }
 
-
-  // --------------------------------------------------------------------------
-  //  closeAssistant({ restoreFocus = true } = {})
-  //  Asistan bölümünü kapatır.
-  // --------------------------------------------------------------------------
   function closeAssistant({ restoreFocus = true } = {}) {
     remote.cancel();
     if (assistantCloseTimer !== null) window.clearTimeout(assistantCloseTimer);
@@ -532,28 +354,19 @@
     if (restoreFocus) launcher.focus({ preventScroll: true });
   }
 
-
-  // --------------------------------------------------------------------------
-  //  syncAssistantViewport()
-  //  Asistan görüntü alanı verisini eşitler.
-  // --------------------------------------------------------------------------
   function syncAssistantViewport() {
     if (panel.hidden) return;
-
     if (window.innerWidth > 980) {
       releaseAssistantMobileLayout();
       return;
     }
-
     const root = document.documentElement;
-
     if (assistantScrollY === null) {
       assistantScrollY = window.scrollY;
       assistantViewportHeight = window.innerHeight;
       root.style.setProperty('--assistant-page-top', `${-assistantScrollY}px`);
       root.classList.add('assistant-mobile-open');
     }
-
     // The keyboard shrinks the visual viewport, not necessarily the layout viewport.
     const viewport = window.visualViewport;
     const height = viewport?.height || window.innerHeight;
@@ -566,17 +379,11 @@
     panel.setAttribute('aria-modal', 'true');
   }
 
-
-  // --------------------------------------------------------------------------
-  //  releaseAssistantMobileLayout()
-  //  Sürüm paketi asistan mobil yerleşimini düzenler.
-  // --------------------------------------------------------------------------
   function releaseAssistantMobileLayout() {
     document.documentElement.classList.remove('assistant-mobile-open');
     document.documentElement.style.removeProperty('--assistant-page-top');
     panel.classList.remove('is-keyboard-open');
     panel.setAttribute('aria-modal', 'false');
-
     if (assistantScrollY !== null) {
       const top = assistantScrollY;
       assistantScrollY = null;
@@ -585,31 +392,14 @@
     }
   }
 
-
-  // ==========================================================================
-  //  7) AYARLAR, SABİTLER VE DURUM (DEVAM)
-  // ==========================================================================
-
-  const launcherPositionKey        = 'akisButceAssistantLauncherPositionV1';
-  let launcherDrag               = null;
+  const launcherPositionKey = 'akisButceAssistantLauncherPositionV1';
+  let launcherDrag = null;
   let suppressLauncherClickUntil = 0;
 
-
-  // ==========================================================================
-  //  8) FONKSİYONLAR (DEVAM)
-  // ==========================================================================
-
-  // --------------------------------------------------------------------------
-  //  clampLauncherPosition(left, top)
-  //  Başlatıcı konum değerini sınırlar.
-  // --------------------------------------------------------------------------
   function clampLauncherPosition(left, top) {
-
-    const size      = launcher.getBoundingClientRect();
+    const size = launcher.getBoundingClientRect();
     const rootStyle = getComputedStyle(document.documentElement);
-
-    // Güvenli işlemini yapar.
-    const safe      = name => Number.parseFloat(rootStyle.getPropertyValue(name)) || 0;
+    const safe = name => Number.parseFloat(rootStyle.getPropertyValue(name)) || 0;
     const safeLeft =
       document.documentElement.dataset.mobilePlatform === 'ios' ? safe('--assistant-safe-left') : 0;
     const safeRight =
@@ -628,25 +418,18 @@
       window.innerHeight - size.height - 8 - safeBottom,
       dockRect ? dockRect.top - size.height - 12 : Infinity
     );
-
     return {
       left: Math.max(8 + safeLeft, Math.min(window.innerWidth - size.width - 8 - safeRight, left)),
       top: Math.max(8 + safeTop, Math.min(bottom, top)),
     };
   }
 
-
-  // --------------------------------------------------------------------------
-  //  setLauncherPosition(left, top, persist = false)
-  //  Başlatıcı konum değerini ayarlar.
-  // --------------------------------------------------------------------------
   function setLauncherPosition(left, top, persist = false) {
     const position = clampLauncherPosition(left, top);
     launcher.style.left = `${position.left}px`;
     launcher.style.top = `${position.top}px`;
     launcher.style.right = 'auto';
     launcher.style.bottom = 'auto';
-
     if (persist) {
       try {
         localStorage.setItem(launcherPositionKey, JSON.stringify(position));
@@ -654,14 +437,8 @@
     }
   }
 
-
-  // ==========================================================================
-  //  9) BAŞLANGIÇ VE OLAY BAĞLANTILARI (DEVAM)
-  // ==========================================================================
-
   try {
     const savedPosition = JSON.parse(localStorage.getItem(launcherPositionKey) || 'null');
-
     if (Number.isFinite(savedPosition?.left) && Number.isFinite(savedPosition?.top)) {
       requestAnimationFrame(() => setLauncherPosition(savedPosition.left, savedPosition.top));
     }
@@ -679,16 +456,14 @@
       top: rect.top,
       moved: false,
     };
-
     try {
       launcher.setPointerCapture(event.pointerId);
     } catch {}
   });
-
   launcher.addEventListener('pointermove', event => {
     if (!launcherDrag || event.pointerId !== launcherDrag.pointerId) return;
-    const dx            = event.clientX - launcherDrag.startX;
-    const dy            = event.clientY - launcherDrag.startY;
+    const dx = event.clientX - launcherDrag.startX;
+    const dy = event.clientY - launcherDrag.startY;
     const dragThreshold = launcherDrag.pointerType === 'touch' ? 3 : 7;
     if (!launcherDrag.moved && Math.hypot(dx, dy) < dragThreshold) return;
     launcherDrag.moved = true;
@@ -696,94 +471,59 @@
     launcher.classList.add('is-dragging');
     setLauncherPosition(launcherDrag.left + dx, launcherDrag.top + dy);
   });
-
-
-  // ==========================================================================
-  //  10) FONKSİYONLAR (DEVAM)
-  // ==========================================================================
-
-  // --------------------------------------------------------------------------
-  //  finishLauncherDrag(event)
-  //  Başlatıcı sürükleme işlemini tamamlar.
-  // --------------------------------------------------------------------------
   const finishLauncherDrag = event => {
     if (!launcherDrag || event.pointerId !== launcherDrag.pointerId) return;
     const drag = launcherDrag;
     launcherDrag = null;
     launcher.classList.remove('is-dragging');
-
     if (drag.moved) {
       const rect = launcher.getBoundingClientRect();
       setLauncherPosition(rect.left, rect.top, true);
       suppressLauncherClickUntil = Date.now() + 500;
     }
   };
-
-
-  // ==========================================================================
-  //  11) BAŞLANGIÇ VE OLAY BAĞLANTILARI (DEVAM)
-  // ==========================================================================
-
   launcher.addEventListener('pointerup', finishLauncherDrag);
   launcher.addEventListener('pointercancel', finishLauncherDrag);
   launcher.addEventListener('lostpointercapture', finishLauncherDrag);
-
   window.addEventListener('resize', () => {
     if (launcher.getClientRects().length && launcher.style.left && launcher.style.top) {
       const rect = launcher.getBoundingClientRect();
       setLauncherPosition(rect.left, rect.top, true);
     }
   });
-
   launcher.addEventListener('click', event => {
     if (event.detail !== 0 && Date.now() < suppressLauncherClickUntil) {
       event.preventDefault();
       event.stopPropagation();
       return;
     }
-
     panel.hidden ? openAssistant() : closeAssistant();
   });
-
   panel.querySelector('[data-assistant-close]').addEventListener('click', closeAssistant);
-
   panel.querySelector('[data-assistant-form]').addEventListener('submit', event => {
     event.preventDefault();
     sendAssistantInput();
   });
-
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       sendAssistantInput();
     }
   });
-
   input.addEventListener('input', resizeAssistantInput);
-
   speakButton.addEventListener('click', () => {
     if (!latestSpokenReply || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-
     if (assistantSpeaking) {
       stopAssistantSpeech();
       return;
     }
-
     microphone.cancel();
     speaker.read(prepareAssistantSpeech(latestSpokenReply));
   });
-
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
     speakButton.disabled = true;
     speakButton.title = 'Bu tarayıcı sesli yanıtı desteklemiyor';
   }
-
-
-  // ==========================================================================
-  //  12) AYARLAR, SABİTLER VE DURUM (DEVAM)
-  // ==========================================================================
-
-  // Mikrofon.
   const microphone = createBudgetMicrophone({
     button: micButton,
     input,
@@ -794,8 +534,6 @@
       panel.querySelector('[data-assistant-transcript]').textContent = text || 'Dinliyorum…';
     },
   });
-
-  // Speaker.
   const speaker = createBudgetAssistantSpeaker({
     onState: speaking => {
       assistantSpeaking = speaking;
@@ -806,17 +544,10 @@
         'Sesli yanıt okunamadı. Yanıtı yazılı olarak inceleyebilir veya tekrar deneyebilirsin.'
       ),
   });
-
-
-  // ==========================================================================
-  //  13) BAŞLANGIÇ VE OLAY BAĞLANTILARI (DEVAM)
-  // ==========================================================================
-
   panel.querySelector('[data-assistant-cancel-voice]').addEventListener('click', () => {
     microphone.cancel();
     setStatus('Sesli mesaj iptal edildi.');
   });
-
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       microphone.cancel();
@@ -824,27 +555,10 @@
     }
   });
 
-
-  // ==========================================================================
-  //  14) AYARLAR, SABİTLER VE DURUM (DEVAM)
-  // ==========================================================================
-
   let assistantOwner = currentUser?.uid || '';
-
-
-  // ==========================================================================
-  //  15) FONKSİYONLAR (DEVAM)
-  // ==========================================================================
-
-  // --------------------------------------------------------------------------
-  //  updateVisibility()
-  //  Görünürlük bilgisini günceller.
-  // --------------------------------------------------------------------------
   const updateVisibility = () => {
-
     window.AkisAssistantKnowledge?.sync();
     const owner = currentUser?.uid || '';
-
     if (owner !== assistantOwner) {
       remote.reset();
       assistantOwner = owner;
@@ -858,7 +572,6 @@
       );
       addPromptButtons(assistantQuickPrompts);
     }
-
     const modalOpen = [...document.querySelectorAll('.modal-backdrop')].some(
       modal => !modal.hidden && !panel.contains(modal)
     );
@@ -871,26 +584,17 @@
       !settingsOpen
     );
     launcher.hidden = !visible;
-
     if (!visible && !panel.hidden) {
       closeAssistant({ restoreFocus: !settingsOpen });
     }
   };
-
-
-  // ==========================================================================
-  //  16) BAŞLANGIÇ VE OLAY BAĞLANTILARI (DEVAM)
-  // ==========================================================================
-
   window.visualViewport?.addEventListener('resize', syncAssistantViewport);
   window.visualViewport?.addEventListener('scroll', syncAssistantViewport);
   window.addEventListener('resize', syncAssistantViewport);
-
   window.addEventListener('pagehide', () => {
     microphone.cancel();
     stopAssistantSpeech();
   });
-
   if (appShell && window.MutationObserver) {
     new MutationObserver(updateVisibility).observe(appShell, {
       attributes: true,
@@ -900,7 +604,6 @@
       attributes: true,
       attributeFilter: ['class', 'data-active-view'],
     });
-
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
       new MutationObserver(updateVisibility).observe(modal, {
         attributes: true,

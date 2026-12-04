@@ -1,19 +1,5 @@
-/* ============================================================================
-   Akış Bütçe — Özet kategori ayrıntılar
-   ----------------------------------------------------------------------------
-   Bu dosya özet kategori ayrıntılar ile ilgili görünüm (stil) kurallarını
-   içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Kategori özet satır  (.category-summary-row)
-     2. Uyarlama: genişliği en fazla 560px olan ekranlar
-     3. Uyarlama: genişliği en fazla 360px olan ekranlar
-   ============================================================================ */
-
 /* Kategori detay dugmesi ve cihazlar arasi islem ayrinti penceresi. */
 
-/* ---------- 1. Kategori özet satır  (.category-summary-row) ---------- */
 .category-summary-row {
   display: flex;
   align-items: center;
@@ -194,11 +180,9 @@
 .category-detail-type-income {
   color: var(--income);
 }
-
 .category-detail-type-expense {
   color: var(--expense);
 }
-
 .category-detail-type-transfer {
   color: var(--accent);
 }
@@ -229,11 +213,9 @@
 .category-detail-record-amount.income {
   color: var(--income);
 }
-
 .category-detail-record-amount.expense {
   color: var(--expense);
 }
-
 .category-detail-record-amount.transfer {
   color: var(--accent);
 }
@@ -251,8 +233,6 @@ html[data-theme='dark']
   opacity: 1;
 }
 
-
-/* ---------- 2. Uyarlama: genişliği en fazla 560px olan ekranlar ---------- */
 @media (max-width: 560px) {
   .category-summary-row {
     align-items: flex-start;
@@ -308,8 +288,6 @@ html[data-theme='dark']
   }
 }
 
-
-/* ---------- 3. Uyarlama: genişliği en fazla 360px olan ekranlar ---------- */
 @media (max-width: 360px) {
   .category-summary-row {
     align-items: stretch;

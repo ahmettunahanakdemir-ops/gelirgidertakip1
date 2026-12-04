@@ -1,18 +1,6 @@
-/* ============================================================================
-   Akış Bütçe — Ayarlar pencereler
-   ----------------------------------------------------------------------------
-   Bu dosya ayarlar pencereler ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bu dosyada 34 bölüm vardır; her bölüm
-   "---------- N. Bölüm adı ----------" satırıyla başlar.
-   ============================================================================ */
-
-/* ---------- 1. Sayfa kökü ---------- */
 html.modern-budget #settingsView [hidden] {
   display: none !important;
 }
-
 html.modern-budget #settingsView .preferences-link {
   display: flex;
   align-items: center;
@@ -32,38 +20,31 @@ html.modern-budget #settingsView .preferences-link {
   text-align: left;
   white-space: normal;
 }
-
 html.modern-budget #settingsView .preferences-link:first-child {
   border-top: 0;
 }
-
 html.modern-budget #settingsView .preferences-link > span {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 html.modern-budget #settingsView .preferences-link svg {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
   color: var(--accent);
 }
-
 html.modern-budget #settingsView .preferences-link svg:last-child {
   width: 18px;
   color: var(--muted);
 }
-
 html.modern-budget #settingsView .preferences-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -3px;
 }
-
 html.modern-budget #settingsView .preferences-danger .preferences-link {
   color: var(--expense);
 }
-
 html.modern-budget #settingsView .preferences-back {
   width: 48px;
   min-height: 48px;
@@ -71,21 +52,16 @@ html.modern-budget #settingsView .preferences-back {
   place-items: center;
   padding: 8px;
 }
-
 html.modern-budget #settingsView .preferences-subpage {
   min-height: 65dvh;
   animation: preferences-enter 180ms ease-out;
 }
-
 html.modern-budget #settingsView .preferences-subpage > .preferences-content {
   margin-top: 20px;
   padding: 20px;
   background: var(--surface);
   border-radius: 22px;
 }
-
-
-/* ---------- 2. Animasyon: preferences-enter ---------- */
 @keyframes preferences-enter {
   from {
     opacity: 0;
@@ -96,27 +72,19 @@ html.modern-budget #settingsView .preferences-subpage > .preferences-content {
     transform: translateX(0);
   }
 }
-
-
-/* ---------- 3. Uyarlama: hareketi azaltmayı seçen kullanıcılar ---------- */
 @media (prefers-reduced-motion: reduce) {
   html.modern-budget #settingsView .preferences-subpage {
     animation: none;
   }
 }
-
 html.modern-budget #settingsView .preferences-subpage .preferences-header {
   grid-template-columns: 48px minmax(0, 1fr) 48px;
 }
-
 html.modern-budget #settingsView .preferences-subpage .preferences-header h2 {
   font-size: 20px !important;
   overflow-wrap: normal;
   word-break: normal;
 }
-
-
-/* ---------- 4. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget .mobile-dock {
     display: grid;
@@ -205,18 +173,12 @@ html.modern-budget #settingsView .preferences-subpage .preferences-header h2 {
     color: #fff;
   }
 }
-
-
-/* ---------- 5. Uyarlama: hareketi azaltmayı seçen kullanıcılar ---------- */
 @media (prefers-reduced-motion: reduce) {
   html.modern-budget .mobile-dock button,
   html.modern-budget .mobile-dock::before {
     transition: none;
   }
 }
-
-
-/* ---------- 6. Tarayıcı desteğine göre: not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) ---------- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html.modern-budget .mobile-dock {
     background: #f5f6f7;
@@ -225,9 +187,6 @@ html.modern-budget #settingsView .preferences-subpage .preferences-header h2 {
     background: #202628;
   }
 }
-
-
-/* ---------- 7. Sayfa kökü ---------- */
 html.modern-budget #settingsView .preferences-subpage > .preferences-content {
   width: min(100%, 1200px);
   max-width: 1200px;
@@ -236,7 +195,6 @@ html.modern-budget #settingsView .preferences-subpage > .preferences-content {
   background: transparent;
   border-radius: 0;
 }
-
 html.modern-budget #settingsView .preferences-subpage .preferences-content > :is(.panel, form) {
   display: block !important;
   width: 100%;
@@ -246,7 +204,6 @@ html.modern-budget #settingsView .preferences-subpage .preferences-content > :is
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-
 html.modern-budget
   #settingsView
   .preferences-subpage
@@ -258,7 +215,6 @@ html.modern-budget
   color: var(--text);
   font-size: 16px;
 }
-
 html.modern-budget #settingsView .preferences-subpage :is(.primary-btn, .ghost-btn, .danger-btn) {
   min-height: 52px;
   border-radius: 16px;
@@ -272,7 +228,6 @@ html.modern-budget #settingsView [data-settings-page='typography'] .settings-for
   background: var(--surface);
   border-radius: 22px;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .settings-form-grid > label {
   display: flex;
   align-items: center;
@@ -283,7 +238,6 @@ html.modern-budget #settingsView [data-settings-page='typography'] .settings-for
   font-size: 17px;
   font-weight: 500;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='typography']
@@ -291,7 +245,6 @@ html.modern-budget
   > label:last-child {
   border-bottom: 0;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .settings-form-grid select {
   width: auto !important;
   min-width: 130px !important;
@@ -303,14 +256,12 @@ html.modern-budget #settingsView [data-settings-page='typography'] .settings-for
   text-align: right;
   box-shadow: none;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .font-size-control {
   margin-top: 16px;
   padding: 18px 20px;
   background: var(--surface);
   border-radius: 22px;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .font-size-headline {
   display: flex;
   justify-content: space-between;
@@ -318,26 +269,22 @@ html.modern-budget #settingsView [data-settings-page='typography'] .font-size-he
   margin-bottom: 14px;
   font-size: 17px;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .font-size-actions button {
   width: 48px;
   min-height: 48px !important;
   border-radius: 14px;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .settings-actions {
   margin-top: 16px;
   padding: 8px;
   background: var(--surface);
   border-radius: 22px;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .settings-actions > button {
   width: 100%;
   border-color: transparent;
   box-shadow: none;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .settings-form-grid select {
   min-height: 44px !important;
   border: 0 !important;
@@ -345,7 +292,6 @@ html.modern-budget #settingsView [data-settings-page='typography'] .settings-for
   box-shadow: none !important;
   outline-offset: 2px;
 }
-
 html.modern-budget #settingsView [data-settings-page='typography'] .settings-actions > button {
   height: 52px !important;
   min-height: 52px !important;
@@ -366,18 +312,15 @@ html.modern-budget #settingsView [data-settings-page='backup'] .notification-set
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='notifications'] .notification-settings-card {
   border-radius: 22px 22px 0 0 !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='backup']
   .notification-settings-card:first-of-type {
   border-radius: 22px 22px 0 0 !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='backup']
@@ -385,7 +328,6 @@ html.modern-budget
   border-radius: 0 0 22px 22px !important;
   border-bottom: 0 !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='notifications'] .sync-status,
 html.modern-budget #settingsView [data-settings-page='backup'] .sync-status {
   margin: 0;
@@ -395,7 +337,6 @@ html.modern-budget #settingsView [data-settings-page='backup'] .sync-status {
   font-size: 15px;
   line-height: 1.5;
 }
-
 html.modern-budget #settingsView [data-settings-page='backup'] .sync-status {
   margin-top: 16px;
   border-radius: 22px;
@@ -404,11 +345,9 @@ html.modern-budget #settingsView [data-settings-page='backup'] .sync-status {
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header {
   grid-template-columns: minmax(72px, auto) minmax(0, 1fr) minmax(188px, auto) !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header-actions {
   gap: 8px !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header-save,
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header-clear {
   min-width: 88px;
@@ -424,7 +363,6 @@ html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences
   cursor: pointer;
   white-space: nowrap;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header-save:hover,
 html.modern-budget
   #settingsView
@@ -438,14 +376,12 @@ html.modern-budget
   background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke));
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .home-summary-filter-controls {
   display: grid !important;
   grid-template-columns: 1fr !important;
   gap: 12px !important;
   align-items: stretch !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='date-filter']
@@ -459,11 +395,9 @@ html.modern-budget
   font-size: 16px;
   grid-column: 1 !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] #applyHomeSummaryFilterButton {
   display: none !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='categories'] .settings-category-actions {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -472,7 +406,6 @@ html.modern-budget #settingsView [data-settings-page='categories'] .settings-cat
   background: var(--surface);
   border-radius: 22px;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='categories']
@@ -490,40 +423,32 @@ html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > l
   border-bottom: 1px solid var(--stroke);
   font-size: 16px;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > label:first-of-type {
   border-radius: 22px 22px 0 0;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > label:last-of-type {
   border-bottom: 0;
   border-radius: 0 0 22px 22px;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > .auth-actions {
   margin-top: 16px;
   padding: 8px;
   background: var(--surface);
   border-radius: 22px;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > .sync-status {
   margin: 12px 4px 0;
 }
-
 html.modern-budget #settingsView [data-settings-page='danger'] .danger-zone {
   display: block !important;
   padding: 20px !important;
   background: var(--surface) !important;
   border-radius: 22px !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='danger'] .danger-zone .auth-actions {
   margin-top: 16px;
 }
 
-
-/* ---------- 8. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #settingsView .preferences-subpage > .preferences-content {
     margin-top: 16px;
@@ -572,12 +497,9 @@ html.modern-budget #settingsView [data-settings-page='danger'] .danger-zone .aut
   }
 }
 
-
-/* ---------- 9. Sayfa kökü ---------- */
 html.modern-budget #historySearchModal .history-search-modal-nav {
   grid-template-columns: minmax(0, auto) minmax(70px, 1fr) minmax(44px, auto) !important;
 }
-
 html.modern-budget #historySearchModal .history-search-nav-start {
   grid-column: 1;
   grid-row: 1;
@@ -586,7 +508,6 @@ html.modern-budget #historySearchModal .history-search-nav-start {
   gap: 6px;
   min-width: 0;
 }
-
 html.modern-budget #historySearchModal .history-search-nav-start .entry-modal-nav-button {
   grid-column: auto !important;
   width: auto !important;
@@ -594,23 +515,17 @@ html.modern-budget #historySearchModal .history-search-nav-start .entry-modal-na
   max-width: none !important;
   padding: 8px 10px !important;
 }
-
 html.modern-budget #historySearchModal .history-search-nav-start .history-filter-clear-nav {
   margin: 0 !important;
   min-height: 42px !important;
   color: var(--accent) !important;
 }
-
 html.modern-budget #historySearchModal .history-search-modal-nav > h2 {
   grid-column: 2 !important;
 }
-
 html.modern-budget #historySearchModal .history-search-modal-nav > .entry-modal-save {
   grid-column: 3 !important;
 }
-
-
-/* ---------- 10. Uyarlama: genişliği en fazla 360px olan ekranlar ---------- */
 @media (max-width: 360px) {
   html.modern-budget #historySearchModal .history-search-modal-nav {
     grid-template-columns: minmax(0, auto) minmax(54px, 1fr) 44px !important;
@@ -636,9 +551,6 @@ html.modern-budget #historySearchModal .history-search-modal-nav > .entry-modal-
     min-width: 44px !important;
   }
 }
-
-
-/* ---------- 11. Sayfa kökü ---------- */
 html.modern-budget #categoryManageModal .category-manage-row {
   display: grid !important;
   grid-template-columns: 44px minmax(0, 1fr) 44px !important;
@@ -653,14 +565,12 @@ html.modern-budget #categoryManageModal .category-manage-row {
     box-shadow 140ms ease,
     opacity 140ms ease;
 }
-
 html.modern-budget #categoryManageModal .category-manage-row input {
   width: 100% !important;
   min-width: 0 !important;
   height: 46px !important;
   margin: 0 !important;
 }
-
 html.modern-budget #categoryManageModal :is(.category-drag-handle, .category-remove-button) {
   display: grid;
   place-items: center;
@@ -674,7 +584,6 @@ html.modern-budget #categoryManageModal :is(.category-drag-handle, .category-rem
   background: var(--surface);
   box-shadow: none;
 }
-
 html.modern-budget #categoryManageModal .category-drag-handle {
   cursor: grab;
   color: var(--muted);
@@ -682,52 +591,40 @@ html.modern-budget #categoryManageModal .category-drag-handle {
   user-select: none;
   -webkit-user-select: none;
 }
-
 html.modern-budget #categoryManageModal .category-drag-handle:active {
   cursor: grabbing;
 }
-
 html.modern-budget #categoryManageModal .category-remove-button {
   color: var(--expense);
 }
-
 html.modern-budget #categoryManageModal :is(.category-drag-handle, .category-remove-button) svg {
   width: 21px;
   height: 21px;
   pointer-events: none;
 }
-
 html.modern-budget #categoryManageModal .category-manage-row.is-dragging {
   z-index: 2;
   opacity: 0.78;
   border-color: var(--accent);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 }
-
 html.modern-budget #categoryManageModal .category-manage-list.is-reordering {
   cursor: grabbing;
 }
-
 html.modern-budget #categoryManageModal .category-order-actions,
 html.modern-budget #categoryManageModal .category-order-button {
   display: none !important;
 }
-
 html.modern-budget #categoryManageModal .unified-modal-nav {
   grid-template-columns: minmax(64px, auto) minmax(0, 1fr) minmax(64px, auto) !important;
 }
-
 html.modern-budget #categoryManageModal .unified-modal-nav-actions {
   grid-column: 3 !important;
   justify-self: end;
 }
-
 html.modern-budget #categoryManageModal #saveCategoryManageButton {
   min-width: 70px !important;
 }
-
-
-/* ---------- 12. Uyarlama: genişliği en fazla 420px olan ekranlar ---------- */
 @media (max-width: 420px) {
   html.modern-budget #categoryManageModal .category-manage-row {
     grid-template-columns: 40px minmax(0, 1fr) 40px !important;
@@ -758,9 +655,6 @@ html.modern-budget .sidebar-app-icon {
   display: none;
   object-fit: contain;
 }
-
-
-/* ---------- 13. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html.modern-budget body #appShell > .sidebar {
     visibility: visible !important;
@@ -778,21 +672,16 @@ html.modern-budget .sidebar-app-icon {
     border-radius: 9px;
   }
 }
-
-
-/* ---------- 14. Sayfa kökü ---------- */
 html.modern-budget[data-active-view='settingsView'] .shell-toolbar,
 html.modern-budget[data-active-view='settingsView'] .topbar {
   display: none !important;
 }
-
 html.modern-budget #settingsView .preferences-layout {
   width: min(100%, 1240px);
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 clamp(10px, 2vw, 24px) 32px;
 }
-
 html.modern-budget #settingsView .preferences-header {
   display: grid;
   grid-template-columns: minmax(72px, auto) minmax(0, 1fr) minmax(148px, auto);
@@ -804,13 +693,11 @@ html.modern-budget #settingsView .preferences-header {
   padding: 16px 0 22px;
   background: var(--bg);
 }
-
 html.modern-budget #settingsView .preferences-header h2 {
   text-align: center;
   font-size: 22px !important;
   margin: 0;
 }
-
 html.modern-budget #settingsView .preferences-close {
   min-height: 44px;
   padding: 8px 12px;
@@ -820,14 +707,12 @@ html.modern-budget #settingsView .preferences-close {
   color: var(--accent);
   font-size: 16px;
 }
-
 html.modern-budget #settingsView .preferences-header-actions {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   min-width: 0;
 }
-
 html.modern-budget #settingsView .preferences-header-reset {
   min-height: 48px !important;
   padding: 10px 18px !important;
@@ -838,7 +723,6 @@ html.modern-budget #settingsView .preferences-header-reset {
   font-weight: 600 !important;
   min-width: 148px !important;
 }
-
 html.modern-budget #settingsView .preferences-header-spacer {
   display: block;
   min-width: 148px;
@@ -848,20 +732,17 @@ html.modern-budget #settingsView .preferences-header-spacer {
 html.modern-budget #settingsView .preferences-section {
   margin: 18px 0 28px;
 }
-
 html.modern-budget #settingsView .preferences-section > h3 {
   font-size: 17px !important;
   font-weight: 600;
   color: var(--muted) !important;
   margin: 0 16px 10px;
 }
-
 html.modern-budget #settingsView .preferences-rows {
   background: var(--surface);
   border-radius: 22px;
   overflow: hidden;
 }
-
 html.modern-budget #settingsView .preferences-value-row,
 html.modern-budget #settingsView .preferences-disclosure > summary {
   display: flex;
@@ -875,12 +756,10 @@ html.modern-budget #settingsView .preferences-disclosure > summary {
   font-size: 17px;
   font-weight: 500;
 }
-
 html.modern-budget #settingsView .preferences-value-row > span {
   flex: 1;
   min-width: 0;
 }
-
 html.modern-budget #settingsView .preferences-value-row select {
   width: auto !important;
   max-width: 55% !important;
@@ -893,51 +772,41 @@ html.modern-budget #settingsView .preferences-value-row select {
   color: var(--accent) !important;
   text-align: right;
 }
-
 html.modern-budget #settingsView .preferences-disclosure {
   border: 0;
   border-top: 1px solid var(--stroke);
 }
-
 html.modern-budget #settingsView .preferences-disclosure:first-child {
   border-top: 0;
 }
-
 html.modern-budget #settingsView summary::-webkit-details-marker {
   display: none;
 }
-
 html.modern-budget #settingsView summary {
   list-style: none;
 }
-
 html.modern-budget #settingsView summary > span {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 html.modern-budget #settingsView summary > svg {
   color: var(--accent);
   width: 24px;
   height: 24px;
   flex-shrink: 0;
 }
-
 html.modern-budget #settingsView summary > svg:last-child {
   color: var(--muted);
   width: 18px;
 }
-
 html.modern-budget #settingsView details[open] > summary > svg:last-child {
   transform: rotate(90deg);
 }
-
 html.modern-budget #settingsView .preferences-content {
   padding: 0 20px 20px;
   min-width: 0;
 }
-
 html.modern-budget #settingsView .preferences-content > .panel,
 html.modern-budget #settingsView .preferences-content > form {
   padding: 0 !important;
@@ -948,18 +817,15 @@ html.modern-budget #settingsView .preferences-content > form {
   border: 0 !important;
   box-shadow: none !important;
 }
-
 html.modern-budget #settingsView .preferences-content .panel-heading,
 html.modern-budget #settingsView .settings-preview-card {
   display: none !important;
 }
-
 html.modern-budget #settingsView .settings-form-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px;
 }
-
 html.modern-budget #settingsView .notification-settings-card {
   display: flex !important;
   flex-wrap: wrap;
@@ -973,49 +839,41 @@ html.modern-budget #settingsView .notification-settings-card {
   background: transparent !important;
   border-bottom: 1px solid var(--stroke) !important;
 }
-
 html.modern-budget #settingsView .notification-settings-card > div {
   flex: 1 1 210px;
   min-width: 0;
 }
-
 html.modern-budget #settingsView .notification-settings-card small {
   display: block;
   line-height: 1.5;
   margin-top: 6px;
 }
-
 html.modern-budget #settingsView .notification-settings-card > button {
   flex: 0 1 auto;
   max-width: 100%;
   white-space: normal !important;
 }
-
 html.modern-budget #settingsView .auth-actions {
   display: flex !important;
   flex-wrap: wrap;
   gap: 10px !important;
 }
-
 html.modern-budget #settingsView .auth-actions > button {
   flex: 1 1 160px;
   min-width: 0 !important;
   max-width: 100%;
   white-space: normal !important;
 }
-
 html.modern-budget #settingsView .preferences-danger summary,
 html.modern-budget #settingsView .preferences-danger summary > svg:first-child {
   color: var(--expense) !important;
 }
-
 html.modern-budget #settingsView .danger-zone {
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
 }
-
 html.modern-budget #settingsView input:not([type='range']):not([type='checkbox']),
 html.modern-budget #settingsView select {
   width: 100%;
@@ -1023,18 +881,15 @@ html.modern-budget #settingsView select {
   max-width: 100%;
   box-sizing: border-box;
 }
-
 html.modern-budget #settingsView .font-size-actions {
   display: grid !important;
   grid-template-columns: 44px minmax(0, 1fr) 44px !important;
   gap: 10px;
 }
-
 html.modern-budget #settingsView .font-size-actions button {
   min-width: 0 !important;
   padding: 6px !important;
 }
-
 html.modern-budget #settingsView .font-size-actions input {
   min-width: 0;
   width: 100%;
@@ -1054,7 +909,6 @@ html.modern-budget #historySearchModal > .history-search-modal-card {
   flex-direction: column !important;
   background: var(--surface-soft) !important;
 }
-
 html.modern-budget #historySearchModal #historySearchForm {
   display: block !important;
   min-height: 0;
@@ -1065,7 +919,6 @@ html.modern-budget #historySearchModal #historySearchForm {
   padding: 0 20px 20px !important;
   margin: 0 !important;
 }
-
 html.modern-budget #historySearchModal .history-search-modal-nav {
   position: sticky !important;
   top: 0 !important;
@@ -1079,7 +932,6 @@ html.modern-budget #historySearchModal .history-search-modal-nav {
   z-index: 3;
   border-bottom: 1px solid var(--stroke) !important;
 }
-
 html.modern-budget #historySearchModal .history-search-modal-nav h2 {
   position: static !important;
   transform: none !important;
@@ -1095,15 +947,12 @@ html.modern-budget #historySearchModal .history-search-modal-nav h2 {
   margin: 0 !important;
   overflow-wrap: normal !important;
 }
-
 html.modern-budget #historySearchModal .entry-modal-nav-button {
   grid-row: 1 !important;
 }
-
 html.modern-budget #historySearchModal .custom-filter-select {
   display: none !important;
 }
-
 html.modern-budget #historySearchModal select.native-filter-source {
   display: block !important;
   position: static !important;
@@ -1112,7 +961,6 @@ html.modern-budget #historySearchModal select.native-filter-source {
   clip: auto !important;
   clip-path: none !important;
 }
-
 html.modern-budget #historySearchModal .entry-modal-nav-button {
   width: auto !important;
   min-width: 54px !important;
@@ -1126,17 +974,14 @@ html.modern-budget #historySearchModal .entry-modal-nav-button {
   line-height: 1.25 !important;
   border-radius: 22px !important;
 }
-
 html.modern-budget #historySearchModal .history-search-heading {
   display: none !important;
 }
-
 html.modern-budget #historySearchModal .history-search-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 16px !important;
 }
-
 html.modern-budget #historySearchModal .history-search-grid > label {
   display: grid !important;
   gap: 7px !important;
@@ -1144,11 +989,9 @@ html.modern-budget #historySearchModal .history-search-grid > label {
   margin: 0 !important;
   color: var(--muted);
 }
-
 html.modern-budget #historySearchModal .history-search-full {
   grid-column: 1/-1 !important;
 }
-
 html.modern-budget #historySearchModal input,
 html.modern-budget #historySearchModal select,
 html.modern-budget #historySearchModal .history-custom-select {
@@ -1157,7 +1000,6 @@ html.modern-budget #historySearchModal .history-custom-select {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-
 html.modern-budget #historySearchModal input,
 html.modern-budget #historySearchModal select {
   min-height: 46px !important;
@@ -1170,20 +1012,17 @@ html.modern-budget #historySearchModal select {
   box-shadow: none !important;
   font-size: 16px !important;
 }
-
 html.modern-budget #historySearchModal .history-filter-clear {
   margin: 20px 0 0 !important;
   min-width: 0 !important;
   max-width: 100% !important;
 }
-
 html.modern-budget #bankImportModal .bank-import-modal-nav {
   display: grid !important;
   grid-template-columns: auto minmax(0, 1fr) !important;
   overflow: visible !important;
   white-space: normal !important;
 }
-
 html.modern-budget #bankImportModal .bank-import-modal-nav-actions {
   display: grid !important;
   grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) !important;
@@ -1192,7 +1031,6 @@ html.modern-budget #bankImportModal .bank-import-modal-nav-actions {
   min-width: 0 !important;
   gap: 8px !important;
 }
-
 html.modern-budget #bankImportModal .bank-import-modal-nav-actions > * {
   width: 100% !important;
   min-width: 0 !important;
@@ -1204,7 +1042,6 @@ html.modern-budget #bankImportModal .bank-import-modal-nav-actions > * {
   max-height: none !important;
   padding: 8px !important;
 }
-
 html.modern-budget
   #bankImportModal
   .bank-import-modal-nav-actions
@@ -1214,31 +1051,23 @@ html.modern-budget
   max-height: none !important;
   font-size: 12px !important;
 }
-
 html.modern-budget .modal-card {
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
-
 html.modern-budget .modal-card :is(form, label, fieldset, .modal-body-scroll, .transaction-side) {
   min-width: 0;
 }
-
 html.modern-budget .modal-card :is(input, select, textarea) {
   box-sizing: border-box;
   max-width: 100%;
 }
-
 html.modern-budget .modal-card :is(.transaction-title, .transaction-meta, .sync-status) {
   overflow-wrap: anywhere;
 }
-
 html.modern-budget .modal-card .transaction-side {
   flex-wrap: wrap;
 }
-
-
-/* ---------- 15. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #settingsView .preferences-layout {
     padding: 0 10px 24px;
@@ -1276,8 +1105,6 @@ html.modern-budget .modal-card .transaction-side {
   }
 }
 
-
-/* ---------- 16. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 /* v375 - Mobil menünün altına/arkasına sayfa içeriğinin görünmesini engelle.
    İçerik görsel olarak menünün başladığı noktada sona erer. */
 @media (max-width: 980px) {
@@ -1355,19 +1182,15 @@ html.modern-budget .modal-card .transaction-side {
   }
 }
 
-
-/* ---------- 17. Sayfa kökü ---------- */
 /* v407 - Profil ve şifre ekranını Ayarlar ana sayfası görünümüne yaklaştır. */
 html.modern-budget #settingsView [data-settings-page='profile'] .preferences-header {
   grid-template-columns: minmax(72px, auto) minmax(0, 1fr) minmax(96px, auto) !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .preferences-header-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .preferences-header-save {
   min-width: 96px;
   min-height: 44px;
@@ -1381,7 +1204,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] .preferences-hea
   font-weight: 650;
   cursor: pointer;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .preferences-header-save:hover,
 html.modern-budget
   #settingsView
@@ -1396,7 +1218,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] #profileForm {
   gap: 18px !important;
   margin: 0 !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-profile-card,
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-profile-password-card {
   overflow: hidden;
@@ -1404,7 +1225,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] .settings-profil
   border-radius: 22px;
   box-shadow: none;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-profile-card > label,
 html.modern-budget #settingsView [data-settings-page='profile'] .profile-password-fields > label {
   display: grid;
@@ -1418,7 +1238,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] .profile-passwor
   font-size: 16px;
   color: var(--text);
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1431,7 +1250,6 @@ html.modern-budget
   > label:last-child {
   border-bottom: 0;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-profile-card input,
 html.modern-budget #settingsView [data-settings-page='profile'] .profile-password-fields input {
   width: 100%;
@@ -1443,11 +1261,9 @@ html.modern-budget #settingsView [data-settings-page='profile'] .profile-passwor
   color: var(--text) !important;
   font: inherit;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #profileEmail {
   color: var(--muted) !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .profile-password-disclosure {
   width: 100% !important;
   min-height: 60px !important;
@@ -1464,7 +1280,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] .profile-passwor
   text-align: left !important;
   box-shadow: none !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1472,7 +1287,6 @@ html.modern-budget
   content: '🔒';
   font-size: 17px;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1484,7 +1298,6 @@ html.modern-budget
   display: block;
   transition: transform 0.18s ease;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1492,7 +1305,6 @@ html.modern-budget
   border-radius: 22px 22px 0 0 !important;
   border-bottom: 1px solid var(--stroke) !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1500,28 +1312,22 @@ html.modern-budget
   .profile-password-disclosure-chevron::before {
   transform: rotate(90deg);
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .profile-password-fields {
   background: var(--surface);
   border-radius: 0 0 22px 22px;
   overflow: hidden;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .profile-password-fields[hidden] {
   display: none !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #profileStatus {
   margin: 0 4px !important;
   min-height: 20px;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > .auth-actions {
   display: none !important;
 }
 
-
-/* ---------- 18. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #settingsView [data-settings-page='profile'] .preferences-header {
     grid-template-columns: 68px minmax(0, 1fr) 82px !important;
@@ -1551,8 +1357,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > .
   }
 }
 
-
-/* ---------- 19. Uyarlama: genişliği en fazla 380px olan ekranlar ---------- */
 /* v408 - Gelir/gider tarih filtresi: üstte Kaydet, tarihler alt alta ve sağda Temizle. */
 @media (max-width: 380px) {
   html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header {
@@ -1582,8 +1386,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] #profileForm > .
   }
 }
 
-
-/* ---------- 20. Sayfa kökü ---------- */
 /* v411 - Yedekleme işlemlerini Ayarlar ana menüsündeki satır kartları gibi göster. */
 html.modern-budget #settingsView [data-settings-page='backup'] .cloud-backup-settings-block {
   display: grid !important;
@@ -1712,8 +1514,6 @@ html.modern-budget #settingsView [data-settings-page='backup'] .sync-status {
   line-height: 1.45 !important;
 }
 
-
-/* ---------- 21. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #settingsView [data-settings-page='backup'] .cloud-backup-settings-block {
     gap: 10px !important;
@@ -1758,20 +1558,16 @@ html.modern-budget #settingsView [data-settings-page='backup'] .sync-status {
   }
 }
 
-
-/* ---------- 22. Sayfa kökü ---------- */
 /* v412 - Tarih işlemleri: yalnız Kaydet üstte, Varsayılana dön altta şablon satırı. */
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header {
   grid-template-columns: 68px minmax(0, 1fr) 96px !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header-actions {
   display: flex !important;
   justify-content: flex-end !important;
   align-items: center !important;
   gap: 0 !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header-save {
   min-width: 88px !important;
   min-height: 44px !important;
@@ -1786,7 +1582,6 @@ html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences
   cursor: pointer !important;
   white-space: nowrap !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header-save:hover,
 html.modern-budget
   #settingsView
@@ -1795,7 +1590,6 @@ html.modern-budget
   background: var(--accent-soft) !important;
   border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke)) !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .date-filter-reset-card {
   display: flex !important;
   align-items: center !important;
@@ -1815,19 +1609,16 @@ html.modern-budget #settingsView [data-settings-page='date-filter'] .date-filter
   text-align: left !important;
   cursor: pointer !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .date-filter-reset-card > span {
   flex: 1 !important;
   min-width: 0 !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .date-filter-reset-card svg {
   width: 24px !important;
   height: 24px !important;
   flex: 0 0 24px !important;
   color: var(--accent) !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='date-filter'] .date-filter-reset-card:hover,
 html.modern-budget
   #settingsView
@@ -1836,9 +1627,6 @@ html.modern-budget
   background: var(--accent-soft) !important;
   outline: none !important;
 }
-
-
-/* ---------- 23. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #settingsView [data-settings-page='date-filter'] .preferences-header {
     grid-template-columns: 60px minmax(0, 1fr) 82px !important;
@@ -1857,8 +1645,6 @@ html.modern-budget
   }
 }
 
-
-/* ---------- 24. Sayfa kökü ---------- */
 /* v413 - Hesabı sil bölümü Hesap bilgileri sayfasına taşındı. */
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-profile-danger-card {
   margin-top: 16px;
@@ -1868,7 +1654,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] .settings-profil
   border: 0 !important;
   box-shadow: none !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1881,13 +1666,11 @@ html.modern-budget
 html.modern-budget #settingsView [data-settings-page='password'] .preferences-header {
   grid-template-columns: minmax(72px, auto) minmax(0, 1fr) minmax(96px, auto) !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='password'] .preferences-header-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
-
 html.modern-budget #settingsView [data-settings-page='password'] .preferences-header-save {
   min-width: 96px;
   min-height: 44px;
@@ -1901,7 +1684,6 @@ html.modern-budget #settingsView [data-settings-page='password'] .preferences-he
   font-weight: 650;
   cursor: pointer;
 }
-
 html.modern-budget #settingsView [data-settings-page='password'] .preferences-header-save:hover,
 html.modern-budget
   #settingsView
@@ -1910,7 +1692,6 @@ html.modern-budget
   background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 42%, var(--stroke));
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='password']
@@ -1920,14 +1701,12 @@ html.modern-budget
   border-radius: 22px;
   box-shadow: none;
 }
-
 html.modern-budget #settingsView [data-settings-page='password'] .profile-password-fields {
   display: block !important;
   background: var(--surface) !important;
   border-radius: 22px !important;
   overflow: hidden !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='password'] .profile-password-fields > label {
   display: grid;
   grid-template-columns: minmax(140px, 0.34fr) minmax(0, 1fr);
@@ -1940,7 +1719,6 @@ html.modern-budget #settingsView [data-settings-page='password'] .profile-passwo
   font-size: 16px;
   color: var(--text);
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='password']
@@ -1948,7 +1726,6 @@ html.modern-budget
   > label:last-child {
   border-bottom: 0;
 }
-
 html.modern-budget #settingsView [data-settings-page='password'] .profile-password-fields input {
   width: 100%;
   min-height: 44px;
@@ -1963,7 +1740,6 @@ html.modern-budget #settingsView [data-settings-page='password'] .profile-passwo
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-profile-password-card {
   border-radius: 22px !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1971,7 +1747,6 @@ html.modern-budget
   border-radius: 22px !important;
   border-bottom: 0 !important;
 }
-
 html.modern-budget
   #settingsView
   [data-settings-page='profile']
@@ -1985,20 +1760,17 @@ html.modern-budget #settingsView [data-settings-page='profile'] .settings-accoun
   gap: 10px !important;
   margin: 0 !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-account-operations > h3 {
   margin: 0 4px !important;
   color: var(--muted) !important;
   font-size: 16px !important;
   font-weight: 700 !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-account-operation-rows {
   overflow: hidden !important;
   border-radius: 22px !important;
   background: var(--surface) !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-delete-account-row {
   width: 100% !important;
   min-height: 62px !important;
@@ -2018,7 +1790,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] .settings-delete
   font-weight: 650 !important;
   cursor: pointer !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-delete-account-row:hover,
 html.modern-budget
   #settingsView
@@ -2027,7 +1798,6 @@ html.modern-budget
   background: color-mix(in srgb, #ff4d4d 7%, var(--surface)) !important;
   outline: none !important;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-delete-account-icon {
   display: flex;
   align-items: center;
@@ -2036,21 +1806,17 @@ html.modern-budget #settingsView [data-settings-page='profile'] .settings-delete
   line-height: 1;
   color: #d94a4a;
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-delete-account-chevron {
   font-size: 25px;
   line-height: 1;
   text-align: right;
   color: var(--muted);
 }
-
 html.modern-budget #settingsView [data-settings-page='profile'] #deleteUserStatus {
   margin: 0 4px !important;
   min-height: 0 !important;
 }
 
-
-/* ---------- 25. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #settingsView [data-settings-page='password'] .preferences-header {
     grid-template-columns: 68px minmax(0, 1fr) 82px !important;
@@ -2082,8 +1848,6 @@ html.modern-budget #settingsView [data-settings-page='profile'] #deleteUserStatu
   }
 }
 
-
-/* ---------- 26. Sayfa kökü ---------- */
 /* Hesap silme e-posta kodu modalı */
 html.modern-budget #deleteAccountCodeModal .delete-code-modal {
   width: min(560px, calc(100% - 24px)) !important;
@@ -2091,7 +1855,6 @@ html.modern-budget #deleteAccountCodeModal .delete-code-modal {
   padding: 0 18px 20px !important;
   overflow: hidden !important;
 }
-
 html.modern-budget #deleteAccountCodeModal .delete-code-modal-nav {
   display: grid !important;
   grid-template-columns: 104px minmax(0, 1fr) 132px !important;
@@ -2102,42 +1865,35 @@ html.modern-budget #deleteAccountCodeModal .delete-code-modal-nav {
   border-bottom: 1px solid var(--stroke) !important;
   background: color-mix(in srgb, var(--surface-soft) 94%, transparent) !important;
 }
-
 html.modern-budget #deleteAccountCodeModal .delete-code-modal-nav h2 {
   margin: 0 !important;
   text-align: center !important;
   font-size: 18px !important;
   white-space: nowrap !important;
 }
-
 html.modern-budget #deleteAccountCodeModal .entry-modal-nav-button {
   min-height: 44px !important;
   border-radius: 999px !important;
 }
-
 html.modern-budget #deleteAccountCodeModal #resendDeleteAccountCodeButton {
   justify-self: end !important;
   min-width: 132px !important;
 }
-
 html.modern-budget #deleteAccountCodeModal .delete-code-form {
   display: grid !important;
   gap: 16px !important;
   margin: 0 !important;
 }
-
 html.modern-budget #deleteAccountCodeModal .delete-code-form > .panel-note {
   margin: 0 !important;
   line-height: 1.55 !important;
 }
-
 html.modern-budget #deleteAccountCodeModal .delete-code-field {
   display: grid !important;
   gap: 8px !important;
   color: var(--muted) !important;
   font-weight: 650 !important;
 }
-
 html.modern-budget #deleteAccountCodeModal #deleteAccountCodeInput {
   min-height: 56px !important;
   text-align: center !important;
@@ -2145,14 +1901,10 @@ html.modern-budget #deleteAccountCodeModal #deleteAccountCodeInput {
   font-weight: 800 !important;
   letter-spacing: 0.22em !important;
 }
-
 html.modern-budget #deleteAccountCodeModal .delete-code-verify {
   min-height: 48px !important;
   border-radius: 14px !important;
 }
-
-
-/* ---------- 27. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #deleteAccountCodeModal .delete-code-modal {
     width: calc(100% - 18px) !important;
@@ -2176,9 +1928,6 @@ html.modern-budget #deleteAccountCodeModal .delete-code-verify {
     min-width: 112px !important;
   }
 }
-
-
-/* ---------- 28. Sayfa kökü ---------- */
 html.modern-budget #settingsView [data-settings-page='profile'] .settings-delete-account-icon svg {
   width: 20px;
   height: 20px;
@@ -2194,7 +1943,6 @@ html.modern-budget #settingsView.active {
   min-height: calc(100dvh - 56px);
   padding-bottom: 0 !important;
 }
-
 html.modern-budget #settingsView .preferences-layout {
   display: flex;
   flex: 1 0 auto;
@@ -2203,7 +1951,6 @@ html.modern-budget #settingsView .preferences-layout {
   padding-bottom: 0;
   box-sizing: border-box;
 }
-
 html.modern-budget #settingsView .preferences-menu {
   display: flex;
   flex-direction: column;
@@ -2211,17 +1958,13 @@ html.modern-budget #settingsView .preferences-menu {
   flex: 1 0 auto;
   box-sizing: border-box;
 }
-
 html.modern-budget #settingsView .preferences-section {
   margin: 0 !important;
 }
-
 html.modern-budget #settingsView .preferences-subpage {
   flex: 1 0 auto;
 }
 
-
-/* ---------- 29. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget[data-active-view='settingsView'] body::after {
     display: none !important;
@@ -2237,8 +1980,6 @@ html.modern-budget #settingsView .preferences-subpage {
   }
 }
 
-
-/* ---------- 30. Sayfa kökü ---------- */
 /* Hesap silme akışındaki onay pencerelerini büyüt ve metin görünürlüğünü artır */
 html.modern-budget #genericConfirmModal .confirm-modal,
 html.modern-budget #confirmDeleteAccountModal .confirm-modal,
@@ -2312,8 +2053,6 @@ html.modern-budget #deleteAccountCodeModal .delete-code-modal {
   border-radius: 24px !important;
 }
 
-
-/* ---------- 31. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   html.modern-budget #genericConfirmModal .confirm-modal,
   html.modern-budget #confirmDeleteAccountModal .confirm-modal,
@@ -2366,8 +2105,6 @@ html.modern-budget #deleteAccountCodeModal .delete-code-modal {
   }
 }
 
-
-/* ---------- 32. Sayfa kökü ---------- */
 /* v416 - Silme ve son onay pencereleri gelir/gider ekleme penceresinin olcu dilini kullanir. */
 html.modern-budget
   :is(
@@ -2535,8 +2272,6 @@ html.modern-budget
   display: none !important;
 }
 
-
-/* ---------- 33. Uyarlama: genişliği en fazla 480px olan ekranlar ---------- */
 @media (max-width: 480px) {
   html.modern-budget
     :is(
@@ -2606,8 +2341,6 @@ html.modern-budget
   }
 }
 
-
-/* ---------- 34. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 /* v418 - iPhone/WebKit modal cards shrink to their content; long forms keep an inner scroller. */
 @media (max-width: 768px) {
   html.modern-budget .modal-card > .unified-modal-nav {

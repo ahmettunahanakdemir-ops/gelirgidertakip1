@@ -1,29 +1,8 @@
-// ============================================================================
-//  Akış Bütçe — Özet geçmiş kategoriler gezinme
-// ----------------------------------------------------------------------------
-//  Bu dosya özet geçmiş kategoriler gezinme ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: getSummaryCategoryTypeFilterValue,
-//  getSummaryCategoryTypeLabel, getSummaryCategoryEmptyMessage,
-//  getSummaryCategoryAmount, renderCategoryBreakdown,
-//  openSummaryCategoryDetail, closeSummaryCategoryDetailModal,
-//  applyHistorySearch ve 62 tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  getSummaryCategoryTypeFilterValue()
-//  Özet kategori tür süzgeç değer değerini döndürür.
-// ----------------------------------------------------------------------------
 function getSummaryCategoryTypeFilterValue() {
   const value = summaryCategoryTypeFilter?.value || 'expense';
   return ['income', 'expense', 'transfer', 'all'].includes(value) ? value : 'expense';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getSummaryCategoryTypeLabel(type)
-//  Özet kategori tür etiket değerini döndürür.
-// ----------------------------------------------------------------------------
 function getSummaryCategoryTypeLabel(type) {
   if (type === 'income') {
     return 'gelir';
@@ -40,11 +19,6 @@ function getSummaryCategoryTypeLabel(type) {
   return 'gider';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getSummaryCategoryEmptyMessage(type)
-//  Özet kategori boş mesaj değerini döndürür.
-// ----------------------------------------------------------------------------
 function getSummaryCategoryEmptyMessage(type) {
   if (type === 'income') {
     return 'Gelir ekledikçe kategori dağılımı burada görünecek.';
@@ -61,14 +35,8 @@ function getSummaryCategoryEmptyMessage(type) {
   return 'Gider ekledikçe kategori dağılımı burada görünecek.';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getSummaryCategoryAmount(item)
-//  Özet kategori tutar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getSummaryCategoryAmount(item) {
   const amount = Number(item.amount || 0);
-
   if (item.type === 'transfer') {
     return amount + Math.max(0, Number(item.transferFee || 0));
   }
@@ -76,13 +44,7 @@ function getSummaryCategoryAmount(item) {
   return amount;
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderCategoryBreakdown()
-//  Kategori breakdown görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderCategoryBreakdown() {
-
   if (!categoryBreakdown) {
     return;
   }
@@ -148,14 +110,12 @@ function renderCategoryBreakdown() {
       detailButton.textContent = 'Detay';
       detailButton.setAttribute('aria-haspopup', 'dialog');
       detailButton.setAttribute('aria-label', `${category} kategorisi kayıtlarını görüntüle`);
-
       detailButton.addEventListener('click', () => {
         const categoryTransactions = filteredTransactions.filter(
           item => (item.category || (item.type === 'transfer' ? 'Transfer' : 'Diğer')) === category
         );
         openSummaryCategoryDetail(category, selectedType, categoryTransactions, detailButton);
       });
-
       summaryRow.append(topline, detailButton);
 
       const bar = document.createElement('div');
@@ -170,18 +130,12 @@ function renderCategoryBreakdown() {
 
 let summaryCategoryDetailTrigger = null;
 
-
-// ----------------------------------------------------------------------------
-//  openSummaryCategoryDetail(category, selectedType, categoryTransactions, trigger)
-//  Özet kategori ayrıntı bölümünü açar.
-// ----------------------------------------------------------------------------
 function openSummaryCategoryDetail(category, selectedType, categoryTransactions, trigger) {
-
-  const modal   = document.getElementById('summaryCategoryDetailModal');
-  const title   = document.getElementById('summaryCategoryDetailTitle');
-  const scope   = document.getElementById('summaryCategoryDetailScope');
+  const modal = document.getElementById('summaryCategoryDetailModal');
+  const title = document.getElementById('summaryCategoryDetailTitle');
+  const scope = document.getElementById('summaryCategoryDetailScope');
   const summary = document.getElementById('summaryCategoryDetailSummary');
-  const list    = document.getElementById('summaryCategoryDetailList');
+  const list = document.getElementById('summaryCategoryDetailList');
   if (!modal || !title || !scope || !summary || !list) return;
 
   const records = [...categoryTransactions].sort(compareTransactionsNewestFirst);
@@ -227,14 +181,12 @@ function openSummaryCategoryDetail(category, selectedType, categoryTransactions,
       content.append(titleLine, dateLine);
 
       const paymentInfo = getTransactionPaymentInfo(item);
-
       if (paymentInfo) {
         const accountLine = document.createElement('p');
         accountLine.className = 'category-detail-record-meta';
         accountLine.textContent = paymentInfo;
         content.append(accountLine);
       }
-
       if (item.note) {
         const noteLine = document.createElement('p');
         noteLine.className = 'category-detail-record-note';
@@ -244,7 +196,6 @@ function openSummaryCategoryDetail(category, selectedType, categoryTransactions,
 
       const amount = document.createElement('strong');
       amount.className = `category-detail-record-amount ${item.type}`;
-
       const amountValue =
         item.type === 'transfer' ? getSummaryCategoryAmount(item) : Number(item.amount || 0);
       amount.textContent = `${item.type === 'income' ? '+ ' : item.type === 'expense' ? '− ' : ''}${currency.format(amountValue)}`;
@@ -259,40 +210,23 @@ function openSummaryCategoryDetail(category, selectedType, categoryTransactions,
   document.getElementById('closeSummaryCategoryDetailButton')?.focus();
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeSummaryCategoryDetailModal()
-//  Özet kategori ayrıntı pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeSummaryCategoryDetailModal() {
   const modal = document.getElementById('summaryCategoryDetailModal');
   if (!modal || modal.hidden) return;
   modal.hidden = true;
-
   if (!document.querySelector('.modal-backdrop:not([hidden])')) {
     document.body.classList.remove('modal-open');
   }
-
   summaryCategoryDetailTrigger?.focus();
   summaryCategoryDetailTrigger = null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyHistorySearch()
-//  Geçmiş arama ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyHistorySearch() {
   currentHistorySearch = searchInput ? searchInput.value : '';
   currentHistoryPage = 1;
   renderTransactions();
 }
 
-
-// ----------------------------------------------------------------------------
-//  openHistorySearchModal()
-//  Geçmiş arama pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openHistorySearchModal() {
   if (!historySearchModal) return;
   renderHistoryCategoryFilterOptions();
@@ -301,25 +235,14 @@ function openHistorySearchModal() {
   setTimeout(() => searchInput?.focus(), 10);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeHistorySearchModal()
-//  Geçmiş arama pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeHistorySearchModal() {
   if (!historySearchModal) return;
   historySearchModal.hidden = true;
-
   if (!document.querySelector('.modal-backdrop:not([hidden])')) {
     document.body.classList.remove('modal-open');
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  resetHistoryFilters()
-//  Geçmiş süzgeçler durumunu sıfırlar.
-// ----------------------------------------------------------------------------
 function resetHistoryFilters() {
   currentHistorySearch = '';
   currentHistoryPage = 1;
@@ -336,11 +259,6 @@ function resetHistoryFilters() {
     .forEach(syncHistoryCustomFilterSelect);
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderTransactions()
-//  İşlemler görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderTransactions() {
   transactionList.innerHTML = '';
   paginationControls.innerHTML = '';
@@ -367,13 +285,7 @@ function renderTransactions() {
   renderPagination(filtered.length, totalPages);
 }
 
-
-// ----------------------------------------------------------------------------
-//  createTransactionListItem(item, options = {})
-//  İşlem liste öğe nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createTransactionListItem(item, options = {}) {
-
   const fragment = transactionTemplate.content.cloneNode(true);
 
   const row = fragment.querySelector('.transaction-item');
@@ -434,7 +346,6 @@ function createTransactionListItem(item, options = {}) {
     ],
   ];
   row._cardActions = actions;
-
   actions.forEach(([label, icon, action]) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -444,9 +355,7 @@ function createTransactionListItem(item, options = {}) {
     syncLegacyCardAction(button);
     row.querySelector('.transaction-side').append(button);
   });
-
   row.dataset.dataCardDetails = 'true';
-
   const menu = createActionOverflowButton(
     `${item.title || 'İşlem'} seçenekleri`,
     actions,
@@ -455,15 +364,12 @@ function createTransactionListItem(item, options = {}) {
   row.append(menu);
   const content = row.querySelector('.transaction-content');
   content.setAttribute('aria-label', `${item.title || 'İşlem'} detayını aç`);
-
   row.addEventListener('click', event => {
     if (window.innerWidth > 980) return;
     if (!event.target.closest('button')) openTransactionDetailModal(item);
   });
-
   content.addEventListener('keydown', event => {
     if (window.innerWidth > 980) return;
-
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       openTransactionDetailModal(item);
@@ -473,20 +379,10 @@ function createTransactionListItem(item, options = {}) {
   return fragment;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionAddedTimestamp(item)
-//  İşlem eklenen zaman damgası değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionAddedTimestamp(item) {
   return Math.max(getRecordTimestamp(item?.createdAt), getRecordTimestamp(item?.updatedAt), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatAddedDateTime(timestamp)
-//  Eklenen tarih saat değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatAddedDateTime(timestamp) {
   return new Intl.DateTimeFormat('tr-TR', {
     day: '2-digit',
@@ -497,11 +393,6 @@ function formatAddedDateTime(timestamp) {
   }).format(new Date(timestamp));
 }
 
-
-// ----------------------------------------------------------------------------
-//  getRecentAddedTransactions(days = RECENT_ADDED_TRANSACTION_DAYS)
-//  Son eklenen işlemler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getRecentAddedTransactions(days = RECENT_ADDED_TRANSACTION_DAYS) {
   const now = Date.now();
 
@@ -514,21 +405,14 @@ function getRecentAddedTransactions(days = RECENT_ADDED_TRANSACTION_DAYS) {
     .filter(({ addedAt }) => addedAt && addedAt >= cutoff && addedAt <= now + 5 * 60 * 1000)
     .sort((first, second) => {
       const addedDiff = second.addedAt - first.addedAt;
-
       if (addedDiff) {
         return addedDiff;
       }
-
       return compareTransactionsNewestFirst(first.item, second.item);
     })
     .map(({ item }) => item);
 }
 
-
-// ----------------------------------------------------------------------------
-//  openRecentTransactionsModal()
-//  Son işlemler pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openRecentTransactionsModal() {
   if (!recentTransactionsModal) return;
   renderRecentTransactionsModal();
@@ -536,14 +420,8 @@ function openRecentTransactionsModal() {
   setTimeout(() => closeRecentTransactionsButton?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeRecentTransactionsModal()
-//  Son işlemler pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeRecentTransactionsModal() {
   closePaymentAccountOverflowMenu();
-
   if (recentTransactionsModal) {
     recentTransactionsModal.hidden = true;
   }
@@ -551,13 +429,7 @@ function closeRecentTransactionsModal() {
 
 let recentTransactionsModalRenderKey = null;
 
-
-// ----------------------------------------------------------------------------
-//  renderRecentTransactionsModal()
-//  Son işlemler pencere görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderRecentTransactionsModal() {
-
   if (!recentTransactionsList) {
     return;
   }
@@ -582,13 +454,11 @@ function renderRecentTransactionsModal() {
       item.installmentCompleted,
     ])
   );
-
   if (renderKey === recentTransactionsModalRenderKey && recentTransactionsList.childElementCount)
     return;
 
   if (paymentAccountOverflowTrigger?.closest('#recentTransactionsModal'))
     closePaymentAccountOverflowMenu();
-
   recentTransactionsModalRenderKey = renderKey;
   recentTransactionsList.innerHTML = '';
 
@@ -609,13 +479,7 @@ function renderRecentTransactionsModal() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  getVisibleFilteredTransactions()
-//  Görünür süzülmüş işlemler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getVisibleFilteredTransactions() {
-
   const query = currentHistorySearch.trim().toLocaleLowerCase('tr-TR');
 
   const selectedType = filterType.value;
@@ -632,7 +496,6 @@ function getVisibleFilteredTransactions() {
     if (hasDateRange && !isInHistoryDateRange(item)) return false;
     if (selectedType !== 'all' && item.type !== selectedType) return false;
     if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
-
     if (
       selectedPaymentMethod !== 'all' &&
       normalizePaymentMethod(item.paymentMethod || 'cash') !== selectedPaymentMethod
@@ -662,13 +525,7 @@ function getVisibleFilteredTransactions() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderPaymentAccountFilterOptions()
-//  Ödeme hesap süzgeç seçenekler görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderPaymentAccountFilterOptions() {
-
   if (!filterPaymentAccount) {
     return;
   }
@@ -685,7 +542,6 @@ function renderPaymentAccountFilterOptions() {
   ];
 
   filterPaymentAccount.innerHTML = '';
-
   options.forEach(item => {
     const option = document.createElement('option');
     option.value = item.value;
@@ -696,15 +552,9 @@ function renderPaymentAccountFilterOptions() {
   filterPaymentAccount.value = options.some(item => item.value === currentValue)
     ? currentValue
     : 'all';
-
   syncHistoryCustomFilterSelect(filterPaymentAccount);
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderHistoryCategoryFilterOptions()
-//  Geçmiş kategori süzgeç seçenekler görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderHistoryCategoryFilterOptions() {
   if (!filterCategory) return;
   const currentValue = filterCategory.value || 'all';
@@ -721,45 +571,33 @@ function renderHistoryCategoryFilterOptions() {
   allOption.value = 'all';
   allOption.textContent = 'Tüm Kategoriler';
   filterCategory.append(allOption);
-
   categories.forEach(name => {
     const option = document.createElement('option');
     option.value = name;
     option.textContent = name;
     filterCategory.append(option);
   });
-
   filterCategory.value = categories.includes(currentValue) ? currentValue : 'all';
   syncHistoryCustomFilterSelect(filterCategory);
 }
 
-
-// ----------------------------------------------------------------------------
-//  initHistoryCustomFilterSelects()
-//  Geçmiş özel süzgeç seçimler hazırlığını yapar.
-// ----------------------------------------------------------------------------
 function initHistoryCustomFilterSelects() {
-
   renderHistoryCategoryFilterOptions();
-
   [filterType, filterCategory, filterPaymentMethod, filterPaymentAccount]
     .filter(Boolean)
     .forEach(select => {
       buildHistoryCustomFilterSelect(select);
       syncHistoryCustomFilterSelect(select);
-
       if (!select.dataset.customSyncBound) {
         select.addEventListener('change', () => syncHistoryCustomFilterSelect(select));
         select.dataset.customSyncBound = '1';
       }
     });
-
   filterType?.addEventListener('change', renderHistoryCategoryFilterOptions);
 
   if (!document.body.dataset.historyCustomFiltersReady) {
     document.addEventListener('click', event => {
       const openDropdowns = document.querySelectorAll('.custom-filter-select.is-open');
-
       openDropdowns.forEach(dropdown => {
         if (!dropdown.contains(event.target)) {
           dropdown.classList.remove('is-open');
@@ -779,13 +617,7 @@ function initHistoryCustomFilterSelects() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildHistoryCustomFilterSelect(select)
-//  Geçmiş özel süzgeç seçim yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildHistoryCustomFilterSelect(select) {
-
   if (!select || select.dataset.customFilterBuilt === '1') {
     return;
   }
@@ -812,14 +644,12 @@ function buildHistoryCustomFilterSelect(select) {
 
   trigger.addEventListener('click', () => {
     const isOpen = wrapper.classList.contains('is-open');
-
     document.querySelectorAll('.custom-filter-select.is-open').forEach(dropdown => {
       if (dropdown !== wrapper) {
         dropdown.classList.remove('is-open');
         dropdown.querySelector('.custom-filter-trigger')?.setAttribute('aria-expanded', 'false');
       }
     });
-
     wrapper.classList.toggle('is-open', !isOpen);
     trigger.setAttribute('aria-expanded', String(!isOpen));
   });
@@ -829,13 +659,7 @@ function buildHistoryCustomFilterSelect(select) {
   select.dataset.customFilterBuilt = '1';
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncHistoryCustomFilterSelect(select)
-//  Geçmiş özel süzgeç seçim verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncHistoryCustomFilterSelect(select) {
-
   if (!select) {
     return;
   }
@@ -843,7 +667,6 @@ function syncHistoryCustomFilterSelect(select) {
   const wrapper =
     select.parentElement?.querySelector(`.custom-filter-select[data-for="${select.id}"]`) ||
     select.nextElementSibling;
-
   if (!wrapper || !wrapper.classList?.contains('custom-filter-select')) {
     return;
   }
@@ -871,7 +694,6 @@ function syncHistoryCustomFilterSelect(select) {
     item.setAttribute('role', 'option');
     item.dataset.value = option.value;
     item.textContent = option.textContent;
-
     if (option.selected) {
       item.classList.add('is-active');
       item.setAttribute('aria-selected', 'true');
@@ -886,7 +708,6 @@ function syncHistoryCustomFilterSelect(select) {
       } else {
         syncHistoryCustomFilterSelect(select);
       }
-
       wrapper.classList.remove('is-open');
       wrapper.querySelector('.custom-filter-trigger')?.setAttribute('aria-expanded', 'false');
     });
@@ -895,20 +716,10 @@ function syncHistoryCustomFilterSelect(select) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasHistoryDateRange()
-//  Geçmiş tarih aralık var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasHistoryDateRange() {
   return Boolean(historyStartDate.value || historyEndDate.value);
 }
 
-
-// ----------------------------------------------------------------------------
-//  isInHistoryDateRange(item)
-//  Geçmiş tarih aralık olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isInHistoryDateRange(item) {
   const startDate = historyStartDate.value;
 
@@ -925,11 +736,6 @@ function isInHistoryDateRange(item) {
   return (!from || item.date >= from) && (!to || item.date <= to);
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatDate(dateString)
-//  Tarih değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatDate(dateString) {
   return new Intl.DateTimeFormat('tr-TR', {
     day: '2-digit',
@@ -938,22 +744,12 @@ function formatDate(dateString) {
   }).format(new Date(dateString));
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatTransactionDateTime(item)
-//  İşlem tarih saat değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatTransactionDateTime(item) {
   const time = getTransactionTime(item);
 
   return time ? `${formatDate(item.date)} ${time.slice(0, 5)}` : formatDate(item.date);
 }
 
-
-// ----------------------------------------------------------------------------
-//  compareTransactionsNewestFirst(a, b)
-//  İşlemler en yeni ilk karşılaştırması yapar.
-// ----------------------------------------------------------------------------
 function compareTransactionsNewestFirst(a, b) {
   return (
     getTransactionSortTimestamp(b) - getTransactionSortTimestamp(a) ||
@@ -962,11 +758,6 @@ function compareTransactionsNewestFirst(a, b) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionSortTimestamp(item)
-//  İşlem sort zaman damgası değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionSortTimestamp(item) {
   const transactionAt = getRecordTimestamp(item.transactionAt);
 
@@ -975,15 +766,9 @@ function getTransactionSortTimestamp(item) {
   }
 
   const time = getTransactionTime(item) || '00:00:00';
-
   return getRecordTimestamp(buildTransactionDateTime(item.date, time));
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionTime(item)
-//  İşlem saat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionTime(item) {
   const fromTransactionAt = getTimePart(item.transactionAt);
 
@@ -994,11 +779,6 @@ function getTransactionTime(item) {
   return extractTimePart(`${item.title || ''} ${item.note || ''}`);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getRecordTimestamp(value)
-//  Kayıt zaman damgası değerini döndürür.
-// ----------------------------------------------------------------------------
 function getRecordTimestamp(value) {
   if (!value) {
     return 0;
@@ -1022,15 +802,9 @@ function getRecordTimestamp(value) {
   }
 
   const timestamp = Date.parse(String(value || ''));
-
   return Number.isNaN(timestamp) ? 0 : timestamp;
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildTransactionDateTime(date, time = '')
-//  İşlem tarih saat yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildTransactionDateTime(date, time = '') {
   const datePart = String(date || '').slice(0, 10);
 
@@ -1039,15 +813,9 @@ function buildTransactionDateTime(date, time = '') {
   }
 
   const timePart = extractTimePart(time) || '00:00:00';
-
   return `${datePart}T${timePart}+03:00`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTimePart(value)
-//  Saat parça değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTimePart(value) {
   const isoMatch = String(value || '').match(/T(\d{2}:\d{2}(?::\d{2})?)/);
 
@@ -1058,11 +826,6 @@ function getTimePart(value) {
   return extractTimePart(value);
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractTimePart(value)
-//  Saat parça bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractTimePart(value) {
   const match = String(value || '').match(/\b([01]?\d|2[0-3])[:.][0-5]\d(?::[0-5]\d)?\b/);
 
@@ -1071,15 +834,9 @@ function extractTimePart(value) {
   }
 
   const [hour = '0', minute = '00', second = '00'] = match[0].split(/[:.]/);
-
   return `${hour.padStart(2, '0')}:${minute.padStart(2, '0')}:${second.padStart(2, '0')}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getDateFilteredTransactions()
-//  Tarih süzülmüş işlemler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getDateFilteredTransactions() {
   return transactions.filter(item => {
     const [year, month, day] = item.date.split('-');
@@ -1089,27 +846,16 @@ function getDateFilteredTransactions() {
     const matchesMonth = selectedMonth === 'all' || month === selectedMonth;
 
     const matchesDay = selectedDay === 'all' || day === selectedDay;
-
     return matchesYear && matchesMonth && matchesDay;
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  getMonthName(month)
-//  Ay ad değerini döndürür.
-// ----------------------------------------------------------------------------
 function getMonthName(month) {
   return new Intl.DateTimeFormat('tr-TR', {
     month: 'long',
   }).format(new Date(2026, Number(month) - 1, 1));
 }
 
-
-// ----------------------------------------------------------------------------
-//  getDateFilterLabel()
-//  Tarih süzgeç etiket değerini döndürür.
-// ----------------------------------------------------------------------------
 function getDateFilterLabel() {
   const parts = [];
 
@@ -1128,13 +874,7 @@ function getDateFilterLabel() {
   return parts.length ? parts.join(' ') : 'Tüm dönem';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getHistoryFilterLabel()
-//  Geçmiş süzgeç etiket değerini döndürür.
-// ----------------------------------------------------------------------------
 function getHistoryFilterLabel() {
-
   const parts = [];
 
   if (!hasHistoryDateRange()) {
@@ -1174,7 +914,6 @@ function getHistoryFilterLabel() {
       parts.push('Nakit / hesap yok');
     } else {
       const account = paymentAccounts.find(item => item.id === selectedPaymentAccount);
-
       if (account) {
         parts.push(formatPaymentAccountName(account));
       }
@@ -1184,11 +923,6 @@ function getHistoryFilterLabel() {
   return parts.join(' · ');
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncTransactionTrackingFields()
-//  İşlem takip alanlar verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncTransactionTrackingFields() {
   const secili = Boolean(transactionTrackCheckbox?.checked);
   const listeTuru = ['debt', 'installment', 'receivable'].includes(transactionTrackTypeInput?.value)
@@ -1196,18 +930,14 @@ function syncTransactionTrackingFields() {
     : 'debt';
   if (transactionTrackOptions) transactionTrackOptions.hidden = !secili;
   if (transactionTrackTypeInput) transactionTrackTypeInput.disabled = !secili;
-
   if (transactionTrackDueDateInput) {
     transactionTrackDueDateInput.disabled = !secili;
     transactionTrackDueDateInput.required = secili && listeTuru === 'installment';
   }
-
   if (transactionTrackDueDateLabel) transactionTrackDueDateLabel.hidden = !secili;
-
   if (transactionTrackInstallmentCountLabel) {
     transactionTrackInstallmentCountLabel.hidden = !secili || listeTuru !== 'installment';
   }
-
   if (transactionTrackInstallmentCountInput) {
     transactionTrackInstallmentCountInput.disabled = !secili || listeTuru !== 'installment';
     transactionTrackInstallmentCountInput.required = secili && listeTuru === 'installment';
@@ -1216,13 +946,7 @@ function syncTransactionTrackingFields() {
 
 let transactionEditGuard = null;
 
-
-// ----------------------------------------------------------------------------
-//  editTransaction(item, guard = null)
-//  İşlem düzenler.
-// ----------------------------------------------------------------------------
 function editTransaction(item, guard = null) {
-
   transactionEditGuard = guard;
   editingTransactionId = item.id;
   transactionTypeInput.value = item.type === 'transfer' ? 'transfer' : item.type;
@@ -1232,36 +956,27 @@ function editTransaction(item, guard = null) {
   transactionDateInput.value = item.date;
   transactionTimeInput.value = (getTransactionTime(item) || '').slice(0, 5);
   transactionNoteInput.value = item.note || '';
-
   if (transactionInstallmentCheckbox)
     transactionInstallmentCheckbox.checked = Boolean(item.isInstallment);
-
   transactionPaymentMethodInput.value = normalizePaymentMethod(item.paymentMethod || 'cash');
-
   if (transactionTransferFeeInput) {
     transactionTransferFeeInput.value =
       item.type === 'transfer' && Number(item.transferFee || 0) > 0 ? Number(item.transferFee) : '';
   }
-
   const takipKaydi =
     typeof borcAlacakIslemTakipKaydiniBul === 'function'
       ? borcAlacakIslemTakipKaydiniBul(item.id)
       : null;
   if (transactionTrackCheckbox) transactionTrackCheckbox.checked = Boolean(takipKaydi);
-
   if (transactionTrackTypeInput) {
     transactionTrackTypeInput.value =
       takipKaydi?.listType || (item.type === 'income' ? 'receivable' : 'debt');
   }
-
   if (transactionTrackDueDateInput) transactionTrackDueDateInput.value = takipKaydi?.dueDate || '';
-
   if (transactionTrackInstallmentCountInput) {
     transactionTrackInstallmentCountInput.value = String(takipKaydi?.installmentCount || 2);
   }
-
   syncTransactionTrackingFields();
-
   if (transactionTypeInput.value === 'transfer') {
     updateAnyPaymentAccountSelect(transactionPaymentAccountInput, item.paymentAccountId || '', {
       excludeId: item.transferAccountId || '',
@@ -1279,23 +994,16 @@ function editTransaction(item, guard = null) {
     );
     updateTransactionTransferAccountSelect(item.transferAccountId || '');
   }
-
   syncTransactionTransferVisibility();
   transactionEditStatus.textContent = '';
   syncTransactionEditHeaderLayout();
   transactionEditModal.hidden = false;
-
   setTimeout(() => {
     transactionTitleInput.focus();
     transactionTitleInput.select();
   }, 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeTransactionEditModal()
-//  İşlem düzenleme pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeTransactionEditModal() {
   transactionEditGuard = null;
   editingTransactionId = '';
@@ -1309,25 +1017,16 @@ function closeTransactionEditModal() {
   syncTransactionTrackingFields();
   updatePaymentAccountSelect(transactionPaymentAccountInput, 'cash', '');
   updateTransactionTransferAccountSelect('');
-
   if (transactionTransferAccountLabel) {
     transactionTransferAccountLabel.hidden = true;
   }
-
   if (transactionTransferFeeLabel) {
     transactionTransferFeeLabel.hidden = true;
   }
-
   transactionEditModal.hidden = true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveTransactionEdit(event)
-//  İşlem düzenleme verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveTransactionEdit(event) {
-
   event.preventDefault();
 
   if (transactionEditGuard && !transactionEditGuard()) {
@@ -1442,7 +1141,6 @@ function saveTransactionEdit(event) {
     transactionAt,
     updatedAt: getTurkeyNowDateTime(),
   };
-
   if (previousTransaction?.debtPaymentId) {
     nextTransaction.debtAppliedAmount = amount;
   }
@@ -1456,7 +1154,6 @@ function saveTransactionEdit(event) {
       previousTransaction,
       nextTransaction
     );
-
     if (odemeDuzenlemeHatasi) {
       transactionEditStatus.textContent = odemeDuzenlemeHatasi;
       return;
@@ -1470,14 +1167,11 @@ function saveTransactionEdit(event) {
       dueDate: takipVadeTarihi,
       installmentCount: takipTaksitSayisi,
     });
-
     if (takipHatasi) {
       transactionEditStatus.textContent = takipHatasi;
-
       if (takipSecili && takipListeTuru === 'installment' && !takipVadeTarihi) {
         transactionTrackDueDateInput?.focus();
       }
-
       return;
     }
   }
@@ -1493,15 +1187,12 @@ function saveTransactionEdit(event) {
   let cleanedPaymentAccount = false;
 
   cleanupIds.delete(editingTransactionId);
-
   cleanupIds.forEach(transactionId => {
     const cleanupTransaction = transactions.find(transaction => transaction.id === transactionId);
-
     if (cleanupTransaction) {
       cleanedPaymentAccount =
         applyTransactionPaymentEffect(cleanupTransaction, -1) || cleanedPaymentAccount;
     }
-
     markTransactionDeleted(transactionId);
   });
 
@@ -1518,7 +1209,6 @@ function saveTransactionEdit(event) {
       installmentCount: takipTaksitSayisi,
     });
   }
-
   if (typeof borcAlacakGelirGiderDuzenlemesiniUygula === 'function') {
     borcAlacakGelirGiderDuzenlemesiniUygula(previousTransaction, nextTransaction);
   }
@@ -1527,7 +1217,6 @@ function saveTransactionEdit(event) {
     refreshAllPaymentAccountsFromRecords({ silent: true, syncCloud: false });
     persistPaymentAccounts();
   }
-
   persistTransactions({ cloudUpserts: [nextTransaction], cloudDeletes: [...cleanupIds] }).catch(
     error => {
       if (transactionEditStatus) {
@@ -1535,19 +1224,12 @@ function saveTransactionEdit(event) {
       }
     }
   );
-
   closeTransactionEditModal();
   render();
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncCategorySelects()
-//  Kategori seçimler verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncCategorySelects() {
   updateCategoryOptions(typeInput.value);
-
   if (transactionTypeInput) {
     updateCategorySelect(
       transactionCategoryInput,
@@ -1557,54 +1239,33 @@ function syncCategorySelects() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openCategoryAddModal()
-//  Kategori ekleme pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openCategoryAddModal() {
   if (!categoryAddModal) {
     return;
   }
 
   categoryAddForm?.reset();
-
   if (categoryAddType) {
     categoryAddType.value = typeInput?.value || 'expense';
   }
-
   if (categoryAddStatus) {
     categoryAddStatus.textContent = '';
   }
-
   categoryAddModal.hidden = false;
   setTimeout(() => categoryAddName?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeCategoryAddModal()
-//  Kategori ekleme pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeCategoryAddModal() {
   if (categoryAddModal) {
     categoryAddModal.hidden = true;
   }
-
   categoryAddForm?.reset();
-
   if (categoryAddStatus) {
     categoryAddStatus.textContent = '';
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  handleCategoryAdd(event)
-//  Kategori ekleme olayını işler.
-// ----------------------------------------------------------------------------
 function handleCategoryAdd(event) {
-
   event.preventDefault();
 
   const type = String(categoryAddType?.value || 'expense');
@@ -1615,7 +1276,6 @@ function handleCategoryAdd(event) {
     if (categoryAddStatus) {
       categoryAddStatus.textContent = 'Kategori adı boş olamaz.';
     }
-
     return;
   }
 
@@ -1627,7 +1287,6 @@ function handleCategoryAdd(event) {
     if (categoryAddStatus) {
       categoryAddStatus.textContent = 'Bu kategori zaten mevcut.';
     }
-
     return;
   }
 
@@ -1639,11 +1298,6 @@ function handleCategoryAdd(event) {
   closeCategoryAddModal();
 }
 
-
-// ----------------------------------------------------------------------------
-//  openCategoryManageModal()
-//  Kategori yönetim pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openCategoryManageModal() {
   if (!categoryManageModal) {
     return;
@@ -1652,42 +1306,27 @@ function openCategoryManageModal() {
   if (categoryManageType) {
     categoryManageType.value = typeInput?.value || 'expense';
   }
-
   if (categoryManageStatus) {
     categoryManageStatus.textContent = '';
   }
-
   renderCategoryManageList();
   categoryManageModal.hidden = false;
   setTimeout(() => categoryManageList?.querySelector('input')?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeCategoryManageModal()
-//  Kategori yönetim pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeCategoryManageModal() {
   if (categoryManageModal) {
     categoryManageModal.hidden = true;
   }
-
   if (categoryManageStatus) {
     categoryManageStatus.textContent = '';
   }
-
   if (categoryManageList) {
     categoryManageList.innerHTML = '';
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderCategoryManageList()
-//  Kategori yönetim liste görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderCategoryManageList() {
-
   if (!categoryManageList) {
     return;
   }
@@ -1728,13 +1367,11 @@ function renderCategoryManageList() {
     deleteButton.innerHTML = shellIcon('x');
     deleteButton.title = 'Kategoriyi kaldır';
     deleteButton.setAttribute('aria-label', `${name} kategorisini kaldır`);
-
     deleteButton.addEventListener('click', () => {
       if (categoryManageList.querySelectorAll('.category-manage-row').length <= 1) {
         categoryManageStatus.textContent = 'Son kategori silinemez.';
         return;
       }
-
       row.remove();
       categoryManageStatus.textContent = "Değişiklikleri uygulamak için Kaydet'e bas.";
     });
@@ -1742,24 +1379,14 @@ function renderCategoryManageList() {
     row.append(dragHandle, input, deleteButton);
     categoryManageList.append(row);
   });
-
   window.lucide?.createIcons();
 }
 
-
-// ----------------------------------------------------------------------------
-//  bindCategoryDragHandle(handle, row)
-//  Kategori sürükleme handle için olay dinleyicilerini bağlar.
-// ----------------------------------------------------------------------------
 function bindCategoryDragHandle(handle, row) {
-
   let pointerId = null;
-
-  // Sürükleme taşır.
   const moveDrag = event => {
     if (pointerId !== event.pointerId) return;
     event.preventDefault();
-
     const rows = Array.from(
       categoryManageList.querySelectorAll('.category-manage-row:not(.is-dragging)')
     );
@@ -1767,16 +1394,12 @@ function bindCategoryDragHandle(handle, row) {
       candidate =>
         event.clientY < candidate.getBoundingClientRect().top + candidate.offsetHeight / 2
     );
-
     if (nextRow) categoryManageList.insertBefore(row, nextRow);
     else categoryManageList.append(row);
-
     const bounds = categoryManageList.getBoundingClientRect();
     if (event.clientY < bounds.top + 36) categoryManageList.scrollTop -= 12;
     if (event.clientY > bounds.bottom - 36) categoryManageList.scrollTop += 12;
   };
-
-  // Sürükleme işlemini tamamlar.
   const finishDrag = event => {
     if (event && pointerId !== event.pointerId) return;
     if (pointerId === null) return;
@@ -1799,39 +1422,27 @@ function bindCategoryDragHandle(handle, row) {
     window.addEventListener('pointercancel', finishDrag);
     event.preventDefault();
   });
-
   handle.addEventListener('keydown', event => {
     if (!event.altKey || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
     event.preventDefault();
     const sibling = event.key === 'ArrowUp' ? row.previousElementSibling : row.nextElementSibling;
     if (!sibling) return;
-
     if (event.key === 'ArrowUp') categoryManageList.insertBefore(row, sibling);
     else categoryManageList.insertBefore(sibling, row);
-
     handle.focus();
     categoryManageStatus.textContent = "Yeni sırayı uygulamak için Kaydet'e bas.";
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveManagedCategories()
-//  Yönetilen kategoriler verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveManagedCategories() {
-
-  const type  = String(categoryManageType?.value || 'expense');
-  const rows  = Array.from(categoryManageList?.querySelectorAll('.category-manage-row') || []);
+  const type = String(categoryManageType?.value || 'expense');
+  const rows = Array.from(categoryManageList?.querySelectorAll('.category-manage-row') || []);
   const names = rows.map(row => String(row.querySelector('input')?.value || '').trim());
-
   if (!names.length || names.some(name => !name)) {
     categoryManageStatus.textContent = 'Kategori adı boş olamaz.';
     return;
   }
-
   const foldedNames = names.map(name => name.toLocaleLowerCase('tr-TR'));
-
   if (new Set(foldedNames).size !== foldedNames.length) {
     categoryManageStatus.textContent = 'Aynı isimde iki kategori olamaz.';
     return;
@@ -1839,7 +1450,6 @@ function saveManagedCategories() {
 
   const renameMap = new Map(rows.map((row, index) => [row.dataset.originalName, names[index]]));
   const changedTransactions = [];
-
   transactions = transactions.map(item => {
     if (
       item.type !== type ||
@@ -1847,17 +1457,14 @@ function saveManagedCategories() {
       renameMap.get(item.category) === item.category
     )
       return item;
-
     const updatedTransaction = {
       ...item,
       category: renameMap.get(item.category),
       updatedAt: getTurkeyNowDateTime(),
     };
     changedTransactions.push(updatedTransaction);
-
     return updatedTransaction;
   });
-
   transactionCategories[type] = names;
   transactionCategories = normalizeCategoryState(transactionCategories);
   persistTransactionCategories();
@@ -1869,11 +1476,6 @@ function saveManagedCategories() {
   categoryManageStatus.textContent = 'Kategori adları ve sırası kaydedildi.';
 }
 
-
-// ----------------------------------------------------------------------------
-//  openEntryModal()
-//  Kayıt pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openEntryModal() {
   resetEntryForm();
 
@@ -1881,11 +1483,6 @@ function openEntryModal() {
   setTimeout(() => form.querySelector('input, select, textarea')?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeEntryModal()
-//  Kayıt pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeEntryModal() {
   if (entryModal) {
     entryModal.hidden = true;
@@ -1894,13 +1491,7 @@ function closeEntryModal() {
   resetEntryForm();
 }
 
-
-// ----------------------------------------------------------------------------
-//  resetEntryForm()
-//  Kayıt form durumunu sıfırlar.
-// ----------------------------------------------------------------------------
 function resetEntryForm() {
-
   if (!form) {
     return;
   }
@@ -1910,28 +1501,23 @@ function resetEntryForm() {
   if (typeInput) {
     typeInput.value = 'income';
   }
-
   updateCategoryOptions('income');
 
   if (paymentMethodInput) {
     paymentMethodInput.value = 'cash';
     paymentMethodInput.disabled = false;
   }
-
   updatePaymentAccountSelect(paymentAccountSelect, 'cash');
 
   if (transferFeeInput) {
     transferFeeInput.value = '';
   }
-
   updateEntryTransferAccountSelect('');
   syncEntryTransferVisibility();
   if (entryDebtPaymentCheckbox) entryDebtPaymentCheckbox.checked = false;
   if (entryDebtPaymentTarget) entryDebtPaymentTarget.value = '';
-
   if (typeof tekliBorcAlacakOdemeAlanlariniGuncelle === 'function')
     tekliBorcAlacakOdemeAlanlariniGuncelle();
-
   if (entryInstallmentCountInput) entryInstallmentCountInput.value = '2';
   if (typeof tekliTaksitAlanlariniGuncelle === 'function') tekliTaksitAlanlariniGuncelle();
 
@@ -1944,11 +1530,6 @@ function resetEntryForm() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openBesModal(item = null)
-//  BES pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openBesModal(item = null) {
   editingBesId = item?.id || '';
   besForm.reset();
@@ -1969,11 +1550,6 @@ function openBesModal(item = null) {
   setTimeout(() => besForm.elements.besProvider?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeBesModal()
-//  BES pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeBesModal() {
   editingBesId = '';
 
@@ -1994,13 +1570,7 @@ function closeBesModal() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderPagination(totalCount, totalPages)
-//  Sayfalama görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderPagination(totalCount, totalPages) {
-
   if (totalPages <= 1) {
     paginationControls.innerHTML = '';
     return;
@@ -2008,7 +1578,6 @@ function renderPagination(totalCount, totalPages) {
 
   paginationControls.innerHTML = '';
 
-  // Geçmiş sayfa sayfasına gider.
   const goToHistoryPage = page => {
     currentHistorySearch = searchInput ? searchInput.value : currentHistorySearch;
     currentHistoryPage = Math.min(totalPages, Math.max(1, page));
@@ -2021,7 +1590,6 @@ function renderPagination(totalCount, totalPages) {
   firstButton.textContent = 'İlk';
   firstButton.setAttribute('aria-label', 'İlk kayıt sayfasına git');
   firstButton.disabled = currentHistoryPage === 1;
-
   firstButton.addEventListener('click', () => {
     goToHistoryPage(1);
   });
@@ -2031,7 +1599,6 @@ function renderPagination(totalCount, totalPages) {
   previousButton.className = 'ghost-btn pagination-step-btn';
   previousButton.textContent = 'Önceki';
   previousButton.disabled = currentHistoryPage === 1;
-
   previousButton.addEventListener('click', () => {
     goToHistoryPage(currentHistoryPage - 1);
   });
@@ -2041,7 +1608,6 @@ function renderPagination(totalCount, totalPages) {
   nextButton.className = 'ghost-btn pagination-step-btn';
   nextButton.textContent = 'Sonraki';
   nextButton.disabled = currentHistoryPage === totalPages;
-
   nextButton.addEventListener('click', () => {
     goToHistoryPage(currentHistoryPage + 1);
   });
@@ -2052,7 +1618,6 @@ function renderPagination(totalCount, totalPages) {
   lastButton.textContent = 'Son';
   lastButton.setAttribute('aria-label', 'Son kayıt sayfasına git');
   lastButton.disabled = currentHistoryPage === totalPages;
-
   lastButton.addEventListener('click', () => {
     goToHistoryPage(totalPages);
   });
@@ -2068,13 +1633,7 @@ function renderPagination(totalCount, totalPages) {
   paginationControls.append(firstButton, previousButton, label, nextButton, lastButton);
 }
 
-
-// ----------------------------------------------------------------------------
-//  resetViewTransientState(viewId)
-//  Görünüm transient durum durumunu sıfırlar.
-// ----------------------------------------------------------------------------
 function resetViewTransientState(viewId) {
-
   if (viewId === 'homeView') {
     closeRecentTransactionsModal();
     return;
@@ -2084,7 +1643,6 @@ function resetViewTransientState(viewId) {
     closeEntryModal();
     closeBulkEntryModal();
     closeBankImportModal();
-
     return;
   }
 
@@ -2104,11 +1662,9 @@ function resetViewTransientState(viewId) {
     closePaymentAccountDeleteModal();
     closePaymentAccountPayModal();
     closePaymentAccountRecordsModal();
-
     if (paymentAccountTypeFilter) {
       paymentAccountTypeFilter.value = 'all';
     }
-
     return;
   }
 
@@ -2124,11 +1680,9 @@ function resetViewTransientState(viewId) {
 
   if (viewId === 'summaryView') {
     closeSummaryCategoryDetailModal();
-
     if (summaryCategoryTypeFilter) {
       summaryCategoryTypeFilter.value = 'expense';
     }
-
     return;
   }
 
@@ -2138,11 +1692,6 @@ function resetViewTransientState(viewId) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  switchView(viewId)
-//  Görünüm geçişini yapar.
-// ----------------------------------------------------------------------------
 function switchView(viewId) {
   const previousView = activeView;
   activeView = viewMeta[viewId] ? viewId : 'homeView';
@@ -2168,11 +1717,6 @@ function switchView(viewId) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderView()
-//  Görünüm görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderView() {
   viewSections.forEach(section => section.classList.toggle('active', section.id === activeView));
   navItems.forEach(item => item.classList.toggle('active', item.dataset.viewTarget === activeView));
@@ -2189,20 +1733,10 @@ function renderView() {
 
 const DESKTOP_SIDEBAR_STORAGE_KEY = 'akisDesktopSidebarExpanded';
 
-
-// ----------------------------------------------------------------------------
-//  isDesktopSidebarMode()
-//  Masaüstü yan menü kip olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isDesktopSidebarMode() {
   return window.matchMedia('(min-width: 981px)').matches;
 }
 
-
-// ----------------------------------------------------------------------------
-//  readDesktopSidebarPreference()
-//  Masaüstü yan menü tercih verisini okur.
-// ----------------------------------------------------------------------------
 function readDesktopSidebarPreference() {
   try {
     const stored = localStorage.getItem(DESKTOP_SIDEBAR_STORAGE_KEY);
@@ -2213,11 +1747,6 @@ function readDesktopSidebarPreference() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  writeDesktopSidebarPreference(expanded)
-//  Masaüstü yan menü tercih verisini yazar.
-// ----------------------------------------------------------------------------
 function writeDesktopSidebarPreference(expanded) {
   try {
     localStorage.setItem(DESKTOP_SIDEBAR_STORAGE_KEY, expanded ? '1' : '0');
@@ -2226,11 +1755,6 @@ function writeDesktopSidebarPreference(expanded) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  setDesktopSidebarExpanded(expanded, { persist = false } = {})
-//  Masaüstü yan menü genişletilmiş değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setDesktopSidebarExpanded(expanded, { persist = false } = {}) {
   if (!appShell) return;
   appShell.classList.toggle('sidebar-expanded', expanded);
@@ -2238,11 +1762,6 @@ function setDesktopSidebarExpanded(expanded, { persist = false } = {}) {
   if (persist) writeDesktopSidebarPreference(expanded);
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncSidebarResponsiveState()
-//  Yan menü duyarlı durum verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncSidebarResponsiveState() {
   if (!appShell) return;
 
@@ -2250,7 +1769,6 @@ function syncSidebarResponsiveState() {
     if (sidebar?.classList.contains('open') || appShell.classList.contains('menu-open')) {
       setMobileSidebarOpen(false);
     }
-
     setDesktopSidebarExpanded(readDesktopSidebarPreference());
     return;
   }
@@ -2259,11 +1777,6 @@ function syncSidebarResponsiveState() {
   mobileMenuButton?.setAttribute('aria-expanded', 'false');
 }
 
-
-// ----------------------------------------------------------------------------
-//  initSidebarResponsiveState()
-//  Yan menü duyarlı durum hazırlığını yapar.
-// ----------------------------------------------------------------------------
 function initSidebarResponsiveState() {
   if (window.__akisSidebarResponsiveStateBound) {
     syncSidebarResponsiveState();
@@ -2275,17 +1788,11 @@ function initSidebarResponsiveState() {
   window.__akisSidebarResponsiveStateBound = true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  toggleSidebar()
-//  Yan menü durumunu açıp kapatır.
-// ----------------------------------------------------------------------------
 function toggleSidebar() {
   if (isDesktopSidebarMode()) {
     if (sidebar.classList.contains('open') || appShell.classList.contains('menu-open')) {
       setMobileSidebarOpen(false);
     }
-
     setDesktopSidebarExpanded(!appShell.classList.contains('sidebar-expanded'), { persist: true });
     return;
   }
@@ -2293,11 +1800,6 @@ function toggleSidebar() {
   setMobileSidebarOpen(!sidebar.classList.contains('open'));
 }
 
-
-// ----------------------------------------------------------------------------
-//  setMobileSidebarOpen(open)
-//  Mobil yan menü açma değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setMobileSidebarOpen(open) {
   sidebar.classList.toggle('open', open);
   appShell.classList.toggle('menu-open', open);

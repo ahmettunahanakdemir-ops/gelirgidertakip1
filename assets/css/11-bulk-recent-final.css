@@ -1,52 +1,31 @@
-/* ============================================================================
-   Akış Bütçe — Toplu son final
-   ----------------------------------------------------------------------------
-   Bu dosya toplu son final ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bu dosyada 37 bölüm vardır; her bölüm
-   "---------- N. Bölüm adı ----------" satırıyla başlar.
-   ============================================================================ */
-
-/* ---------- 1. Toplu kayıt panel  (.bulk-entry-panel) ---------- */
 .bulk-entry-panel {
   margin-top: 18px;
   overflow: hidden;
 }
-
-
-/* ---------- 2. Bulkentrymodal  (#bulkEntryModal .bulk-entry-modal) ---------- */
 #bulkEntryModal .bulk-entry-modal {
   width: min(1180px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
 }
-
 #bulkEntryModal .modal-body-scroll {
   min-width: 0;
   overflow-x: hidden;
 }
-
 #bulkEntryModal .bulk-entry-form {
   width: 100%;
   min-width: 0;
 }
-
-
-/* ---------- 3. Toplu kayıt form  (.bulk-entry-form) ---------- */
 .bulk-entry-form {
   display: grid;
   gap: 14px;
   width: 100%;
   min-width: 0;
 }
-
 .bulk-entry-rows {
   display: grid;
   gap: 12px;
   width: 100%;
   min-width: 0;
 }
-
 .bulk-entry-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -59,7 +38,6 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.72);
 }
-
 .bulk-entry-main-row,
 .bulk-entry-account-row,
 .bulk-entry-choice-row {
@@ -84,7 +62,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
-
 .bulk-entry-choice-group {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -111,7 +88,6 @@
 .bulk-entry-choice-group > .bulk-entry-debt-payment-options {
   grid-column: 2;
 }
-
 .bulk-entry-row-number {
   display: inline-grid;
   place-items: center;
@@ -124,7 +100,6 @@
   color: var(--text);
   font-weight: 800;
 }
-
 .bulk-entry-row label {
   display: flex;
   min-width: 0;
@@ -175,7 +150,6 @@
   gap: 6px;
   min-width: 0;
 }
-
 .bulk-entry-note-field {
   grid-column: 1 / -1;
   align-self: start;
@@ -192,7 +166,6 @@
   font-size: 0.78rem;
   line-height: 1.4;
 }
-
 .bulk-entry-form input,
 .bulk-entry-form select {
   width: 100%;
@@ -204,13 +177,11 @@
   color: var(--text);
   font: inherit;
 }
-
 .bulk-entry-form input:focus,
 .bulk-entry-form select:focus {
   outline: 2px solid rgba(9, 166, 129, 0.24);
   border-color: rgba(9, 166, 129, 0.55);
 }
-
 .bulk-entry-remove {
   display: inline-flex;
   grid-column: 1 / -1;
@@ -222,7 +193,6 @@
   padding-inline: 10px;
   text-align: center;
 }
-
 .bulk-entry-row-error {
   grid-column: 1 / -1;
   min-height: 18px;
@@ -231,7 +201,6 @@
   font-size: 0.82rem;
   font-weight: 700;
 }
-
 .bulk-entry-actions {
   display: flex;
   flex-wrap: wrap;
@@ -239,24 +208,20 @@
   width: 100%;
   min-width: 0;
 }
-
 .bulk-entry-actions > button {
   flex: 1 1 160px;
   min-width: 0;
 }
-
 #bulkEntryModal .bulk-entry-actions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   align-items: stretch;
   width: 100%;
 }
-
 #bulkEntryModal .bulk-entry-actions > button {
   width: 100%;
   min-width: 0;
 }
-
 html[data-theme='dark'] .bulk-entry-row {
   border-color: rgba(148, 163, 184, 0.2);
   background: rgba(15, 23, 42, 0.68);
@@ -272,24 +237,17 @@ html[data-theme='dark'] .bulk-entry-row .bulk-entry-debt-payment-toggle {
   border-color: rgba(148, 163, 184, 0.24);
   background: rgba(15, 23, 42, 0.58);
 }
-
 html[data-theme='dark'] .bulk-entry-form input,
 html[data-theme='dark'] .bulk-entry-form select {
   background: rgba(15, 23, 42, 0.88);
   border-color: rgba(148, 163, 184, 0.24);
   color: var(--text);
 }
-
-
-/* ---------- 4. Uyarlama: genişliği en az 721px olan ekranlar ---------- */
 @media (min-width: 721px) {
   .bulk-entry-debt-payment-options p {
     display: none;
   }
 }
-
-
-/* ---------- 5. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .bulk-entry-panel {
     margin-top: 14px;
@@ -358,11 +316,9 @@ html[data-theme='dark'] .bulk-entry-form select {
     line-height: 1.15 !important;
   }
 }
-
 .modal-backdrop {
   z-index: 20000 !important;
 }
-
 @media (max-width: 768px) {
   #cardsView .payment-account-list,
   .payment-account-list {
@@ -646,9 +602,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     justify-content: center !important;
   }
 }
-
-
-/* ---------- 6. Uyarlama: genişliği en fazla 360px olan ekranlar ---------- */
 @media (max-width: 360px) {
   #cardsView .payment-card,
   #cardsView .payment-card.bank_account,
@@ -693,9 +646,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     font-size: 0.6rem !important;
   }
 }
-
-
-/* ---------- 7. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #appShell.app-shell:not([hidden]),
   .app-shell:not([hidden]) {
@@ -750,9 +700,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     visibility: visible !important;
   }
 }
-
-
-/* ---------- 8. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .payment-card.credit_card .payment-card-actions,
   #cardsView .payment-card.credit_card .auth-actions.payment-card-actions,
@@ -767,9 +714,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     align-content: center !important;
   }
 }
-
-
-/* ---------- 9. Uyarlama: genişliği en fazla 360px olan ekranlar ---------- */
 @media (max-width: 360px) {
   #cardsView .payment-card.credit_card .payment-card-actions,
   .payment-card.credit_card .payment-card-actions {
@@ -779,7 +723,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     transform: translateY(-50%) !important;
   }
 }
-
 #recentTransactionsModal .modal-actions {
   display: flex !important;
   justify-content: center !important;
@@ -787,7 +730,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   width: 100% !important;
   padding-top: 12px !important;
 }
-
 #recentTransactionsModal #closeRecentTransactionsButton {
   flex: 0 1 min(100%, 520px) !important;
   width: min(100%, 520px) !important;
@@ -798,9 +740,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   text-align: center !important;
   white-space: nowrap !important;
 }
-
-
-/* ---------- 10. Recenttransactionslist  (#recentTransactionsList .transaction-ite) ---------- */
 #recentTransactionsList .transaction-item,
 .recent-transactions-modal #recentTransactionsList .transaction-item {
   display: grid !important;
@@ -810,12 +749,10 @@ html[data-theme='dark'] .bulk-entry-form select {
   width: 100% !important;
   min-width: 0 !important;
 }
-
 #recentTransactionsList .transaction-item > div:first-child {
   min-width: 0 !important;
   max-width: 100% !important;
 }
-
 #recentTransactionsList .transaction-side,
 .recent-transactions-modal #recentTransactionsList .transaction-side {
   display: grid !important;
@@ -828,14 +765,12 @@ html[data-theme='dark'] .bulk-entry-form select {
   min-width: max-content !important;
   max-width: none !important;
 }
-
 #recentTransactionsList .transaction-side .transaction-amount {
   min-width: 104px !important;
   margin-right: 0 !important;
   text-align: right !important;
   white-space: nowrap !important;
 }
-
 #recentTransactionsList .transaction-side .edit-transaction-btn,
 #recentTransactionsList .transaction-side .delete-transaction-btn,
 .recent-transactions-modal #recentTransactionsList .transaction-side button {
@@ -857,17 +792,12 @@ html[data-theme='dark'] .bulk-entry-form select {
   writing-mode: horizontal-tb !important;
   text-orientation: mixed !important;
 }
-
 #recentTransactionsList .transaction-side .edit-transaction-btn {
   min-width: 92px !important;
 }
-
 #recentTransactionsList .transaction-side .delete-transaction-btn {
   min-width: 58px !important;
 }
-
-
-/* ---------- 11. Uyarlama: genişliği en fazla 700px olan ekranlar ---------- */
 @media (max-width: 700px) {
   #recentTransactionsList .transaction-item,
   .recent-transactions-modal #recentTransactionsList .transaction-item {
@@ -890,9 +820,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     text-align: left !important;
   }
 }
-
-
-/* ---------- 12. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   #recentTransactionsList .transaction-side,
   .recent-transactions-modal #recentTransactionsList .transaction-side {
@@ -914,13 +841,9 @@ html[data-theme='dark'] .bulk-entry-form select {
     min-width: 0 !important;
   }
 }
-
 :root {
   --mobile-bottom-safe-buffer: max(24px, calc(env(safe-area-inset-bottom) + 14px));
 }
-
-
-/* ---------- 13. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #appShell.app-shell:not([hidden]) > .workspace,
   .app-shell:not([hidden]) > .workspace,
@@ -941,9 +864,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     flex: 0 0 auto;
   }
 }
-
-
-/* ---------- 14. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     :root {
@@ -967,9 +887,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     }
   }
 }
-
-
-/* ---------- 15. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   html.akis-pwa-standalone,
   html.akis-pwa-standalone body,
@@ -1001,9 +918,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     -ms-overflow-style: none !important;
   }
 }
-
-
-/* ---------- 16. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     html.akis-pwa-standalone #appShell.app-shell:not([hidden]) > .workspace,
@@ -1020,7 +934,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     }
   }
 }
-
 #paymentAccountRecordsModal .account-records-list,
 #paymentAccountRecordsModal
   .modal-card.modal-layout-standard
@@ -1032,13 +945,9 @@ html[data-theme='dark'] .bulk-entry-form select {
   row-gap: 18px !important;
   padding-bottom: 18px !important;
 }
-
 #paymentAccountRecordsModal .account-records-list .account-record-item {
   margin: 0 !important;
 }
-
-
-/* ---------- 17. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   #paymentAccountRecordsModal .account-records-list,
   #paymentAccountRecordsModal
@@ -1051,9 +960,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     padding-bottom: 22px !important;
   }
 }
-
-
-/* ---------- 18. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #appShell.app-shell.menu-open > #topbarMenuButton.topbar-menu,
   .app-shell.menu-open > #topbarMenuButton.topbar-menu {
@@ -1073,9 +979,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     z-index: 2 !important;
   }
 }
-
-
-/* ---------- 19. Appshell  (#appShell.app-shell:not([hidden]) > .sid) ---------- */
 #appShell.app-shell:not([hidden]) > .sidebar,
 .app-shell:not([hidden]) > .sidebar {
   display: flex !important;
@@ -1103,9 +1006,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
-
-
-/* ---------- 20. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.mobile-menu-open,
   body.mobile-menu-open {
@@ -1143,9 +1043,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     z-index: 2 !important;
   }
 }
-
-
-/* ---------- 21. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #historyView .history-heading,
   #historyView .panel-heading.history-heading {
@@ -1262,9 +1159,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     text-align: center !important;
   }
 }
-
-
-/* ---------- 22. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #historyView .history-heading,
   #historyView .panel-heading.history-heading {
@@ -1281,9 +1175,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     margin: 0 !important;
   }
 }
-
-
-/* ---------- 23. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html:not(.history-compact-layout) body #appShell #historyView .history-heading,
   html.history-compact-layout body #appShell #historyView .history-heading,
@@ -1534,9 +1425,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     text-align: center !important;
   }
 }
-
-
-/* ---------- 24. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #assetsView #assetList .transaction-item {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1574,9 +1462,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     text-align: center !important;
   }
 }
-
-
-/* ---------- 25. Transactionlist  (#transactionList .transaction-item) ---------- */
 #transactionList .transaction-item {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
@@ -1643,8 +1528,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   min-width: 58px !important;
 }
 
-
-/* ---------- 26. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   #transactionList .transaction-item {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1666,8 +1549,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   }
 }
 
-
-/* ---------- 27. Uyarlama: genişliği en fazla 600px olan ekranlar ---------- */
 @media (max-width: 600px) {
   #transactionList .transaction-side {
     grid-template-columns: minmax(82px, 1fr) 58px !important;
@@ -1685,14 +1566,11 @@ html[data-theme='dark'] .bulk-entry-form select {
     min-width: 0 !important;
   }
 }
-
 #recentTransactionsList .transaction-side,
 .recent-transactions-modal #recentTransactionsList .transaction-side {
   grid-template-columns: max-content 92px 58px !important;
 }
 
-
-/* ---------- 28. Uyarlama: genişliği en fazla 700px olan ekranlar ---------- */
 @media (max-width: 700px) {
   #recentTransactionsList .transaction-side,
   .recent-transactions-modal #recentTransactionsList .transaction-side {
@@ -1710,9 +1588,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     min-width: 0 !important;
   }
 }
-
-
-/* ---------- 29. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #assetsView #assetList .transaction-item {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1760,9 +1635,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     word-break: normal !important;
   }
 }
-
-
-/* ---------- 30. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #appShell.app-shell:not([hidden]),
   .app-shell:not([hidden]) {
@@ -1802,13 +1674,10 @@ html[data-theme='dark'] .bulk-entry-form select {
     overscroll-behavior-y: auto !important;
   }
 }
-
 #entryView .entry-primary-actions {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-
-/* ---------- 31. Bankimportmodal  (#bankImportModal .storage-actions) ---------- */
 #bankImportModal .storage-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1832,8 +1701,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   grid-template-columns: minmax(0, 1fr);
 }
 
-
-/* ---------- 32. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #entryView #openBankImportModalButton {
     grid-column: 1 / -1;
@@ -1843,7 +1710,6 @@ html[data-theme='dark'] .bulk-entry-form select {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
-
 @media (max-width: 640px) {
   #assetsView #assetList .transaction-side {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) !important;
@@ -1858,8 +1724,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   }
 }
 
-
-/* ---------- 33. Toplu kayıt satır üst çubuk  (.bulk-entry-row-topbar) ---------- */
 /* v323 - Coklu kayit satirlarini tek sablonla baslat; sil butonunu satir sag ustundeki eksi simgesine donustur. */
 .bulk-entry-row-topbar {
   display: flex;
@@ -1903,8 +1767,6 @@ html[data-theme='dark'] .bulk-entry-form select {
   transform: translateY(1px);
 }
 
-
-/* ---------- 34. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .bulk-entry-row .bulk-entry-main-row {
     grid-template-columns: minmax(0, 1fr);
@@ -1916,8 +1778,6 @@ html[data-theme='dark'] .bulk-entry-remove-icon {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-
-/* ---------- 35. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 /* v324 - Eksi butonunu ustteki arti butonuyla ayni olcege yaklastir. */
 @media (max-width: 640px) {
   .bulk-entry-remove-icon {
@@ -1929,8 +1789,6 @@ html[data-theme='dark'] .bulk-entry-remove-icon {
   }
 }
 
-
-/* ---------- 36. Toplu kayıt satır sayı  (.bulk-entry-row-number) ---------- */
 /* v325 - Kayıt numarası rozetini eksi butonuyla aynı boyuta getir. */
 .bulk-entry-row-number {
   margin-top: 0 !important;
@@ -1967,8 +1825,6 @@ html[data-theme='dark'] .bulk-entry-remove-icon {
   padding: 0 !important;
 }
 
-
-/* ---------- 37. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   .bulk-entry-row-topbar {
     grid-template-columns: 40px minmax(0, 1fr) 40px !important;

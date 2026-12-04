@@ -1,40 +1,14 @@
-// ============================================================================
-//  Akış Bütçe — Luna browser.test
-// ----------------------------------------------------------------------------
-//  Bu dosya luna browser.test ile ilgili kodları içerir.
-//  Bu bir test/denetim betiğidir; uygulamanın kendisi değildir.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/tests/
-//
-//  Bölümler:
-//    1. İçe aktarmalar
-//    2. Ayarlar, sabitler ve durum
-//    3. Başlangıç ve olay bağlantıları
-// ============================================================================
-
-// ============================================================================
-//  1) İÇE AKTARMALAR
-// ============================================================================
-
 // Synthetic local-only browser test. No Firebase/OpenAI requests are allowed.
-const fs     = require('node:fs');
-const path   = require('node:path');
-const http   = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
 const assert = require('node:assert/strict');
 const { createRequire } = require('node:module');
-
-
-
-// ============================================================================
-//  2) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
 const bundle =
   'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1112-737-0_26.1112.737.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/';
 const { chromium } = createRequire(bundle)('playwright');
 const root = path.resolve(__dirname, '..');
 const output = process.env.LUNA_QA_OUTPUT || path.resolve(__dirname, 'screenshots');
-
-// Mime.
 const mime = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -43,23 +17,17 @@ const mime = {
   '.svg': 'image/svg+xml',
   '.json': 'application/json',
 };
-
-// Sunucu.
 const server = http.createServer((req, res) => {
   const relative = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   const file = path.resolve(root, '.' + (relative === '/' ? '/index.html' : relative));
-
   if (!file.startsWith(root + path.sep)) {
     res.writeHead(403).end();
     return;
   }
-
   try {
     let data = fs.readFileSync(file);
-
     if (file.endsWith('index.html'))
       data = Buffer.from(data.toString().replace(/<script src="https:[^"]+"><\/script>/g, ''));
-
     res
       .writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' })
       .end(data);
@@ -68,17 +36,9 @@ const server = http.createServer((req, res) => {
   }
 });
 let browser;
-
-
-
-// ============================================================================
-//  3) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-// ============================================================================
-
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ channel: 'msedge', headless: true });
-
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     serviceWorkers: 'block',
@@ -88,29 +48,23 @@ let browser;
     requests = [],
     turns = [];
   page.on('pageerror', error => errors.push(error.message));
-
   await page.route('**/*', async route => {
     if (!route.request().url().startsWith('http://127.0.0.1:')) return route.abort();
-
     if (route.request().url().includes('/.netlify/functions/assistant-chat')) {
       requests.push(route.request().postDataJSON());
       return route.fulfill({
         json: { turn: turns.shift() || { kind: 'reply', text: 'Sentetik yanıt', reads: [] } },
       });
     }
-
     return route.continue();
   });
-
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
-
   await page.evaluate(() => {
     currentUser = {
       uid: 'luna-fixture-only',
       email: 'fixture@example.invalid',
       getIdToken: async () => 'mock-token',
     };
-
     firebaseDb = null;
     transactions = [];
     assets = [];
@@ -122,17 +76,13 @@ let browser;
     document.body.classList.remove('auth-logged-out');
     loginScreen.hidden = true;
     appShell.hidden = false;
-
     document.querySelectorAll('[id*="Splash"],[id*="splash"]').forEach(el => {
       el.hidden = true;
       el.style.display = 'none';
     });
-
     render();
   });
-
   await page.locator('.budget-assistant-launcher').click();
-
   const ask = async message => {
     await page.locator('[data-assistant-input]').fill(message);
     await page.locator('.budget-assistant-send').click();
@@ -170,14 +120,12 @@ let browser;
   await ask('Hesapsız 50 TL market gideri ekle');
   await page.locator('.budget-assistant-panel #entryModal:not([hidden])').waitFor();
   assert.equal(await page.evaluate(() => transactions.length), 0);
-
   const submit = page.locator(
     '#entryModal button[type="submit"], #entryModal button[form="entryForm"]'
   );
   await submit.first().click();
   await page.waitForFunction(() => transactions.length === 1);
   console.log('PASS real transaction form persists only approved fixture');
-
   for (const entry of [
     {
       collection: 'accounts',
@@ -216,17 +164,14 @@ let browser;
     await ask('Sentetik ' + entry.collection + ' kaydi ekle');
     await page.locator(`.budget-assistant-panel #${entry.modal}:not([hidden])`).waitFor();
     await page.locator('#' + entry.button).click();
-
     await page.waitForFunction(
       name =>
         ({ accounts: paymentAccounts, bes: besAccounts, debts: borcAlacakKayitlari })[name]
           .length === 1,
       entry.data
     );
-
     console.log('PASS real approval/save for ' + entry.collection);
   }
-
   const debt = await page.evaluate(() => ({
     id: borcAlacakKayitlari[0].id,
     account: paymentAccounts[0].id,
@@ -264,7 +209,6 @@ let browser;
   await page.locator('.budget-assistant-panel #paymentAccountModal:not([hidden])').waitFor();
   await page.locator('#paymentAccountSubmitButton').click();
   await page.waitForFunction(() => paymentAccounts.length === 2);
-
   const destination = await page.evaluate(
     () => paymentAccounts.find(row => row.name === 'Luna test kasa').id
   );
@@ -284,14 +228,11 @@ let browser;
   await page.locator('.budget-assistant-panel #entryModal:not([hidden])').waitFor();
   await submit.first().click();
   await page.waitForFunction(() => transactions.some(row => row.title === 'Luna test transfer'));
-
   assert.equal(
     await page.evaluate(id => paymentAccounts.find(row => row.id === id).balance, destination),
     30
   );
-
   console.log('PASS transfer uses real source/destination account effects after approval');
-
   const expense = await page.evaluate(
     () => transactions.find(row => row.title === 'Luna sentetik gider').id
   );
@@ -352,11 +293,9 @@ let browser;
   turns.push(stage('assets', 'update', id, { amount: 150 }));
   await ask('Varlığı 150 yap');
   await page.locator('.budget-assistant-panel #assetEditModal:not([hidden])').waitFor();
-
   await page.evaluate(() => {
     assets[0].amount = 130;
   });
-
   await page.locator('#assetEditSubmitButton').click();
   assert.equal(await page.evaluate(() => assets[0].amount), 130);
   await page

@@ -1,18 +1,3 @@
-// ============================================================================
-//  Akış Bütçe — Yedek dışa aktarım içe aktarım eşitleme
-// ----------------------------------------------------------------------------
-//  Bu dosya yedek dışa aktarım içe aktarım eşitleme ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: updateStorageStatus, getCloudBackupSummary,
-//  buildCloudBackupPayload, formatBackupDateTime, updateCloudBackupStatus,
-//  backupCurrentDataToCloud, buildLocalDataBackupPayload,
-//  getLocalBackupFilename ve 27 tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  updateStorageStatus()
-//  Depolama durum bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateStorageStatus() {
   if (!storageStatus) {
     return;
@@ -29,11 +14,6 @@ function updateStorageStatus() {
   storageStatus.textContent = `${transactions.length} kayıt ${storageMode} saklanıyor · Son güncelleme ${savedAt} · ${size} bayt`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCloudBackupSummary()
-//  Bulut yedek özet değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCloudBackupSummary() {
   return {
     transactions: getCloudReadyTransactions(transactions).length,
@@ -48,11 +28,6 @@ function getCloudBackupSummary() {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildCloudBackupPayload(createdAt = getTurkeyNowDateTime())
-//  Bulut yedek gönderilecek veri yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildCloudBackupPayload(createdAt = getTurkeyNowDateTime()) {
   return {
     version: 7,
@@ -69,11 +44,6 @@ function buildCloudBackupPayload(createdAt = getTurkeyNowDateTime()) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatBackupDateTime(value)
-//  Yedek tarih saat değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatBackupDateTime(value) {
   const timestamp = getRecordTimestamp(value);
 
@@ -90,11 +60,6 @@ function formatBackupDateTime(value) {
   }).format(new Date(timestamp));
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateCloudBackupStatus(profile = null)
-//  Bulut yedek durum bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateCloudBackupStatus(profile = null) {
   if (!cloudBackupStatus) {
     return;
@@ -120,14 +85,7 @@ function updateCloudBackupStatus(profile = null) {
   cloudBackupStatus.textContent = `Son yedek: ${dateText}${countText}.`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  backupCurrentDataToCloud()
-//  Bulut hedefine yedek geçerli veri işlemini yapar. (Eşzamansız çalışır;
-//  sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function backupCurrentDataToCloud() {
-
   if (!ensureCloudReady(cloudBackupStatus)) {
     return;
   }
@@ -153,7 +111,6 @@ async function backupCurrentDataToCloud() {
       cloudBackupButton.disabled = true;
       cloudBackupButton.textContent = 'Yedekleniyor...';
     }
-
     cloudBackupStatus.textContent = 'Bulut yedeği hazırlanıyor...';
 
     await Promise.all([syncTransactionsToCloud({ replace: false }), syncUserProfileToCloud()]);
@@ -195,13 +152,7 @@ async function backupCurrentDataToCloud() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildLocalDataBackupPayload(createdAt = getTurkeyNowDateTime())
-//  Yerel veri yedek gönderilecek veri yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildLocalDataBackupPayload(createdAt = getTurkeyNowDateTime()) {
-
   return {
     version: 8,
     backupType: 'local-file',
@@ -231,11 +182,6 @@ function buildLocalDataBackupPayload(createdAt = getTurkeyNowDateTime()) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getLocalBackupFilename(createdAt = getTurkeyNowDateTime())
-//  Yerel yedek filename değerini döndürür.
-// ----------------------------------------------------------------------------
 function getLocalBackupFilename(createdAt = getTurkeyNowDateTime()) {
   const stamp = String(createdAt || getTurkeyNowDateTime())
     .replace(/[:T]/g, '-')
@@ -245,13 +191,7 @@ function getLocalBackupFilename(createdAt = getTurkeyNowDateTime()) {
   return `akis-butce-yerel-yedek-${stamp || getExportStamp()}.json`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  downloadLocalDataBackup()
-//  Yerel veri yedek indirir.
-// ----------------------------------------------------------------------------
 function downloadLocalDataBackup() {
-
   const previousText = localBackupDownloadButton?.textContent || 'Dosya İndir';
 
   const createdAt = getTurkeyNowDateTime();
@@ -269,7 +209,6 @@ function downloadLocalDataBackup() {
     }
 
     downloadBlob(blob, getLocalBackupFilename(createdAt));
-
     if (cloudBackupStatus) {
       cloudBackupStatus.textContent = `Yerel yedek indirildi: ${payload.summary.transactions} kayıt · ${payload.summary.paymentAccounts} kart/hesap.`;
     }
@@ -285,22 +224,11 @@ function downloadLocalDataBackup() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBackupArrayField(parsed, key)
-//  Yedek dizi alan değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBackupArrayField(parsed, key) {
   return Array.isArray(parsed?.[key]) ? parsed[key] : [];
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyLocalDataBackup(parsed)
-//  Yerel veri yedek ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyLocalDataBackup(parsed) {
-
   const sourceTransactions = Array.isArray(parsed)
     ? parsed
     : getBackupArrayField(parsed, 'transactions');
@@ -313,19 +241,16 @@ function applyLocalDataBackup(parsed) {
   transactions = mergeTransactions(validTransactions, transactions);
 
   const sourceAssets = getBackupArrayField(parsed, 'assets');
-
   if (sourceAssets.length) {
     assets = mergeVersionedRecordsById(readCloudAssets(sourceAssets), assets);
   }
 
   const sourceBesAccounts = getBackupArrayField(parsed, 'besAccounts');
-
   if (sourceBesAccounts.length) {
     besAccounts = mergeVersionedRecordsById(readCloudBesAccounts(sourceBesAccounts), besAccounts);
   }
 
   const sourceDebtRecords = getBackupArrayField(parsed, 'debtReceivables');
-
   if (sourceDebtRecords.length) {
     borcAlacakKayitlari = mergeVersionedRecordsById(
       buluttanBorcAlacakKayitlariniOku(sourceDebtRecords),
@@ -334,7 +259,6 @@ function applyLocalDataBackup(parsed) {
   }
 
   const sourcePaymentAccounts = getBackupArrayField(parsed, 'paymentAccounts');
-
   if (sourcePaymentAccounts.length) {
     paymentAccounts = mergeRecordsById(
       readCloudPaymentAccounts(sourcePaymentAccounts),
@@ -343,11 +267,9 @@ function applyLocalDataBackup(parsed) {
   }
 
   const categorySource = parsed?.transactionCategories || parsed?.categories;
-
   if (hasCategoryState(categorySource)) {
     transactionCategories = mergeCategoryStates(categorySource, transactionCategories);
   }
-
   transactionCategories = mergeCategoryStates(
     transactionCategories,
     getTransactionCategoriesFromRecords(transactions)
@@ -401,7 +323,6 @@ function applyLocalDataBackup(parsed) {
       cloudBackupStatus.textContent = `Yedek yüklendi ama Firebase'e yazılamadı: ${error.message}`;
     }
   });
-
   persistAssets();
   persistBesAccounts();
   borcAlacakKayitlariniKaliciKaydet();
@@ -422,15 +343,8 @@ function applyLocalDataBackup(parsed) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  importLocalDataBackupFile(event)
-//  Yerel veri yedek dosya içe aktarır.
-// ----------------------------------------------------------------------------
 function importLocalDataBackupFile(event) {
-
   const [file] = event.target.files || [];
-
   if (!file) {
     return;
   }
@@ -462,7 +376,6 @@ function importLocalDataBackupFile(event) {
         localBackupImportButton.disabled = false;
         localBackupImportButton.textContent = previousText;
       }
-
       if (localBackupImportInput) {
         localBackupImportInput.value = '';
       }
@@ -473,7 +386,6 @@ function importLocalDataBackupFile(event) {
     if (cloudBackupStatus) {
       cloudBackupStatus.textContent = 'Yerel yedek dosyası okunamadı.';
     }
-
     if (localBackupImportInput) {
       localBackupImportInput.value = '';
     }
@@ -482,11 +394,6 @@ function importLocalDataBackupFile(event) {
   reader.readAsText(file, 'utf-8');
 }
 
-
-// ----------------------------------------------------------------------------
-//  exportTransactions()
-//  İşlemler dışa aktarır.
-// ----------------------------------------------------------------------------
 function exportTransactions() {
   const payload = JSON.stringify(
     {
@@ -510,11 +417,6 @@ function exportTransactions() {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  exportFilteredTransactionsPdf()
-//  Süzülmüş işlemler PDF dışa aktarır.
-// ----------------------------------------------------------------------------
 function exportFilteredTransactionsPdf() {
   const filtered = getVisibleFilteredTransactions();
 
@@ -526,13 +428,7 @@ function exportFilteredTransactionsPdf() {
   openPdfPreviewReport(buildFilteredTransactionsReportHtml(filtered));
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildFilteredTransactionsReportHtml(filtered)
-//  Süzülmüş işlemler rapor HTML yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildFilteredTransactionsReportHtml(filtered) {
-
   const income = filtered
     .filter(item => item.type === 'income')
     .reduce((sum, item) => sum + item.amount, 0);
@@ -582,11 +478,6 @@ function buildFilteredTransactionsReportHtml(filtered) {
   `;
 }
 
-
-// ----------------------------------------------------------------------------
-//  isMobilePdfContext()
-//  Mobil PDF bağlam olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isMobilePdfContext() {
   const standalone =
     window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator.standalone;
@@ -594,17 +485,10 @@ function isMobilePdfContext() {
   const mobileWidth = window.matchMedia?.('(max-width: 720px)')?.matches;
 
   const mobileAgent = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
-
   return Boolean(mobileWidth || mobileAgent || standalone);
 }
 
-
-// ----------------------------------------------------------------------------
-//  openPdfPreviewReport(reportHtml)
-//  PDF önizleme rapor bölümünü açar.
-// ----------------------------------------------------------------------------
 function openPdfPreviewReport(reportHtml) {
-
   closePdfPreviewReport();
   document.getElementById('printReport')?.remove();
 
@@ -640,10 +524,8 @@ function openPdfPreviewReport(reportHtml) {
       closePdfPreviewReport();
     }
   });
-
   document.body.append(overlay);
   document.body.classList.add('pdf-preview-open');
-
   overlay.querySelector('#pdfPrintButton')?.addEventListener('click', () => {
     if (isMobilePdfContext()) {
       downloadPdfPreviewReport();
@@ -651,29 +533,16 @@ function openPdfPreviewReport(reportHtml) {
       printPdfPreviewReport();
     }
   });
-
   overlay.querySelector('#pdfCloseButton')?.addEventListener('click', closePdfPreviewReport);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closePdfPreviewReport()
-//  PDF önizleme rapor bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closePdfPreviewReport() {
   document.getElementById('pdfPreviewOverlay')?.remove();
   document.body.classList.remove('pdf-preview-open');
 }
 
-
-// ----------------------------------------------------------------------------
-//  printPdfPreviewReport()
-//  PDF önizleme rapor çıktısını yazdırır.
-// ----------------------------------------------------------------------------
 function printPdfPreviewReport() {
-
   const previewReport = document.querySelector('#pdfPreviewOverlay .pdf-preview-report');
-
   if (!previewReport) {
     return;
   }
@@ -690,7 +559,6 @@ function printPdfPreviewReport() {
   report.className = 'print-report';
   report.innerHTML = previewReport.innerHTML;
 
-  // İlgili temizliğini yapar.
   const cleanup = () => {
     document.body.classList.remove('printing-report');
     report.remove();
@@ -701,7 +569,6 @@ function printPdfPreviewReport() {
   document.body.classList.add('printing-report');
   window.addEventListener('afterprint', cleanup);
   window.print();
-
   setTimeout(() => {
     if (document.body.classList.contains('printing-report')) {
       cleanup();
@@ -709,11 +576,6 @@ function printPdfPreviewReport() {
   }, 60000);
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizePdfText(text = '')
-//  PDF metin metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizePdfText(text = '') {
   return String(text)
     .replace(/₺/g, 'TL')
@@ -734,20 +596,10 @@ function normalizePdfText(text = '') {
     .trim();
 }
 
-
-// ----------------------------------------------------------------------------
-//  escapePdfString(text = '')
-//  PDF metin içindeki özel karakterleri kaçışlar.
-// ----------------------------------------------------------------------------
 function escapePdfString(text = '') {
   return normalizePdfText(text).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 }
 
-
-// ----------------------------------------------------------------------------
-//  splitPdfLine(text, maxLength = 92)
-//  PDF hat parçalara böler.
-// ----------------------------------------------------------------------------
 function splitPdfLine(text, maxLength = 92) {
   const words = normalizePdfText(text).split(' ').filter(Boolean);
 
@@ -757,7 +609,6 @@ function splitPdfLine(text, maxLength = 92) {
 
   words.forEach(word => {
     const next = current ? `${current} ${word}` : word;
-
     if (next.length > maxLength && current) {
       lines.push(current);
       current = word;
@@ -769,24 +620,16 @@ function splitPdfLine(text, maxLength = 92) {
   if (current) {
     lines.push(current);
   }
-
   return lines.length ? lines : [''];
 }
 
-
-// ----------------------------------------------------------------------------
-//  collectPdfPreviewLines(report)
-//  PDF önizleme hatlar öğelerini toplar.
-// ----------------------------------------------------------------------------
 function collectPdfPreviewLines(report) {
-
   const lines = [];
 
   const title = report.querySelector('h1')?.textContent || 'Akis Butce Kayitlari';
 
   const subtitle = report.querySelector('p')?.textContent || '';
   lines.push({ text: title, size: 18, gap: 18 });
-
   if (subtitle) {
     lines.push({ text: subtitle, size: 10, gap: 18 });
   }
@@ -803,7 +646,6 @@ function collectPdfPreviewLines(report) {
   const headers = Array.from(report.querySelectorAll('thead th')).map(cell =>
     cell.textContent.trim()
   );
-
   if (headers.length) {
     lines.push({ text: headers.join(' | '), size: 10, gap: 14 });
     lines.push({ text: '-'.repeat(96), size: 9, gap: 12 });
@@ -811,7 +653,6 @@ function collectPdfPreviewLines(report) {
 
   report.querySelectorAll('tbody tr').forEach(row => {
     const cells = Array.from(row.querySelectorAll('td')).map(cell => cell.textContent.trim());
-
     splitPdfLine(cells.join(' | '), 96).forEach(line =>
       lines.push({ text: line, size: 9, gap: 12 })
     );
@@ -820,13 +661,7 @@ function collectPdfPreviewLines(report) {
   return lines;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createSimplePdfBlob(lines)
-//  Simple PDF dosya verisi nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createSimplePdfBlob(lines) {
-
   const pageWidth = 595.28;
 
   const pageHeight = 841.89;
@@ -845,22 +680,18 @@ function createSimplePdfBlob(lines) {
 
   lines.forEach(line => {
     const gap = line.gap || 12;
-
     if (y - gap < bottomY && current.length) {
       pages.push(current);
       current = [];
       y = topY;
     }
-
     current.push({ ...line, x: marginX, y });
     y -= gap;
   });
-
   if (current.length) pages.push(current);
 
   const objects = [];
 
-  // Nesne ekler.
   const addObject = content => {
     objects.push(content);
     return objects.length;
@@ -871,7 +702,6 @@ function createSimplePdfBlob(lines) {
   addObject('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
 
   const pageObjectIds = [];
-
   pages.forEach(pageLines => {
     const stream = pageLines
       .map(
@@ -893,7 +723,6 @@ function createSimplePdfBlob(lines) {
   let pdf = '%PDF-1.4\n';
 
   const offsets = [0];
-
   objects.forEach((content, index) => {
     offsets.push(pdf.length);
     pdf += `${index + 1} 0 obj\n${content}\nendobj\n`;
@@ -901,24 +730,16 @@ function createSimplePdfBlob(lines) {
 
   const xrefOffset = pdf.length;
   pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-
   offsets.slice(1).forEach(offset => {
     pdf += `${String(offset).padStart(10, '0')} 00000 n \n`;
   });
-
   pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
 
   return new Blob([pdf], { type: 'application/pdf' });
 }
 
-
-// ----------------------------------------------------------------------------
-//  downloadPdfPreviewReport()
-//  PDF önizleme rapor indirir.
-// ----------------------------------------------------------------------------
 function downloadPdfPreviewReport() {
   const previewReport = document.querySelector('#pdfPreviewOverlay .pdf-preview-report');
-
   if (!previewReport) {
     return;
   }
@@ -929,13 +750,7 @@ function downloadPdfPreviewReport() {
   downloadBlob(blob, `akis-butce-kayitlari-${getExportStamp()}.pdf`);
 }
 
-
-// ----------------------------------------------------------------------------
-//  exportFilteredTransactionsExcel()
-//  Süzülmüş işlemler Excel dışa aktarır.
-// ----------------------------------------------------------------------------
 function exportFilteredTransactionsExcel() {
-
   const filtered = getVisibleFilteredTransactions();
 
   if (!filtered.length) {
@@ -990,11 +805,6 @@ function exportFilteredTransactionsExcel() {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  downloadBlob(blob, filename)
-//  Dosya verisi indirir.
-// ----------------------------------------------------------------------------
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
 
@@ -1007,31 +817,16 @@ function downloadBlob(blob, filename) {
   URL.revokeObjectURL(url);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getExportStamp()
-//  Dışa aktarım stamp değerini döndürür.
-// ----------------------------------------------------------------------------
 function getExportStamp() {
   return getTurkeyTodayISO();
 }
 
-
-// ----------------------------------------------------------------------------
-//  escapeHtml(value)
-//  HTML içindeki özel karakterleri kaçışlar.
-// ----------------------------------------------------------------------------
 function escapeHtml(value) {
   const div = document.createElement('div');
   div.textContent = String(value || '');
   return div.innerHTML;
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatTransactionAmountForExport(item)
-//  Dışa aktarım için işlem tutar değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatTransactionAmountForExport(item) {
   if (item?.type === 'transfer') {
     const fee = Math.max(0, Number(item.transferFee || 0));
@@ -1041,24 +836,13 @@ function formatTransactionAmountForExport(item) {
   return `${item?.type === 'income' ? '+' : '-'} ${currency.format(Number(item?.amount || 0))}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionTypeLabel(type)
-//  İşlem tür etiket değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionTypeLabel(type) {
   if (type === 'income') return 'Gelir';
   if (type === 'transfer') return 'Transfer';
   return 'Gider';
 }
 
-
-// ----------------------------------------------------------------------------
-//  importTransactions(event)
-//  İşlemler içe aktarır.
-// ----------------------------------------------------------------------------
 function importTransactions(event) {
-
   const [file] = event.target.files || [];
 
   if (!file) {
@@ -1066,7 +850,6 @@ function importTransactions(event) {
   }
 
   const reader = new FileReader();
-
   reader.onload = () => {
     try {
       const parsed = JSON.parse(String(reader.result));
@@ -1135,15 +918,9 @@ function importTransactions(event) {
       importFile.value = '';
     }
   };
-
   reader.readAsText(file);
 }
 
-
-// ----------------------------------------------------------------------------
-//  generateSyncCode()
-//  Eşitleme kod üretir.
-// ----------------------------------------------------------------------------
 function generateSyncCode() {
   const payload = {
     version: 6,
@@ -1160,11 +937,6 @@ function generateSyncCode() {
   syncStatus.textContent = 'Paylaşım kodu hazır. Diğer telefonda bu kodu yapıştırabilirsin.';
 }
 
-
-// ----------------------------------------------------------------------------
-//  copySyncCode()
-//  Eşitleme kod kopyalar. (Eşzamansız çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function copySyncCode() {
   if (!syncPayload.value.trim()) {
     generateSyncCode();
@@ -1180,13 +952,7 @@ async function copySyncCode() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  importSyncCode()
-//  Eşitleme kod içe aktarır.
-// ----------------------------------------------------------------------------
 function importSyncCode() {
-
   const raw = syncPayload.value.trim();
 
   if (!raw) {
@@ -1204,7 +970,6 @@ function importSyncCode() {
     }
 
     const validTransactions = sourceTransactions.filter(isValidTransaction);
-
     if (!validTransactions.length && sourceTransactions.length) {
       throw new Error('Geçersiz paylaşım kodu');
     }

@@ -1,42 +1,4 @@
 <!doctype html>
-<!--
-  ============================================================================
-   Akış Bütçe — Sıra
-  ----------------------------------------------------------------------------
-   Sayfanın yapısı (HTML). Bölümler aşağıda numaralanmıştır.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/
-   Bölümler:
-     1. Akış Bütçe açılış ekranı
-     2. Açılış ekranı içerik
-     3. Ana içerik (loginScreen)
-     4. Giriş kart
-     5. Uygulama kabuk
-     6. Yan bölüm (sidebar)
-     7. Genel onay pencere
-     8. Silme hesap kod pencere
-     9. Silme hesap pencere
-     10. Onay silme hesap pencere
-     11. Kayıt pencere
-     12. Toplu kayıt pencere
-     13. Banka içe aktarım pencere
-     14. Banka içe aktarım önizleme pencere
-     15. Geçmiş arama pencere
-     16. Özet tarih süzgeç pencere
-     17. Son işlemler pencere
-     18. Özet kategori ayrıntı pencere
-     19. Varlık düzenleme pencere
-     20. Kategori ekleme pencere
-     21. Kategori yönetim pencere
-     22. BES pencere
-     23. Borç pencere
-     24. Borç ödeme pencere
-     25. İşlem düzenleme pencere
-     26. Ödeme hesap pencere
-     27. Onay ödeme hesap silme pencere
-     28. Ödeme hesap kayıtlar pencere
-     29. Ödeme hesap ödeme pencere
-  ============================================================================
--->
 
 <html lang="tr" class="startup-splash-active">
   <head>
@@ -104,22 +66,17 @@
     <link rel="stylesheet" href="assets/css/28-color-palettes.css?v=487" />
 
     <link rel="stylesheet" href="assets/css/29-status-bar-top.css?v=493" />
-    <link rel="stylesheet" href="assets/css/30-mobile-viewport.css?v=493" />
+    <link rel="stylesheet" href="assets/css/30-mobile-viewport.css?v=505" />
     <link rel="stylesheet" href="assets/css/31-report-center.css?v=502" />
     <link rel="stylesheet" href="assets/css/32-device-polish.css?v=501" />
   </head>
   <body>
-
-    <!-- ===================== 1. AKIŞ BÜTÇE AÇILIŞ EKRANI ===================== -->
     <div id="appSplashScreen" class="app-splash-screen" aria-label="Akış Bütçe açılış ekranı">
       <div class="splash-bg-shape shape-one"></div>
       <div class="splash-bg-shape shape-two"></div>
       <div class="splash-bg-shape shape-three"></div>
       <div class="splash-finance-mark chart-mark" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="splash-finance-mark wallet-mark" aria-hidden="true">▱</div>
-
-
-      <!-- ===================== 2. AÇILIŞ EKRANI İÇERİK ===================== -->
       <section class="splash-content">
         <div class="splash-logo" aria-hidden="true">
           <div class="splash-card-back"></div>
@@ -135,11 +92,7 @@
       </section>
     </div>
 
-
-    <!-- ===================== 3. ANA İÇERİK (loginScreen) ===================== -->
     <main id="loginScreen" class="login-screen" hidden aria-hidden="true">
-
-      <!-- ===================== 4. GİRİŞ KART ===================== -->
       <section class="login-card">
         <div class="login-copy">
           <p class="eyebrow">Akış Bütçe</p>
@@ -288,8 +241,6 @@
       </section>
     </main>
 
-
-    <!-- ===================== 5. UYGULAMA KABUK ===================== -->
     <div id="appShell" class="app-shell" hidden>
       <button
         id="topbarMenuButton"
@@ -302,8 +253,6 @@
         <span></span>
       </button>
 
-
-      <!-- ===================== 6. YAN BÖLÜM (sidebar) ===================== -->
       <aside id="sidebar" class="sidebar">
         <div class="brand-block">
           <button
@@ -663,17 +612,17 @@
                       <span>Bu işlem borç ödemesi / alacak tahsilatı mı?</span>
                     </label>
                     <div id="entryDebtPaymentOptions" class="entry-debt-payment-options" hidden>
-                      <label>
+                      <label hidden>
                         <span id="entryDebtPaymentTargetLabel">Bağlı borç veya alacak kaydı</span>
                         <select id="entryDebtPaymentTarget" name="debtReceivableId"></select>
                       </label>
                       <p id="entryDebtPaymentHint" class="panel-note">
                         İşlem türüne uygun açık kayıtlar burada gösterilir.
                       </p>
-                      <div id="entryDebtPaymentAdditional"></div>
-                      <button type="button" id="entryDebtPaymentAdd" class="ghost-btn">
-                        Sıraya kayıt ekle
-                      </button>
+                      <details>
+                        <summary>Borç / alacak seç</summary>
+                        <div id="entryDebtPaymentAdditional"></div>
+                      </details>
                     </div>
                   </fieldset>
                 </div>
@@ -1478,8 +1427,6 @@
       </div>
     </div>
 
-
-    <!-- ===================== 7. GENEL ONAY PENCERE ===================== -->
     <div id="genericConfirmModal" class="modal-backdrop" hidden>
       <section
         class="modal-card confirm-modal"
@@ -1504,8 +1451,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 8. SİLME HESAP KOD PENCERE ===================== -->
     <div id="deleteAccountCodeModal" class="modal-backdrop" hidden>
       <section
         class="modal-card delete-code-modal"
@@ -1549,8 +1494,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 9. SİLME HESAP PENCERE ===================== -->
     <div id="deleteAccountModal" class="modal-backdrop" hidden>
       <section
         class="modal-card delete-modal"
@@ -1600,8 +1543,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 10. ONAY SİLME HESAP PENCERE ===================== -->
     <div id="confirmDeleteAccountModal" class="modal-backdrop" hidden>
       <section
         class="modal-card confirm-modal"
@@ -1631,8 +1572,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 11. KAYIT PENCERE ===================== -->
     <div id="entryModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal entry-modal-card"
@@ -1665,8 +1604,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 12. TOPLU KAYIT PENCERE ===================== -->
     <div id="bulkEntryModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal bulk-entry-modal"
@@ -1720,8 +1657,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 13. BANKA İÇE AKTARIM PENCERE ===================== -->
     <div id="bankImportModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal bank-import-modal"
@@ -1733,8 +1668,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 14. BANKA İÇE AKTARIM ÖNİZLEME PENCERE ===================== -->
     <div id="bankImportPreviewModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal bank-import-preview-modal"
@@ -1793,8 +1726,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 15. GEÇMİŞ ARAMA PENCERE ===================== -->
     <div id="historySearchModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal entry-modal-card history-search-modal-card"
@@ -1903,8 +1834,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 16. ÖZET TARİH SÜZGEÇ PENCERE ===================== -->
     <div id="summaryDateFilterModal" class="modal-backdrop" hidden>
       <section
         class="modal-card entry-modal-card summary-date-filter-modal-card"
@@ -1956,8 +1885,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 17. SON İŞLEMLER PENCERE ===================== -->
     <div id="recentTransactionsModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal recent-transactions-modal"
@@ -1983,8 +1910,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 18. ÖZET KATEGORİ AYRINTI PENCERE ===================== -->
     <div id="summaryCategoryDetailModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal summary-category-detail-modal"
@@ -2019,8 +1944,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 19. VARLIK DÜZENLEME PENCERE ===================== -->
     <div id="assetEditModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal entry-modal-card asset-entry-modal-card"
@@ -2142,8 +2065,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 20. KATEGORİ EKLEME PENCERE ===================== -->
     <div id="categoryAddModal" class="modal-backdrop" hidden>
       <section
         class="modal-card"
@@ -2193,8 +2114,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 21. KATEGORİ YÖNETİM PENCERE ===================== -->
     <div id="categoryManageModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal"
@@ -2232,8 +2151,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 22. BES PENCERE ===================== -->
     <div id="besModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal"
@@ -2260,8 +2177,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 23. BORÇ PENCERE ===================== -->
     <div id="debtModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal debt-modal-card"
@@ -2352,8 +2267,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 24. BORÇ ÖDEME PENCERE ===================== -->
     <div id="debtPaymentModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal debt-payment-modal-card"
@@ -2425,8 +2338,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 25. İŞLEM DÜZENLEME PENCERE ===================== -->
     <div id="transactionEditModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal"
@@ -2576,8 +2487,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 26. ÖDEME HESAP PENCERE ===================== -->
     <div id="paymentAccountModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal"
@@ -2744,8 +2653,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 27. ONAY ÖDEME HESAP SİLME PENCERE ===================== -->
     <div id="confirmPaymentAccountDeleteModal" class="modal-backdrop" hidden>
       <section
         class="modal-card confirm-modal"
@@ -2783,8 +2690,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 28. ÖDEME HESAP KAYITLAR PENCERE ===================== -->
     <div id="paymentAccountRecordsModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal payment-account-records-modal"
@@ -2829,8 +2734,6 @@
       </section>
     </div>
 
-
-    <!-- ===================== 29. ÖDEME HESAP ÖDEME PENCERE ===================== -->
     <div id="paymentAccountPayModal" class="modal-backdrop" hidden>
       <section
         class="modal-card wide-modal"
@@ -2902,7 +2805,7 @@
 
     <script src="assets/js/02-ui-preferences-reminders.js?v=491"></script>
 
-    <script src="assets/js/03-init-entry-forms.js?v=503"></script>
+    <script src="assets/js/03-init-entry-forms.js?v=506"></script>
 
     <script src="assets/js/04-storage-home-render.js?v=471"></script>
 
@@ -2928,7 +2831,7 @@
     <script src="assets/js/11-state-startup.js?v=448"></script>
     <script src="assets/js/13-interaction-feedback.js?v=448"></script>
     <script src="assets/js/21-status-bar-settings.js?v=491"></script>
-    <script src="assets/js/23-mobile-viewport.js?v=493"></script>
+    <script src="assets/js/23-mobile-viewport.js?v=504"></script>
     <script src="assets/js/16-assistant-microphone.js?v=495"></script>
     <script src="assets/js/22-luna-tools.js?v=495"></script>
     <script src="assets/js/24-report-center.js?v=502"></script>

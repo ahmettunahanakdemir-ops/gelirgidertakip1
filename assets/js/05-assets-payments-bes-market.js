@@ -1,32 +1,4 @@
-// ============================================================================
-//  Akış Bütçe — Varlıklar ödemeler BES market
-// ----------------------------------------------------------------------------
-//  Bu dosya varlıklar ödemeler bes market ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: renderAssets, renderPaymentAccounts,
-//  closePaymentAccountOverflowMenu, createPaymentAccountOverflowButton,
-//  createActionOverflowButton, createPaymentCardDetail,
-//  getPaymentAccountCardNumberPlaceholder, getPaymentAccountCardNote ve 102
-//  tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Fonksiyonlar
-//    2. Ayarlar, sabitler ve durum
-//    3. Fonksiyonlar (devam)
-//    4. Başlangıç ve olay bağlantıları
-//    5. Fonksiyonlar (devam)
-// ============================================================================
-
-// ============================================================================
-//  1) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  renderAssets()
-//  Varlıklar görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderAssets() {
-
   if (!assetList) {
     return;
   }
@@ -100,15 +72,8 @@ function renderAssets() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderPaymentAccounts()
-//  Ödeme hesaplar görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderPaymentAccounts() {
-
   closePaymentAccountOverflowMenu();
-
   if (!paymentAccountList) {
     return;
   }
@@ -188,15 +153,12 @@ function renderPaymentAccounts() {
     brandBlock.setAttribute('role', 'button');
     brandBlock.setAttribute('tabindex', '0');
     brandBlock.setAttribute('aria-label', `${item.name || 'Kart / hesap'} kayıtlarını aç`);
-
     card.addEventListener('click', event => {
       if (window.innerWidth > 980) return;
       if (!event.target.closest('button')) openPaymentAccountRecordsModal(item);
     });
-
     brandBlock.addEventListener('keydown', event => {
       if (window.innerWidth > 980) return;
-
       if (['Enter', ' '].includes(event.key)) {
         event.preventDefault();
         openPaymentAccountRecordsModal(item);
@@ -319,25 +281,9 @@ function renderPaymentAccounts() {
   });
 }
 
-
-
-// ============================================================================
-//  2) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
 let paymentAccountOverflowMenu = null;
 let paymentAccountOverflowTrigger = null;
 
-
-
-// ============================================================================
-//  3) FONKSİYONLAR (DEVAM)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  closePaymentAccountOverflowMenu({ restoreFocus = false } = {})
-//  Ödeme hesap taşma menü bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closePaymentAccountOverflowMenu({ restoreFocus = false } = {}) {
   paymentAccountOverflowMenu?.remove();
   paymentAccountOverflowMenu = null;
@@ -346,11 +292,6 @@ function closePaymentAccountOverflowMenu({ restoreFocus = false } = {}) {
   paymentAccountOverflowTrigger = null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createPaymentAccountOverflowButton(account)
-//  Ödeme hesap taşma düğme nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createPaymentAccountOverflowButton(account) {
   return createActionOverflowButton(
     `${account.name || 'Kart / hesap'} seçenekleri`,
@@ -363,13 +304,7 @@ function createPaymentAccountOverflowButton(account) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  createActionOverflowButton(label, commands, className)
-//  Eylem taşma düğme nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createActionOverflowButton(label, commands, className) {
-
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = className;
@@ -377,24 +312,19 @@ function createActionOverflowButton(label, commands, className) {
   trigger.setAttribute('aria-haspopup', 'menu');
   trigger.setAttribute('aria-expanded', 'false');
   trigger.title = 'Seçenekler';
-
   if (window.lucide?.Ellipsis) trigger.append(window.lucide.createElement(window.lucide.Ellipsis));
   else trigger.textContent = '...';
-
   trigger.addEventListener('click', event => {
     event.stopPropagation();
-
     if (paymentAccountOverflowTrigger === trigger) {
       closePaymentAccountOverflowMenu();
       return;
     }
-
     closePaymentAccountOverflowMenu();
     const menu = document.createElement('div');
     menu.className = 'payment-card-overflow-menu';
     menu.setAttribute('role', 'menu');
     menu.setAttribute('aria-label', trigger.getAttribute('aria-label'));
-
     commands.forEach(([label, icon, action, disabled = false]) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -405,15 +335,12 @@ function createActionOverflowButton(label, commands, className) {
       const text = document.createElement('span');
       text.textContent = label;
       button.append(text);
-
       button.addEventListener('click', () => {
         closePaymentAccountOverflowMenu();
         action();
       });
-
       menu.append(button);
     });
-
     const menuHost = trigger.closest('.modal-backdrop') || document.body;
     menuHost.append(menu);
     paymentAccountOverflowMenu = menu;
@@ -425,24 +352,15 @@ function createActionOverflowButton(label, commands, className) {
     menu.style.top = `${Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - size.height - 8))}px`;
     menu.querySelector('button')?.focus({ preventScroll: true });
   });
-
   return trigger;
 }
-
-
-
-// ============================================================================
-//  4) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-// ============================================================================
 
 document.addEventListener('click', event => {
   if (paymentAccountOverflowMenu && !paymentAccountOverflowMenu.contains(event.target))
     closePaymentAccountOverflowMenu();
 });
-
 document.addEventListener('keydown', event => {
   if (!paymentAccountOverflowMenu) return;
-
   if (event.key === 'Escape') {
     event.preventDefault();
     closePaymentAccountOverflowMenu({ restoreFocus: true });
@@ -459,9 +377,7 @@ document.addEventListener('keydown', event => {
     items[next]?.focus();
   }
 });
-
 window.addEventListener('resize', () => closePaymentAccountOverflowMenu());
-
 document.addEventListener(
   'scroll',
   event => {
@@ -470,18 +386,7 @@ document.addEventListener(
   { passive: true, capture: true }
 );
 
-
-
-// ============================================================================
-//  5) FONKSİYONLAR (DEVAM)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  createPaymentCardDetail(label, value)
-//  Ödeme kart ayrıntı nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createPaymentCardDetail(label, value) {
-
   const wrapper = document.createElement('div');
 
   const strong = document.createElement('strong');
@@ -493,7 +398,6 @@ function createPaymentCardDetail(label, value) {
 
   if (labelLines.length > 1) {
     wrapper.classList.add('stacked-label');
-
     labelLines.forEach(line => {
       const small = document.createElement('span');
       small.textContent = line;
@@ -507,15 +411,9 @@ function createPaymentCardDetail(label, value) {
 
   strong.textContent = value;
   wrapper.append(strong);
-
   return wrapper;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentAccountCardNumberPlaceholder(type)
-//  Ödeme hesap kart sayı yer tutucu değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentAccountCardNumberPlaceholder(type) {
   if (type === 'cash') {
     return 'NAKİT  CÜZDAN';
@@ -528,11 +426,6 @@ function getPaymentAccountCardNumberPlaceholder(type) {
   return '••••  ••••  ••••  ----';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentAccountCardNote(item)
-//  Ödeme hesap kart not değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentAccountCardNote(item) {
   if (item.type === 'credit_card') {
     const available = Math.max(0, Number(item.limit || 0) - Number(item.debt || 0));
@@ -554,13 +447,7 @@ function getPaymentAccountCardNote(item) {
   return item.note || '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  updatePaymentAccountSelects()
-//  Ödeme hesap seçimler bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updatePaymentAccountSelects() {
-
   if (paymentAccountSelect) {
     if (typeInput?.value === 'transfer') {
       updateAnyPaymentAccountSelect(paymentAccountSelect, paymentAccountSelect.value, {
@@ -596,13 +483,7 @@ function updatePaymentAccountSelects() {
   refreshBulkEntryRows();
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateAnyPaymentAccountSelect(selectElement, selectedValue = '', options = {})
-//  Herhangi ödeme hesap seçim bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateAnyPaymentAccountSelect(selectElement, selectedValue = '', options = {}) {
-
   if (!selectElement) {
     return;
   }
@@ -635,11 +516,6 @@ function updateAnyPaymentAccountSelect(selectElement, selectedValue = '', option
     : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateTransactionTransferAccountSelect(selectedValue = '')
-//  İşlem transfer hesap seçim bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateTransactionTransferAccountSelect(selectedValue = '') {
   if (!transactionTransferAccountInput) {
     return;
@@ -655,11 +531,6 @@ function updateTransactionTransferAccountSelect(selectedValue = '') {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateEntryTransferAccountSelect(selectedValue = '')
-//  Kayıt transfer hesap seçim bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateEntryTransferAccountSelect(selectedValue = '') {
   if (!transferAccountSelect) {
     return;
@@ -675,13 +546,7 @@ function updateEntryTransferAccountSelect(selectedValue = '') {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncEntryTransferVisibility()
-//  Kayıt transfer görünürlük verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncEntryTransferVisibility() {
-
   const isTransfer = typeInput?.value === 'transfer';
 
   if (transferAccountLabel) {
@@ -717,13 +582,7 @@ function syncEntryTransferVisibility() {
   updateEntryTransferAccountSelect();
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncTransactionTransferVisibility()
-//  İşlem transfer görünürlük verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncTransactionTransferVisibility() {
-
   const isTransfer = transactionTypeInput?.value === 'transfer';
 
   if (transactionTransferAccountLabel) {
@@ -762,13 +621,7 @@ function syncTransactionTransferVisibility() {
   updateTransactionTransferAccountSelect();
 }
 
-
-// ----------------------------------------------------------------------------
-//  updatePaymentAccountSelect(selectElement, method = 'cash', selectedValue = '')
-//  Ödeme hesap seçim bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updatePaymentAccountSelect(selectElement, method = 'cash', selectedValue = '') {
-
   if (!selectElement) {
     return;
   }
@@ -796,7 +649,6 @@ function updatePaymentAccountSelect(selectElement, method = 'cash', selectedValu
 
   if (currentValue && !availableAccounts.some(item => item.id === currentValue)) {
     const existing = paymentAccounts.find(item => item.id === currentValue);
-
     if (existing) {
       const option = document.createElement('option');
       option.value = existing.id;
@@ -812,11 +664,6 @@ function updatePaymentAccountSelect(selectElement, method = 'cash', selectedValu
     : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncBankImportAccountSelects(selectedValue)
-//  Banka içe aktarım hesap seçimler verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncBankImportAccountSelects(selectedValue) {
   const hasExplicitValue = arguments.length > 0;
 
@@ -828,7 +675,6 @@ function syncBankImportAccountSelects(selectedValue) {
 
   updateBankImportAccountSelect(bankImportAccountSelect, currentValue);
   updateBankImportAccountSelect(bankImportPreviewAccount, currentValue);
-
   if (hasExplicitValue && !currentValue) {
     syncBankImportTransferAccountSelects('');
   } else {
@@ -836,11 +682,6 @@ function syncBankImportAccountSelects(selectedValue) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateBankImportAccountSelect(selectElement, selectedValue)
-//  Banka içe aktarım hesap seçim bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateBankImportAccountSelect(selectElement, selectedValue) {
   if (!selectElement) {
     return;
@@ -866,11 +707,6 @@ function updateBankImportAccountSelect(selectElement, selectedValue) {
   selectElement.value = paymentAccounts.some(item => item.id === currentValue) ? currentValue : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncBankImportTransferAccountSelects(selectedValue)
-//  Banka içe aktarım transfer hesap seçimler verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncBankImportTransferAccountSelects(selectedValue) {
   const hasExplicitValue = arguments.length > 0;
 
@@ -896,13 +732,7 @@ function syncBankImportTransferAccountSelects(selectedValue) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateBankImportTransferAccountSelect(selectElement, selectedValue, sourceAccountId = '')
-//  Banka içe aktarım transfer hesap seçim bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateBankImportTransferAccountSelect(selectElement, selectedValue, sourceAccountId = '') {
-
   if (!selectElement) {
     return;
   }
@@ -931,40 +761,23 @@ function updateBankImportTransferAccountSelect(selectElement, selectedValue, sou
   selectElement.value = eligibleAccounts.some(item => item.id === currentValue) ? currentValue : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankImportSelectedAccount()
-//  Banka içe aktarım seçili hesap değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankImportSelectedAccount() {
   const accountId = String(bankImportAccountSelect?.value || bankImportPreviewAccount?.value || '');
   return accountId ? paymentAccounts.find(item => item.id === accountId) || null : null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankImportSelectedTransferAccount()
-//  Banka içe aktarım seçili transfer hesap değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankImportSelectedTransferAccount() {
   const accountId = String(
     bankImportTransferAccountSelect?.value || bankImportPreviewTransferAccount?.value || ''
   );
 
   const sourceId = String(bankImportAccountSelect?.value || bankImportPreviewAccount?.value || '');
-
   if (!accountId || accountId === sourceId) {
     return null;
   }
-
   return paymentAccounts.find(item => item.id === accountId) || null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentMethodForImportAccount(account)
-//  İçe aktarım hesap için ödeme yöntem değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentMethodForImportAccount(account) {
   if (!account) {
     return 'bank_account';
@@ -981,11 +794,6 @@ function getPaymentMethodForImportAccount(account) {
   return 'bank_account';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentSelectPlaceholder(method, accountCount)
-//  Ödeme seçim yer tutucu değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentSelectPlaceholder(method, accountCount) {
   if (accountCount) {
     return method === 'credit_card' ? 'Kredi kartı seç' : 'Kart / hesap seç';
@@ -1006,31 +814,18 @@ function getPaymentSelectPlaceholder(method, accountCount) {
   return 'Tanımlı kart / hesap yok';
 }
 
-
-// ----------------------------------------------------------------------------
-//  shiftIsoDate(dateValue, dayOffset)
-//  Kaydırma ISO tarih işlemini yapar.
-// ----------------------------------------------------------------------------
 function shiftIsoDate(dateValue, dayOffset) {
   const date = parseIsoDate(dateValue);
-
   if (!date) {
     return getTurkeyTodayISO();
   }
 
   date.setDate(date.getDate() + Number(dayOffset || 0));
-
   return toDateInputValue(date);
 }
 
-
-// ----------------------------------------------------------------------------
-//  createCreditCardDebtAdjustment(account, signedDebtAmount, date, label, now)
-//  Kredi kart borç adjustment nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createCreditCardDebtAdjustment(account, signedDebtAmount, date, label, now) {
   const amount = roundMoney(Math.abs(Number(signedDebtAmount || 0)));
-
   if (!amount) {
     return null;
   }
@@ -1053,11 +848,6 @@ function createCreditCardDebtAdjustment(account, signedDebtAmount, date, label, 
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildCreditCardDebtAdjustments(account, requestedTotalDebt, requestedStatementDebt, tota…)
-//  Kredi kart borç adjustments yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildCreditCardDebtAdjustments(
   account,
   requestedTotalDebt,
@@ -1065,7 +855,6 @@ function buildCreditCardDebtAdjustments(
   totals,
   now
 ) {
-
   const targetTotalDebt = Math.max(0, roundMoney(Number(requestedTotalDebt || 0)));
 
   const targetStatementDebt = clampCreditCardStatementDebt(targetTotalDebt, requestedStatementDebt);
@@ -1104,13 +893,7 @@ function buildCreditCardDebtAdjustments(
   ].filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  addPaymentAccount(event)
-//  Ödeme hesap ekler.
-// ----------------------------------------------------------------------------
 function addPaymentAccount(event) {
-
   event.preventDefault();
 
   const formData = new FormData(paymentAccountForm);
@@ -1145,13 +928,10 @@ function addPaymentAccount(event) {
 
   if (!name) {
     const statusTarget = paymentAccountModalStatus || paymentAccountStatus;
-
     if (statusTarget) {
       statusTarget.textContent = 'Kart veya hesap adı boş olamaz.';
     }
-
     paymentAccountName.focus();
-
     return;
   }
 
@@ -1239,7 +1019,6 @@ function addPaymentAccount(event) {
 
   if (debtAdjustments.length) {
     transactions = [...debtAdjustments, ...transactions].sort(compareTransactionsNewestFirst);
-
     persistTransactions({ cloudUpserts: debtAdjustments }).catch(error => {
       if (paymentAccountStatus) {
         paymentAccountStatus.textContent = `Kart borcu düzeltme kayıtları Firebase'e yazılamadı: ${error.message}`;
@@ -1250,7 +1029,6 @@ function addPaymentAccount(event) {
   if (type === 'credit_card') {
     refreshAllPaymentAccountsFromRecords({ silent: true, syncCloud: false });
   }
-
   persistPaymentAccounts();
   closePaymentAccountModal({ keepStatus: true });
   paymentAccountStatus.textContent = wasEditing
@@ -1259,13 +1037,7 @@ function addPaymentAccount(event) {
   render();
 }
 
-
-// ----------------------------------------------------------------------------
-//  openPaymentAccountModal(item = null)
-//  Ödeme hesap pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openPaymentAccountModal(item = null) {
-
   if (!paymentAccountModal || !paymentAccountForm) {
     return;
   }
@@ -1275,14 +1047,12 @@ function openPaymentAccountModal(item = null) {
   paymentAccountType.value = item?.type || 'cash';
   paymentAccountName.value = item?.name || '';
   paymentAccountBank.value = item?.bank || '';
-
   if (paymentAccountColor) {
     paymentAccountColor.value = normalizePaymentCardColor(
       item?.color,
       item?.type || paymentAccountType.value
     );
   }
-
   paymentAccountLast4.value = item?.last4 || '';
   paymentAccountExpiry.value = item?.expiry || '';
   paymentAccountStatementDay.value = item?.statementDay || '';
@@ -1293,14 +1063,12 @@ function openPaymentAccountModal(item = null) {
       ? item.debt || ''
       : item.balance || ''
     : '';
-
   if (paymentAccountCurrentStatementDebt) {
     paymentAccountCurrentStatementDebt.value =
       item?.type === 'credit_card' && Number(item.currentStatementDebt || 0) > 0
         ? Number(item.currentStatementDebt)
         : '';
   }
-
   paymentAccountNote.value = item?.note || '';
 
   if (paymentAccountModalTitle) {
@@ -1332,11 +1100,6 @@ function openPaymentAccountModal(item = null) {
   setTimeout(() => paymentAccountName.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closePaymentAccountModal(options = {})
-//  Ödeme hesap pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closePaymentAccountModal(options = {}) {
   editingPaymentAccountId = '';
 
@@ -1355,11 +1118,6 @@ function closePaymentAccountModal(options = {}) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  resetPaymentAccountForm()
-//  Ödeme hesap form durumunu sıfırlar.
-// ----------------------------------------------------------------------------
 function resetPaymentAccountForm() {
   editingPaymentAccountId = '';
   paymentAccountForm?.reset();
@@ -1384,11 +1142,6 @@ function resetPaymentAccountForm() {
   updatePaymentAccountFormVisibility();
 }
 
-
-// ----------------------------------------------------------------------------
-//  openPaymentAccountDeleteModal(item)
-//  Ödeme hesap silme pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openPaymentAccountDeleteModal(item) {
   if (!confirmPaymentAccountDeleteModal || !item) {
     return;
@@ -1413,11 +1166,6 @@ function openPaymentAccountDeleteModal(item) {
   setTimeout(() => cancelDeletePaymentAccountButton?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closePaymentAccountDeleteModal()
-//  Ödeme hesap silme pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closePaymentAccountDeleteModal() {
   deletingPaymentAccountId = '';
 
@@ -1430,27 +1178,19 @@ function closePaymentAccountDeleteModal() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  deletePaymentAccountAfterConfirmation()
-//  Ödeme hesap sonrası onay kaydını siler.
-// ----------------------------------------------------------------------------
 function deletePaymentAccountAfterConfirmation() {
-
   const item = paymentAccounts.find(account => account.id === deletingPaymentAccountId);
 
   if (!item) {
     if (confirmPaymentAccountDeleteStatus) {
       confirmPaymentAccountDeleteStatus.textContent = 'Silinecek kart / hesap bulunamadı.';
     }
-
     return;
   }
 
   paymentAccounts = paymentAccounts.filter(account => account.id !== item.id);
 
   const updatedTransactions = [];
-
   transactions = transactions.map(transaction =>
     transaction.paymentAccountId === item.id || transaction.transferAccountId === item.id
       ? (() => {
@@ -1467,7 +1207,6 @@ function deletePaymentAccountAfterConfirmation() {
         })()
       : transaction
   );
-
   persistPaymentAccounts();
   persistTransactions({ cloudUpserts: updatedTransactions });
   closePaymentAccountDeleteModal();
@@ -1475,18 +1214,12 @@ function deletePaymentAccountAfterConfirmation() {
   render();
 }
 
-
-// ----------------------------------------------------------------------------
-//  updatePaymentAccountFormVisibility()
-//  Ödeme hesap form görünürlük bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updatePaymentAccountFormVisibility() {
   if (!paymentAccountForm || !paymentAccountType) {
     return;
   }
 
   const isCreditCard = paymentAccountType.value === 'credit_card';
-
   paymentAccountForm.querySelectorAll('.credit-only').forEach(element => {
     element.hidden = !isCreditCard;
   });
@@ -1506,11 +1239,6 @@ function updatePaymentAccountFormVisibility() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentAccountRelatedTransactions(accountId, sourceTransactions = transactions)
-//  Ödeme hesap related işlemler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentAccountRelatedTransactions(accountId, sourceTransactions = transactions) {
   const normalizedAccountId = String(accountId || '');
 
@@ -1527,11 +1255,6 @@ function getPaymentAccountRelatedTransactions(accountId, sourceTransactions = tr
     .sort(compareTransactionsNewestFirst);
 }
 
-
-// ----------------------------------------------------------------------------
-//  markPaymentAccountRecordsFilterInteraction(active, delay = 0)
-//  Ödeme hesap kayıtlar süzgeç etkileşim işaretlemesini yapar.
-// ----------------------------------------------------------------------------
 function markPaymentAccountRecordsFilterInteraction(active, delay = 0) {
   if (paymentAccountRecordsInteractionTimer) {
     clearTimeout(paymentAccountRecordsInteractionTimer);
@@ -1548,20 +1271,13 @@ function markPaymentAccountRecordsFilterInteraction(active, delay = 0) {
       isPaymentAccountRecordsFilterInteracting = false;
       paymentAccountRecordsInteractionTimer = null;
     }, delay);
-
     return;
   }
 
   isPaymentAccountRecordsFilterInteracting = false;
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderPaymentAccountRecordsModalContent(account, options = {})
-//  Ödeme hesap kayıtlar pencere içerik görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderPaymentAccountRecordsModalContent(account, options = {}) {
-
   if (!account) {
     return;
   }
@@ -1575,7 +1291,6 @@ function renderPaymentAccountRecordsModalContent(account, options = {}) {
   const periodOptions = buildPaymentAccountRecordsPeriodOptions(account, relatedTransactions);
 
   const defaultPeriod = periodOptions[0]?.value || 'all';
-
   viewingPaymentAccountRecordsPeriod = periodOptions.some(
     item => item.value === viewingPaymentAccountRecordsPeriod
   )
@@ -1598,7 +1313,6 @@ function renderPaymentAccountRecordsModalContent(account, options = {}) {
     const existingValue =
       viewingPaymentAccountRecordsPeriod || paymentAccountRecordsPeriodFilter.value;
     paymentAccountRecordsPeriodFilter.innerHTML = '';
-
     periodOptions.forEach(item => {
       const option = document.createElement('option');
       option.value = item.value;
@@ -1706,13 +1420,7 @@ function renderPaymentAccountRecordsModalContent(account, options = {}) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openPaymentAccountRecordsModal(account, options = {})
-//  Ödeme hesap kayıtlar pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openPaymentAccountRecordsModal(account, options = {}) {
-
   if (!paymentAccountRecordsModal || !account) {
     return;
   }
@@ -1732,7 +1440,6 @@ function openPaymentAccountRecordsModal(account, options = {}) {
     !options.preservePeriod || accountChanged
       ? defaultPeriod
       : viewingPaymentAccountRecordsPeriod || defaultPeriod;
-
   viewingPaymentAccountRecordsPeriod = periodOptions.some(item => item.value === currentPeriod)
     ? currentPeriod
     : defaultPeriod;
@@ -1741,13 +1448,7 @@ function openPaymentAccountRecordsModal(account, options = {}) {
   paymentAccountRecordsModal.hidden = false;
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildPaymentAccountRecordsPeriodOptions(account, relatedTransactions = [])
-//  Ödeme hesap kayıtlar dönem seçenekler yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildPaymentAccountRecordsPeriodOptions(account, relatedTransactions = []) {
-
   if (account.type === 'credit_card') {
     const activePeriod = getCreditCardStatementPeriod(account);
 
@@ -1767,7 +1468,6 @@ function buildPaymentAccountRecordsPeriodOptions(account, relatedTransactions = 
       const period = getCreditCardStatementPeriod(account, transaction.date);
 
       const value = period.key === 'all' ? 'all' : `statement:${period.key}`;
-
       if (value !== 'all' && !periodMap.has(value)) {
         periodMap.set(value, {
           value,
@@ -1782,17 +1482,14 @@ function buildPaymentAccountRecordsPeriodOptions(account, relatedTransactions = 
     const options = Array.from(periodMap.values()).sort(
       (first, second) => second.time - first.time
     );
-
     return [{ value: 'all', label: 'Tüm dönemler' }, ...options];
   }
 
   const currentMonth = getTurkeyTodayISO().slice(0, 7);
 
   const months = new Set([currentMonth]);
-
   relatedTransactions.forEach(transaction => {
     const month = String(transaction.date || '').slice(0, 7);
-
     if (/^\d{4}-\d{2}$/.test(month)) {
       months.add(month);
     }
@@ -1809,11 +1506,6 @@ function buildPaymentAccountRecordsPeriodOptions(account, relatedTransactions = 
   return [{ value: 'all', label: 'Tüm zamanlar' }, ...monthOptions];
 }
 
-
-// ----------------------------------------------------------------------------
-//  filterPaymentAccountRecordsByPeriod(account, relatedTransactions = [], periodValue = 'all')
-//  Dönem ölçütüne göre ödeme hesap kayıtlar listesini süzer.
-// ----------------------------------------------------------------------------
 function filterPaymentAccountRecordsByPeriod(
   account,
   relatedTransactions = [],
@@ -1844,14 +1536,8 @@ function filterPaymentAccountRecordsByPeriod(
   return relatedTransactions;
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatMonthLabel(monthKey = '')
-//  Ay etiket değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatMonthLabel(monthKey = '') {
   const date = new Date(`${monthKey}-01T00:00:00`);
-
   if (Number.isNaN(date.getTime())) {
     return 'Seçili ay';
   }
@@ -1859,11 +1545,6 @@ function formatMonthLabel(monthKey = '') {
   return new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric' }).format(date);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closePaymentAccountRecordsModal()
-//  Ödeme hesap kayıtlar pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closePaymentAccountRecordsModal() {
   viewingPaymentAccountRecordsId = '';
   viewingPaymentAccountRecordsPeriod = '';
@@ -1887,11 +1568,6 @@ function closePaymentAccountRecordsModal() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentAccountRecordTotals(accountId, sourceTransactions = transactions)
-//  Ödeme hesap kayıt toplamlar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentAccountRecordTotals(accountId, sourceTransactions = transactions) {
   const relatedEffects = sourceTransactions
     .map(transaction => ({
@@ -1916,11 +1592,6 @@ function getPaymentAccountRecordTotals(accountId, sourceTransactions = transacti
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatPaymentAccountRecordEffectText(transaction, accountId, effect)
-//  Ödeme hesap kayıt efekt metin değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatPaymentAccountRecordEffectText(transaction, accountId, effect) {
   const signedEffect = Number(effect || 0);
 
@@ -1947,22 +1618,11 @@ function formatPaymentAccountRecordEffectText(transaction, accountId, effect) {
   return `${sign} ${amountText} · ${directionText}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentAccountOpeningBalanceForRefresh(account)
-//  Refresh için ödeme hesap opening bakiye değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentAccountOpeningBalanceForRefresh(account) {
   return hasStoredMoneyValue(account?.openingBalance) ? Number(account.openingBalance) : 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionPaymentAccountEffect(transaction, accountId)
-//  İşlem ödeme hesap efekt değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionPaymentAccountEffect(transaction, accountId) {
-
   const targetId = String(accountId || '');
 
   const primaryId = String(transaction?.paymentAccountId || '');
@@ -1978,7 +1638,6 @@ function getTransactionPaymentAccountEffect(transaction, accountId) {
   }
 
   let effect = 0;
-
   if (transaction.type === 'transfer') {
     if (primaryId === targetId) {
       effect -= amount + transferFee;
@@ -2002,13 +1661,7 @@ function getTransactionPaymentAccountEffect(transaction, accountId) {
   return roundMoney(effect);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCreditCardStatementPeriod(account, referenceDate = getTurkeyTodayISO())
-//  Kredi kart ekstre dönem değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCreditCardStatementPeriod(account, referenceDate = getTurkeyTodayISO()) {
-
   const statementDay = Number(account?.statementDay || 0);
 
   const ref = new Date(`${referenceDate || getTurkeyTodayISO()}T00:00:00`);
@@ -2038,20 +1691,10 @@ function getCreditCardStatementPeriod(account, referenceDate = getTurkeyTodayISO
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  clampMonthDay(year, monthIndex, day)
-//  Ay gün değerini sınırlar.
-// ----------------------------------------------------------------------------
 function clampMonthDay(year, monthIndex, day) {
   return Math.min(Math.max(1, Number(day || 1)), new Date(year, monthIndex + 1, 0).getDate());
 }
 
-
-// ----------------------------------------------------------------------------
-//  toDateInputValue(date)
-//  Tarih giriş alanı değer biçimine çevirir.
-// ----------------------------------------------------------------------------
 function toDateInputValue(date) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
     return '';
@@ -2062,15 +1705,9 @@ function toDateInputValue(date) {
   const month = String(date.getMonth() + 1).padStart(2, '0');
 
   const day = String(date.getDate()).padStart(2, '0');
-
   return `${year}-${month}-${day}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getActiveCreditCardStatementDebt(account, sourceTransactions = transactions)
-//  Etkin kredi kart ekstre borç değerini döndürür.
-// ----------------------------------------------------------------------------
 function getActiveCreditCardStatementDebt(account, sourceTransactions = transactions) {
   if (!account || account.type !== 'credit_card') {
     return 0;
@@ -2080,13 +1717,7 @@ function getActiveCreditCardStatementDebt(account, sourceTransactions = transact
   return clampCreditCardStatementDebt(totals.totalDebt, totals.currentStatementDebt);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCreditCardRecordTotals(account, sourceTransactions = transactions)
-//  Kredi kart kayıt toplamlar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCreditCardRecordTotals(account, sourceTransactions = transactions) {
-
   const period = getCreditCardStatementPeriod(account);
 
   const accountId = String(account.id || '');
@@ -2188,11 +1819,6 @@ function getCreditCardRecordTotals(account, sourceTransactions = transactions) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCreditCardPaymentRecordAmount(transaction, accountId)
-//  Kredi kart ödeme kayıt tutar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCreditCardPaymentRecordAmount(transaction, accountId) {
   const targetId = String(accountId || '');
 
@@ -2216,11 +1842,6 @@ function getCreditCardPaymentRecordAmount(transaction, accountId) {
   return roundMoney(amount);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCreditCardStatementDebtEffect(transaction, accountId)
-//  Kredi kart ekstre borç efekt değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCreditCardStatementDebtEffect(transaction, accountId) {
   if (getCreditCardPaymentRecordAmount(transaction, accountId) > 0) {
     return 0;
@@ -2229,11 +1850,6 @@ function getCreditCardStatementDebtEffect(transaction, accountId) {
   return getCreditCardTransactionDebtEffect(transaction, accountId);
 }
 
-
-// ----------------------------------------------------------------------------
-//  clampCreditCardStatementDebt(totalDebt, currentStatementDebt)
-//  Kredi kart ekstre borç değerini sınırlar.
-// ----------------------------------------------------------------------------
 function clampCreditCardStatementDebt(totalDebt, currentStatementDebt) {
   const normalizedTotalDebt = Math.max(0, roundMoney(Number(totalDebt || 0)));
 
@@ -2241,13 +1857,7 @@ function clampCreditCardStatementDebt(totalDebt, currentStatementDebt) {
   return Math.min(normalizedStatementDebt, normalizedTotalDebt);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCreditCardTransactionDebtEffect(transaction, accountId)
-//  Kredi kart işlem borç efekt değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCreditCardTransactionDebtEffect(transaction, accountId) {
-
   const targetId = String(accountId || '');
 
   const primaryId = String(transaction?.paymentAccountId || '');
@@ -2277,12 +1887,6 @@ function getCreditCardTransactionDebtEffect(transaction, accountId) {
   return 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  isTransactionInStatementPeriod(transaction, period)
-//  Ekstre dönem içindeki işlem olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isTransactionInStatementPeriod(transaction, period) {
   const transactionDate = String(transaction?.date || '');
   return Boolean(
@@ -2292,22 +1896,11 @@ function isTransactionInStatementPeriod(transaction, period) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasStoredMoneyValue(value)
-//  Saklanmış para değer var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasStoredMoneyValue(value) {
   return value !== undefined && value !== null && value !== '' && Number.isFinite(Number(value));
 }
 
-
-// ----------------------------------------------------------------------------
-//  refreshPaymentAccountFromRecords(accountId)
-//  Kayıtlar kaynağından ödeme hesap görünümünü yeniler.
-// ----------------------------------------------------------------------------
 function refreshPaymentAccountFromRecords(accountId) {
-
   const account = paymentAccounts.find(item => String(item.id || '') === String(accountId || ''));
 
   if (!account) {
@@ -2379,13 +1972,7 @@ function refreshPaymentAccountFromRecords(accountId) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildRefreshedPaymentAccountFromRecords(item, now = getTurkeyNowDateTime())
-//  Kayıtlar kaynağından refreshed ödeme hesap yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildRefreshedPaymentAccountFromRecords(item, now = getTurkeyNowDateTime()) {
-
   if (!item?.id) {
     return item;
   }
@@ -2457,13 +2044,7 @@ function buildRefreshedPaymentAccountFromRecords(item, now = getTurkeyNowDateTim
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  refreshAllPaymentAccountsFromRecords(options = {})
-//  Kayıtlar kaynağından tüm ödeme hesaplar görünümünü yeniler.
-// ----------------------------------------------------------------------------
 function refreshAllPaymentAccountsFromRecords(options = {}) {
-
   const { silent = true, syncCloud = true } = options;
 
   if (!Array.isArray(paymentAccounts) || !paymentAccounts.length) {
@@ -2473,14 +2054,11 @@ function refreshAllPaymentAccountsFromRecords(options = {}) {
   const now = getTurkeyNowDateTime();
 
   let changed = false;
-
   paymentAccounts = paymentAccounts.map(item => {
     const refreshed = buildRefreshedPaymentAccountFromRecords(item, now);
-
     if (refreshed !== item) {
       changed = true;
     }
-
     return refreshed;
   });
 
@@ -2500,7 +2078,6 @@ function refreshAllPaymentAccountsFromRecords(options = {}) {
     !isPaymentAccountRecordsFilterInteracting
   ) {
     const account = paymentAccounts.find(item => item.id === viewingPaymentAccountRecordsId);
-
     if (account) {
       renderPaymentAccountRecordsModalContent(account, { rebuildFilter: true });
     }
@@ -2509,11 +2086,6 @@ function refreshAllPaymentAccountsFromRecords(options = {}) {
   return changed;
 }
 
-
-// ----------------------------------------------------------------------------
-//  openPaymentAccountPayModal(account)
-//  Ödeme hesap ödeme pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openPaymentAccountPayModal(account) {
   payingPaymentAccountId = account.id;
   paymentAccountPayTitle.textContent = `${formatPaymentAccountName(account)} borcunu öde`;
@@ -2526,11 +2098,6 @@ function openPaymentAccountPayModal(account) {
   setTimeout(() => paymentAccountPayAmount.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closePaymentAccountPayModal()
-//  Ödeme hesap ödeme pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closePaymentAccountPayModal() {
   payingPaymentAccountId = '';
   paymentAccountPayForm?.reset();
@@ -2541,11 +2108,6 @@ function closePaymentAccountPayModal() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  fillPaymentSourceSelect(selectElement)
-//  Ödeme kaynak seçim doldurur.
-// ----------------------------------------------------------------------------
 function fillPaymentSourceSelect(selectElement) {
   if (!selectElement) {
     return;
@@ -2573,13 +2135,7 @@ function fillPaymentSourceSelect(selectElement) {
   selectElement.value = sources.some(item => item.id === previousValue) ? previousValue : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  payCreditCardDebt(event)
-//  Ödeme kredi kart borç işlemini yapar.
-// ----------------------------------------------------------------------------
 function payCreditCardDebt(event) {
-
   event.preventDefault();
 
   const creditAccount = paymentAccounts.find(
@@ -2652,23 +2208,15 @@ function payCreditCardDebt(event) {
   transactions = [paymentTransaction, ...transactions].sort(compareTransactionsNewestFirst);
   refreshAllPaymentAccountsFromRecords({ silent: true, syncCloud: false });
   persistPaymentAccounts();
-
   persistTransactions({ cloudUpserts: [paymentTransaction] }).catch(error => {
     paymentAccountPayStatus.textContent = `Ödeme kaydı buluta yazılamadı: ${error.message}`;
   });
-
   closePaymentAccountPayModal();
   paymentAccountStatus.textContent = `${formatPaymentAccountName(creditAccount)} için ${currency.format(amount)} ödeme kayıtlara eklendi.`;
   render();
 }
 
-
-// ----------------------------------------------------------------------------
-//  validateTransactionPayment(transaction, statusElement = null)
-//  İşlem ödeme geçerliliğini denetler.
-// ----------------------------------------------------------------------------
 function validateTransactionPayment(transaction, statusElement = null) {
-
   const method = normalizePaymentMethod(transaction.paymentMethod);
 
   const accountId = String(transaction.paymentAccountId || '');
@@ -2687,14 +2235,12 @@ function validateTransactionPayment(transaction, statusElement = null) {
         statusElement.textContent =
           'Transfer için kaynak ve farklı bir karşı kart / hesap seçmelisin.';
       }
-
       return false;
     }
 
     if (statusElement) {
       statusElement.textContent = '';
     }
-
     return true;
   }
 
@@ -2703,7 +2249,6 @@ function validateTransactionPayment(transaction, statusElement = null) {
       statusElement.textContent =
         'Kredi kartı gideri için Kartlar / Hesaplar menüsünden tanımladığın kartı seçmelisin.';
     }
-
     return false;
   }
 
@@ -2711,24 +2256,16 @@ function validateTransactionPayment(transaction, statusElement = null) {
     if (statusElement) {
       statusElement.textContent = 'Seçilen kart / hesap ödeme şekliyle uyumlu değil.';
     }
-
     return false;
   }
 
   if (statusElement) {
     statusElement.textContent = '';
   }
-
   return true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyTransactionPaymentEffect(transaction, direction = 1)
-//  İşlem ödeme efekt ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyTransactionPaymentEffect(transaction, direction = 1) {
-
   const accountId = String(transaction.paymentAccountId || '');
 
   const transferAccountId = String(transaction.transferAccountId || '');
@@ -2835,7 +2372,6 @@ function applyTransactionPaymentEffect(transaction, direction = 1) {
     const transferAccount = paymentAccounts.find(
       item => item.id === transferAccountId && item.type !== 'credit_card'
     );
-
     if (transferAccount) {
       paymentAccounts = paymentAccounts.map(item => {
         if (item.id !== transferAccount.id) {
@@ -2855,18 +2391,12 @@ function applyTransactionPaymentEffect(transaction, direction = 1) {
   return true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyTransferEffectToAccount(account, transaction, signedAmount, now = getTurkeyNowDat…)
-//  Hesap hedefine transfer efekt ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyTransferEffectToAccount(
   account,
   transaction,
   signedAmount,
   now = getTurkeyNowDateTime()
 ) {
-
   const amount = Number(signedAmount || 0);
 
   if (account.type === 'credit_card') {
@@ -2908,13 +2438,7 @@ function applyTransferEffectToAccount(
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionPaymentInfo(item)
-//  İşlem ödeme bilgi değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionPaymentInfo(item) {
-
   if (item?.type === 'transfer') {
     const sourceAccount = item.paymentAccountId
       ? paymentAccounts.find(candidate => candidate.id === item.paymentAccountId)
@@ -2931,7 +2455,6 @@ function getTransactionPaymentInfo(item) {
       : 'Karşı hesap seçilmedi';
 
     const fee = Math.max(0, Number(item.transferFee || 0));
-
     return `Hesaplar arası transfer · ${sourceText} -> ${targetText}${fee ? ` · Ücret ${currency.format(fee)}` : ''}`;
   }
 
@@ -2946,74 +2469,38 @@ function getTransactionPaymentInfo(item) {
     : getPaymentMethodLabel(method);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentMethodLabel(method)
-//  Ödeme yöntem etiket değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentMethodLabel(method) {
   return paymentMethodLabels[normalizePaymentMethod(method)] || paymentMethodLabels.cash;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPaymentAccountTypeLabel(type)
-//  Ödeme hesap tür etiket değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPaymentAccountTypeLabel(type) {
   return (
     paymentAccountTypeLabels[normalizePaymentAccountType(type)] || paymentAccountTypeLabels.cash
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatPaymentAccountName(item)
-//  Ödeme hesap ad değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatPaymentAccountName(item) {
   const base = item.name || getPaymentAccountTypeLabel(item.type);
   return item.last4 ? `${base} **** ${item.last4}` : base;
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatExpiry(value)
-//  Expiry değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatExpiry(value) {
   const [year, month] = String(value || '').split('-');
   return year && month ? `${month}/${year}` : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizePaymentMethod(value)
-//  Ödeme yöntem metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizePaymentMethod(value) {
   const method = String(value || 'cash');
   return paymentMethodLabels[method] ? method : 'cash';
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizePaymentAccountType(value)
-//  Ödeme hesap tür metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizePaymentAccountType(value) {
   const type = String(value || 'cash');
   return paymentAccountTypeLabels[type] ? type : 'cash';
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizePaymentCardColor(value, type = 'cash')
-//  Ödeme kart renk metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizePaymentCardColor(value, type = 'cash') {
   const color = String(value || '').trim();
-
   if (/^#[0-9a-f]{6}$/i.test(color)) {
     return color.toLowerCase();
   }
@@ -3023,43 +2510,21 @@ function normalizePaymentCardColor(value, type = 'cash') {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  isPaymentAccountAllowedForMethod(account, method)
-//  Yöntem için ödeme hesap izinli olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isPaymentAccountAllowedForMethod(account, method) {
   const allowedTypes = paymentMethodAccountTypes[normalizePaymentMethod(method)] || [];
   return allowedTypes.includes(account.type);
 }
 
-
-// ----------------------------------------------------------------------------
-//  clampDay(value)
-//  Gün değerini sınırlar.
-// ----------------------------------------------------------------------------
 function clampDay(value) {
   const day = Number(value);
   return Number.isFinite(day) && day >= 1 && day <= 31 ? Math.round(day) : 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  roundMoney(value)
-//  Para değerini yuvarlar.
-// ----------------------------------------------------------------------------
 function roundMoney(value) {
   return Math.round((Number(value || 0) + Number.EPSILON) * 100) / 100;
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderBesAccounts()
-//  BES hesaplar görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderBesAccounts() {
-
   if (!besList) {
     return;
   }
@@ -3070,7 +2535,6 @@ function renderBesAccounts() {
       acc.stateContribution += Number(item.stateContribution || 0);
       acc.stateGain += Number(item.stateGain || 0);
       acc.gain += Number(item.gain || 0);
-
       return acc;
     },
     { contribution: 0, stateContribution: 0, stateGain: 0, gain: 0 }
@@ -3152,11 +2616,6 @@ function renderBesAccounts() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBesAccountTotal(item)
-//  BES hesap toplam değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBesAccountTotal(item) {
   return (
     Number(item.contribution || 0) +
@@ -3166,22 +2625,11 @@ function getBesAccountTotal(item) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBesTotal()
-//  BES toplam değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBesTotal() {
   return besAccounts.reduce((sum, item) => sum + getBesAccountTotal(item), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  readSignedNumber(value, fallback = Number.NaN)
-//  İmzalı sayı verisini okur.
-// ----------------------------------------------------------------------------
 function readSignedNumber(value, fallback = Number.NaN) {
-
   const raw = String(value ?? '').trim();
 
   if (!raw) {
@@ -3216,73 +2664,47 @@ function readSignedNumber(value, fallback = Number.NaN) {
   }
 
   const parsed = Number.parseFloat(cleaned);
-
   return Number.isFinite(parsed) ? (negative ? -Math.abs(parsed) : parsed) : fallback;
 }
 
-
-// ----------------------------------------------------------------------------
-//  resetAssetForm()
-//  Varlık form durumunu sıfırlar.
-// ----------------------------------------------------------------------------
 function resetAssetForm() {
   if (assetEditForm) {
     assetEditForm.reset();
   }
-
   if (assetEditType) {
     assetEditType.value = 'TRY';
   }
-
   if (assetEditLabel) {
     assetEditLabel.value = '';
   }
-
   if (assetEditAmount) {
     assetEditAmount.value = '';
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openAssetAddModal()
-//  Varlık ekleme pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openAssetAddModal() {
   editingAssetId = null;
   resetAssetForm();
-
   if (assetEditModalTitle) {
     assetEditModalTitle.textContent = 'Birikim ekle';
   }
-
   if (assetEditModalNote) {
     assetEditModalNote.textContent = 'Birikim bilgilerini bu pencereden girebilirsin.';
   }
-
   if (assetEditSubmitButton) {
     assetEditSubmitButton.textContent = 'Kaydet';
   }
-
   if (assetEditStatus) {
     assetEditStatus.textContent = '';
   }
-
   if (assetEditModal) {
     assetEditModal.hidden = false;
   }
-
   setTimeout(() => assetEditLabel?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  openAssetEditModal(assetId)
-//  Varlık düzenleme pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openAssetEditModal(assetId) {
   const item = assets.find(asset => asset.id === assetId);
-
   if (!item || !assetEditModal) {
     return;
   }
@@ -3291,49 +2713,32 @@ function openAssetEditModal(assetId) {
   assetEditType.value = item.type;
   assetEditLabel.value = item.label || '';
   assetEditAmount.value = String(item.amount ?? '');
-
   if (assetEditModalTitle) {
     assetEditModalTitle.textContent = 'Birikim düzenle';
   }
-
   if (assetEditModalNote) {
     assetEditModalNote.textContent = 'Birikim bilgilerini bu pencereden güncelleyebilirsin.';
   }
-
   if (assetEditSubmitButton) {
     assetEditSubmitButton.textContent = 'Kaydet';
   }
-
   assetEditStatus.textContent = '';
   assetEditModal.hidden = false;
   setTimeout(() => assetEditLabel?.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeAssetEditModal()
-//  Varlık düzenleme pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeAssetEditModal() {
   if (assetEditModal) {
     assetEditModal.hidden = true;
   }
-
   resetAssetForm();
   editingAssetId = null;
-
   if (assetEditStatus) {
     assetEditStatus.textContent = '';
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveAssetModal(event)
-//  Varlık pencere verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveAssetModal(event) {
-
   event.preventDefault();
 
   const type = String(assetEditType?.value || 'TRY');
@@ -3363,7 +2768,6 @@ function saveAssetModal(event) {
           }
         : item
     );
-
     persistAssets();
     closeAssetEditModal();
     marketStatus.textContent = 'Varlık güncellendi.';
@@ -3388,13 +2792,7 @@ function saveAssetModal(event) {
   renderHome();
 }
 
-
-// ----------------------------------------------------------------------------
-//  addBesAccount(event)
-//  BES hesap ekler.
-// ----------------------------------------------------------------------------
 function addBesAccount(event) {
-
   event.preventDefault();
 
   const formData = new FormData(besForm);
@@ -3433,25 +2831,18 @@ function addBesAccount(event) {
   besAccounts = editingBesId
     ? besAccounts.map(item => (item.id === editingBesId ? nextAccount : item))
     : [nextAccount, ...besAccounts];
-
   persistBesAccounts();
   closeBesModal();
   render();
 }
 
-
-// ----------------------------------------------------------------------------
-//  shareMarketSnapshot(userId, prices)
-//  Market anlık görüntü paylaşır. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function shareMarketSnapshot(userId, prices) {
   const ref = firebaseDb.collection('users').doc(userId);
   return firebaseDb.runTransaction(async transaction => {
-    const doc      = await transaction.get(ref);
+    const doc = await transaction.get(ref);
     const previous = doc.data()?.marketSnapshot;
-    const now      = Date.now();
-    const age      = now - Date.parse(previous?.updatedAt);
+    const now = Date.now();
+    const age = now - Date.parse(previous?.updatedAt);
     if (previous?.prices && age >= 0 && age < 60000) return previous;
     const merged = { ...previous?.prices, ...prices, TRY: 1 };
     const snapshot = {
@@ -3459,19 +2850,11 @@ async function shareMarketSnapshot(userId, prices) {
       updatedAt: new Date(now).toISOString(),
     };
     transaction.set(ref, { marketSnapshot: snapshot }, { merge: true });
-
     return snapshot;
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  refreshMarketPrices(options = {})
-//  Market fiyatlar görünümünü yeniler. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function refreshMarketPrices(options = {}) {
-
   const { silent = false } = options;
   const userId = currentUser?.uid;
   const fetchedPrices = {};
@@ -3491,7 +2874,6 @@ async function refreshMarketPrices(options = {}) {
   };
 
   const currencyResult = await getCurrencyPrices();
-
   if (currencyResult) {
     Object.assign(fetchedPrices, currencyResult.prices);
     Object.assign(nextPrices, currencyResult.prices);
@@ -3538,12 +2920,10 @@ async function refreshMarketPrices(options = {}) {
 
   if (hasAnyPrice && status.updated.length) {
     if (userId !== currentUser?.uid) return;
-
     let snapshot = {
       prices: nextPrices,
       updatedAt: status.timestamp || new Date().toISOString(),
     };
-
     if (userId && firebaseDb) {
       try {
         const quotes = Object.fromEntries(
@@ -3554,11 +2934,9 @@ async function refreshMarketPrices(options = {}) {
         if (userId === currentUser?.uid)
           marketStatus.textContent =
             'Ortak fiyatlar eşitlenemedi. Son kayıtlı fiyatlar kullanılıyor.';
-
         return;
       }
     }
-
     if (userId !== currentUser?.uid) return;
     marketData = snapshot;
     persistMarketData();
@@ -3567,7 +2945,6 @@ async function refreshMarketPrices(options = {}) {
       : 'Canlı fiyatlar güncellendi.';
     renderAssets();
     renderHome();
-
     return;
   }
 
@@ -3575,14 +2952,7 @@ async function refreshMarketPrices(options = {}) {
     'Canlı fiyatlar alınamadı; son kaydedilen fiyatlar kullanılıyor. İnternet bağlantısını kontrol edip yeniden dene.';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCurrencyPrices()
-//  Para birimi fiyatlar değerini döndürür. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function getCurrencyPrices() {
-
   const sources = [
     async () => {
       const data = await fetchJson('https://api.genelpara.com/json/?list=doviz&sembol=USD,EUR,GBP');
@@ -3622,11 +2992,6 @@ async function getCurrencyPrices() {
   return tryMarketSources(sources);
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildCurrencyPrices(data, source)
-//  Para birimi fiyatlar yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildCurrencyPrices(data, source) {
   const rates = data?.rates || {};
 
@@ -3648,14 +3013,7 @@ function buildCurrencyPrices(data, source) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getMetalPrices(usdToTry)
-//  Maden fiyatlar değerini döndürür. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function getMetalPrices(usdToTry) {
-
   const sources = [
     async () => {
       const data = await fetchJson(
@@ -3724,14 +3082,7 @@ async function getMetalPrices(usdToTry) {
   return tryMarketSources(sources);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCryptoPrices(usdToTry)
-//  Şifreleme fiyatlar değerini döndürür. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function getCryptoPrices(usdToTry) {
-
   const sources = [
     async () => {
       const data = await fetchJson('https://api.genelpara.com/json/?list=kripto&sembol=BTC,ETH');
@@ -3778,12 +3129,6 @@ async function getCryptoPrices(usdToTry) {
   return tryMarketSources(sources);
 }
 
-
-// ----------------------------------------------------------------------------
-//  tryMarketSources(sources)
-//  Try market kaynaklar işlemini yapar. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function tryMarketSources(sources) {
   for (const source of sources) {
     try {
@@ -3800,20 +3145,10 @@ async function tryMarketSources(sources) {
   return null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasPositivePrice(prices)
-//  Positive fiyat var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasPositivePrice(prices) {
   return Object.values(prices || {}).some(value => readMarketNumber(value) > 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getDerivedAssetPrices(sourcePrices = {})
-//  Derived varlık fiyatlar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getDerivedAssetPrices(sourcePrices = {}) {
   const prices = { ...sourcePrices };
 
@@ -3821,7 +3156,6 @@ function getDerivedAssetPrices(sourcePrices = {}) {
 
   while (changed) {
     changed = false;
-
     Object.entries(assetDefinitions).forEach(([code, definition]) => {
       if (!definition.priceFrom || readMarketNumber(prices[code]) > 0) {
         return;
@@ -3841,12 +3175,6 @@ function getDerivedAssetPrices(sourcePrices = {}) {
   return prices;
 }
 
-
-// ----------------------------------------------------------------------------
-//  fetchJson(url)
-//  JSON verisini sunucudan getirir. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function fetchJson(url) {
   const response = await fetch(url, { cache: 'no-store' });
 
@@ -3857,11 +3185,6 @@ async function fetchJson(url) {
   return response.json();
 }
 
-
-// ----------------------------------------------------------------------------
-//  getFiatTryPrice(code, rates, usdToTry)
-//  Fiat try fiyat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getFiatTryPrice(code, rates, usdToTry) {
   const usdToTarget = readMarketNumber(rates[code]);
 
@@ -3872,11 +3195,6 @@ function getFiatTryPrice(code, rates, usdToTry) {
   return usdToTry / usdToTarget;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getGenelParaPrice(data, symbol)
-//  Genel para fiyat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getGenelParaPrice(data, symbol) {
   const item = data?.data?.[symbol];
 
@@ -3887,11 +3205,6 @@ function getGenelParaPrice(data, symbol) {
   return readMarketNumber(item.satis ?? item.satış ?? item.alis ?? item.alış);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getMetalGramTryPrice(symbol, metalsData, usdToTry)
-//  Maden gram try fiyat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getMetalGramTryPrice(symbol, metalsData, usdToTry) {
   const metal = metalsData?.[symbol];
 
@@ -3904,11 +3217,6 @@ function getMetalGramTryPrice(symbol, metalsData, usdToTry) {
   return (usdPerTroyOunce * usdToTry) / TROY_OUNCE_GRAMS;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getGoldApiGramTryPrice(data, usdToTry, fallbackType)
-//  Gold API gram try fiyat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getGoldApiGramTryPrice(data, usdToTry, fallbackType) {
   const usdPerTroyOunce = readMarketNumber(
     data?.price ?? data?.priceTroyOz ?? data?.price_troy_oz ?? data?.ask ?? data?.bid
@@ -3921,11 +3229,6 @@ function getGoldApiGramTryPrice(data, usdToTry, fallbackType) {
   return (usdPerTroyOunce * usdToTry) / TROY_OUNCE_GRAMS;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCryptoTryPrice(id, cryptoData, usdToTry)
-//  Şifreleme try fiyat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCryptoTryPrice(id, cryptoData, usdToTry) {
   const cryptoItem = cryptoData?.[id];
 
@@ -3938,11 +3241,6 @@ function getCryptoTryPrice(id, cryptoData, usdToTry) {
   return usdPrice * usdToTry;
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeMarketTimestamp(value)
-//  Market zaman damgası metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeMarketTimestamp(value) {
   if (!value) {
     return '';
@@ -3954,15 +3252,9 @@ function normalizeMarketTimestamp(value) {
   }
 
   const date = new Date(value);
-
   return Number.isNaN(date.getTime()) ? '' : date.toISOString();
 }
 
-
-// ----------------------------------------------------------------------------
-//  readMarketNumber(value)
-//  Market sayı verisini okur.
-// ----------------------------------------------------------------------------
 function readMarketNumber(value) {
   if (typeof value === 'number') {
     return Number.isFinite(value) ? value : 0;
@@ -3981,20 +3273,10 @@ function readMarketNumber(value) {
   return 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getAssetDefinition(type)
-//  Varlık definition değerini döndürür.
-// ----------------------------------------------------------------------------
 function getAssetDefinition(type) {
   return assetDefinitions[type] || { label: type, unit: '' };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getAssetUnitPrice(type)
-//  Varlık unit fiyat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getAssetUnitPrice(type) {
   if (type === 'TRY') {
     return 1;
@@ -4015,31 +3297,16 @@ function getAssetUnitPrice(type) {
   return 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getAssetValue(item)
-//  Varlık değer değerini döndürür.
-// ----------------------------------------------------------------------------
 function getAssetValue(item) {
   return Number(item.amount || 0) * getAssetUnitPrice(item.type);
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatQuantity(value)
-//  Quantity değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatQuantity(value) {
   return new Intl.NumberFormat('tr-TR', {
     maximumFractionDigits: 6,
   }).format(Number(value || 0));
 }
 
-
-// ----------------------------------------------------------------------------
-//  formatMarketTime(value)
-//  Market saat değerini biçimlendirir.
-// ----------------------------------------------------------------------------
 function formatMarketTime(value) {
   return new Intl.DateTimeFormat('tr-TR', {
     day: '2-digit',

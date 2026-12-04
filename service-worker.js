@@ -1,21 +1,4 @@
-// ============================================================================
-//  Akış Bütçe — Hizmet işçi
-// ----------------------------------------------------------------------------
-//  Bu dosya hizmet işçi ile ilgili kodları içerir.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Başlangıç ve olay bağlantıları
-// ============================================================================
-
-// ============================================================================
-//  1) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
-const CACHE_NAME = 'akis-butce-v503';
-
-// Uygulama varlıklar.
+const CACHE_NAME = 'akis-butce-v506';
 const APP_ASSETS = [
   './assets/css/31-report-center.css?v=502',
   './assets/css/32-device-polish.css?v=501',
@@ -24,8 +7,8 @@ const APP_ASSETS = [
   './assets/js/16-assistant-microphone.js?v=495',
   './assets/js/22-luna-tools.js?v=495',
   './assets/css/29-status-bar-top.css?v=493',
-  './assets/css/30-mobile-viewport.css?v=493',
-  './assets/js/23-mobile-viewport.js?v=493',
+  './assets/css/30-mobile-viewport.css?v=505',
+  './assets/js/23-mobile-viewport.js?v=504',
   './assets/js/21-status-bar-settings.js?v=491',
   './assets/css/28-color-palettes.css?v=487',
   './assets/css/27-mobile-detail-fixes.css?v=472',
@@ -63,7 +46,7 @@ const APP_ASSETS = [
   './firebase-config.js?v=448',
   './assets/js/01-config-dom.js?v=448',
   './assets/js/02-ui-preferences-reminders.js?v=491',
-  './assets/js/03-init-entry-forms.js?v=503',
+  './assets/js/03-init-entry-forms.js?v=506',
   './assets/js/04-storage-home-render.js?v=471',
   './assets/js/05-assets-payments-bes-market.js?v=470',
   './assets/js/06-summary-history-categories-navigation.js?v=485',
@@ -80,13 +63,6 @@ const APP_ASSETS = [
   './icon-512.png',
   './login-pattern.svg',
 ];
-
-
-
-// ============================================================================
-//  2) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-// ============================================================================
-
 self.addEventListener('install', event => {
   event.waitUntil(
     caches
@@ -95,7 +71,6 @@ self.addEventListener('install', event => {
       .then(() => self.skipWaiting())
   );
 });
-
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches
@@ -106,18 +81,15 @@ self.addEventListener('activate', event => {
       .then(() => self.clients.claim())
   );
 });
-
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') {
     return;
   }
-
   const requestUrl = new URL(event.request.url);
 
   if (requestUrl.origin !== self.location.origin) {
     return;
   }
-
   const isHtmlRequest =
     event.request.mode === 'navigate' ||
     (event.request.headers.get('accept') || '').includes('text/html');
@@ -127,16 +99,13 @@ self.addEventListener('fetch', event => {
       fetch(event.request)
         .then(response => {
           const copy = response.clone();
-
           caches.open(CACHE_NAME).then(cache => {
             cache.put('./index.html', copy);
           });
-
           return response;
         })
         .catch(() => caches.match('./index.html').then(cached => cached || caches.match('./')))
     );
-
     return;
   }
 
@@ -156,7 +125,6 @@ self.addEventListener('fetch', event => {
     })
   );
 });
-
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   const targetUrl = new URL(event.notification?.data?.url || './', self.location.origin).href;

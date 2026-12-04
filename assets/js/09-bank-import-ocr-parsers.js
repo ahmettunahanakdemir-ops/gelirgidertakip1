@@ -1,38 +1,9 @@
-// ============================================================================
-//  Akış Bütçe — Banka içe aktarım metin tanıma parsers
-// ----------------------------------------------------------------------------
-//  Bu dosya banka içe aktarım metin tanıma parsers ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: getBankImportActionIcon, setBankImportActionButton,
-//  getBankImportActionButtonLabel, setBankImportLoading, openBankImportModal,
-//  closeBankImportModal, withTimeout, handleBankImportFile ve 151 tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Fonksiyonlar
-// ============================================================================
-
-// ============================================================================
-//  1) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
-// Banka içe aktarım menü etiketler.
 const BANK_IMPORT_MENU_LABELS = {
   upload: 'Görsel Yükle',
   local: 'Kayıtlara Ekle',
   ai: 'Yapay Zeka ile Ekle',
 };
 
-
-
-// ============================================================================
-//  2) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  getBankImportActionIcon(type = 'local')
-//  Banka içe aktarım eylem simge değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankImportActionIcon(type = 'local') {
   switch (type) {
     case 'upload':
@@ -57,11 +28,6 @@ function getBankImportActionIcon(type = 'local') {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  setBankImportActionButton(button, type, label = '')
-//  Banka içe aktarım eylem düğme değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setBankImportActionButton(button, type, label = '') {
   if (!button) return;
   const resolvedLabel = String(label || BANK_IMPORT_MENU_LABELS[type] || '').trim();
@@ -70,32 +36,17 @@ function setBankImportActionButton(button, type, label = '') {
   button.setAttribute('title', resolvedLabel);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankImportActionButtonLabel(button, fallback = '')
-//  Banka içe aktarım eylem düğme etiket değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankImportActionButtonLabel(button, fallback = '') {
   return (
     button?.querySelector('span')?.textContent?.trim() || button?.textContent?.trim() || fallback
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  setBankImportLoading(isLoading)
-//  Banka içe aktarım yükleme değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setBankImportLoading(isLoading) {
   bankImportStatus?.classList.toggle('is-loading', Boolean(isLoading));
   if (closeBankImportModalButton) closeBankImportModalButton.disabled = Boolean(isLoading);
 }
 
-
-// ----------------------------------------------------------------------------
-//  openBankImportModal()
-//  Banka içe aktarım pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openBankImportModal() {
   if (!bankImportModal) return;
   resetBankImportInputState('Henüz banka hareketi okunmadı.');
@@ -103,11 +54,6 @@ function openBankImportModal() {
   bankImportAccountSelect?.focus();
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeBankImportModal()
-//  Banka içe aktarım pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeBankImportModal() {
   if (!bankImportModal || closeBankImportModalButton?.disabled) return;
   resetBankImportInputState('Henüz banka hareketi okunmadı.');
@@ -115,11 +61,6 @@ function closeBankImportModal() {
   if (activeView === 'entryView') openBankImportModalButton?.focus();
 }
 
-
-// ----------------------------------------------------------------------------
-//  withTimeout(promise, timeoutMs, message)
-//  Zaman aşımı işlemini yapar.
-// ----------------------------------------------------------------------------
 function withTimeout(promise, timeoutMs, message) {
   let timeoutId = null;
 
@@ -134,11 +75,6 @@ function withTimeout(promise, timeoutMs, message) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  handleBankImportFile(event)
-//  Banka içe aktarım dosya olayını işler.
-// ----------------------------------------------------------------------------
 function handleBankImportFile(event) {
   pendingBankFiles = Array.from(event.target.files || []);
   pendingBankImports = [];
@@ -147,7 +83,6 @@ function handleBankImportFile(event) {
   if (bankImportAddButton) {
     setBankImportActionButton(bankImportAddButton, 'ai');
   }
-
   if (bankImportLocalButton) {
     setBankImportActionButton(bankImportLocalButton, 'local');
   }
@@ -161,39 +96,22 @@ function handleBankImportFile(event) {
   bankImportStatus.textContent = `${pendingBankFiles.length} dosya seçildi: ${names}. Yapay zeka ile ya da gelişmiş yerel okuma ile kontrol edebilirsin.`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  isPdfFile(file)
-//  PDF dosya olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isPdfFile(file) {
   return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
 }
 
-
-// ----------------------------------------------------------------------------
-//  isImageFile(file)
-//  Görsel dosya olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isImageFile(file) {
   return file.type.startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(file.name);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getImportedMovementSortTime(item)
-//  İçe aktarılmış hareket sort saat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getImportedMovementSortTime(item) {
   if (!item) {
     return 0;
   }
 
   const transactionAt = item.transactionAt || '';
-
   if (transactionAt) {
     const timestamp = Date.parse(transactionAt);
-
     if (Number.isFinite(timestamp)) {
       return timestamp;
     }
@@ -211,20 +129,10 @@ function getImportedMovementSortTime(item) {
   return Number.isFinite(timestamp) ? timestamp : 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  compareImportedMovementsNewestFirst(first, second)
-//  İçe aktarılmış hareketler en yeni ilk karşılaştırması yapar.
-// ----------------------------------------------------------------------------
 function compareImportedMovementsNewestFirst(first, second) {
   return getImportedMovementSortTime(second) - getImportedMovementSortTime(first);
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildPendingBankImportItems(parsedMovements, sourceName = '', existingSignatures = nu…)
-//  Bekleyen banka içe aktarım öğeler yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildPendingBankImportItems(
   parsedMovements,
   sourceName = '',
@@ -232,7 +140,6 @@ function buildPendingBankImportItems(
   seenSignatures = null,
   options = {}
 ) {
-
   const existing = existingSignatures || new Set(transactions.map(getTransactionSignature));
 
   const seen = seenSignatures || new Set();
@@ -328,14 +235,7 @@ function buildPendingBankImportItems(
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  previewBankImportWithAccurateLocalOcr()
-//  Accurate yerel metin tanıma ile banka içe aktarım önizlemesini gösterir.
-//  (Eşzamansız çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function previewBankImportWithAccurateLocalOcr() {
-
   if (pendingBankImports.length) {
     confirmBankImport();
     return;
@@ -357,12 +257,10 @@ async function previewBankImportWithAccurateLocalOcr() {
   if (bankImportAddButton) {
     bankImportAddButton.disabled = true;
   }
-
   if (bankImportLocalButton) {
     bankImportLocalButton.disabled = true;
     setBankImportActionButton(bankImportLocalButton, 'local', 'Okunuyor...');
   }
-
   if (bankImportCancelButton) bankImportCancelButton.disabled = true;
   setBankImportLoading(true);
   bankImportStatus.textContent = pendingBankFiles.length
@@ -415,7 +313,6 @@ async function previewBankImportWithAccurateLocalOcr() {
       .sort((first, second) =>
         compareImportedMovementsNewestFirst(first.transaction, second.transaction)
       );
-
     applyBankImportAccountToPending(
       bankImportAccountSelect?.value || bankImportPreviewAccount?.value || ''
     );
@@ -431,11 +328,9 @@ async function previewBankImportWithAccurateLocalOcr() {
       bankImportStatus.textContent =
         'Seçilen dosyalardan hareket okunamadı. Görseldeki satırları daha net okumak için banka hareketleri ekranını tam ve parlak şekilde yükle.' +
         (failedFiles.length ? ` Okunamayan dosya: ${failedFiles.join(', ')}.` : '');
-
       if (bankImportLocalButton) {
         setBankImportActionButton(bankImportLocalButton, 'local');
       }
-
       return;
     }
 
@@ -444,11 +339,9 @@ async function previewBankImportWithAccurateLocalOcr() {
       (duplicateCount ? ` ${duplicateCount} tekrar işaretlenmedi.` : '') +
       (invalidCount ? ` ${invalidCount} satır okunamadı.` : '') +
       (failedFiles.length ? ` Okunamayan dosya: ${failedFiles.join(', ')}.` : '');
-
     if (bankImportLocalButton) {
       setBankImportActionButton(bankImportLocalButton, 'local', 'Seçilenleri Onayla ve Ekle');
     }
-
     openBankImportPreviewModal();
   } catch (error) {
     pendingBankImports = [];
@@ -457,37 +350,25 @@ async function previewBankImportWithAccurateLocalOcr() {
     bankImportStatus.textContent = error?.message
       ? `Kayıtlara ekleme hazırlanamadı: ${error.message}`
       : 'Kayıtlara ekleme hazırlanamadı. Dosyayı tekrar seç.';
-
     if (bankImportLocalButton) {
       setBankImportActionButton(bankImportLocalButton, 'local');
     }
   } finally {
     setBankImportLoading(false);
-
     if (bankImportAddButton) {
       bankImportAddButton.disabled = false;
     }
-
     if (bankImportLocalButton) {
       bankImportLocalButton.disabled = false;
-
       if (!pendingBankImports.length) {
         setBankImportActionButton(bankImportLocalButton, 'local');
       }
     }
-
     if (bankImportCancelButton) bankImportCancelButton.disabled = false;
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  readBankImportFile(file)
-//  Banka içe aktarım dosya verisini okur. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function readBankImportFile(file) {
-
   if (isPdfFile(file)) {
     const buffer = await readFileAsArrayBuffer(file);
 
@@ -517,14 +398,7 @@ async function readBankImportFile(file) {
   return readFileAsText(file);
 }
 
-
-// ----------------------------------------------------------------------------
-//  previewBankImportWithAi()
-//  Yapay zekâ ile banka içe aktarım önizlemesini gösterir. (Eşzamansız
-//  çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function previewBankImportWithAi() {
-
   if (!pendingBankFiles.length && !bankImportText.value.trim()) {
     bankImportStatus.textContent =
       'Yapay zeka ile önizleme için önce ekran görüntüsü, PDF, CSV/TXT seç veya metin yapıştır.';
@@ -539,11 +413,9 @@ async function previewBankImportWithAi() {
   bankImportAddButton.disabled = true;
   if (bankImportCancelButton) bankImportCancelButton.disabled = true;
   setBankImportLoading(true);
-
   if (bankImportAddButton) {
     setBankImportActionButton(bankImportAddButton, 'ai', 'Yapay Zeka Okuyor...');
   }
-
   bankImportStatus.textContent =
     'Yapay zeka banka ekranını ve sayfadaki gerçek hareket satırlarını algılıyor...';
 
@@ -574,7 +446,6 @@ async function previewBankImportWithAi() {
     const existingSignatures = new Set(transactions.map(getTransactionSignature));
 
     const seenSignatures = new Set();
-
     pendingBankImports = movements.flatMap(movement =>
       buildPendingBankImportItems(
         [movement],
@@ -583,7 +454,6 @@ async function previewBankImportWithAi() {
         seenSignatures
       )
     );
-
     renderBankImportPreview();
 
     const readyCount = pendingBankImports.filter(item => item.valid && !item.duplicate).length;
@@ -613,11 +483,9 @@ async function previewBankImportWithAi() {
   } finally {
     setBankImportLoading(false);
     bankImportAddButton.disabled = false;
-
     if (bankImportLocalButton) {
       bankImportLocalButton.disabled = false;
     }
-
     if (bankImportCancelButton) bankImportCancelButton.disabled = false;
     setBankImportActionButton(
       bankImportAddButton,
@@ -627,11 +495,6 @@ async function previewBankImportWithAi() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankAiImportErrorMessage(error)
-//  Banka yapay zekâ içe aktarım hata mesaj değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankAiImportErrorMessage(error) {
   const message = String(error?.message || '');
 
@@ -645,14 +508,7 @@ function getBankAiImportErrorMessage(error) {
   return message || 'Yapay zeka okuma tamamlanamadı.';
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildBankAiImportPayload()
-//  Banka yapay zekâ içe aktarım gönderilecek veri yapısını oluşturur.
-//  (Eşzamansız çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function buildBankAiImportPayload() {
-
   const files = [];
 
   for (let index = 0; index < pendingBankFiles.length; index += 1) {
@@ -680,14 +536,7 @@ async function buildBankAiImportPayload() {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  readBankAiFilePayload(file)
-//  Banka yapay zekâ dosya gönderilecek veri verisini okur. (Eşzamansız
-//  çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function readBankAiFilePayload(file) {
-
   const mimeType = file.type || guessBankAiMimeType(file.name);
 
   const base = {
@@ -730,7 +579,6 @@ async function readBankAiFilePayload(file) {
   }
 
   const text = await readBankImportFile(file);
-
   return {
     ...base,
     kind: 'text',
@@ -738,11 +586,6 @@ async function readBankAiFilePayload(file) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  readFileAsDataUrl(file)
-//  Dosya as veri adres verisini okur.
-// ----------------------------------------------------------------------------
 function readFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -752,14 +595,7 @@ function readFileAsDataUrl(file) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  imageFileToBankAiData(file)
-//  Banka yapay zekâ veri hedefine görsel dosya işlemini yapar. (Eşzamansız
-//  çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function imageFileToBankAiData(file) {
-
   const url = URL.createObjectURL(file);
 
   try {
@@ -791,11 +627,6 @@ async function imageFileToBankAiData(file) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadImageFromUrl(url)
-//  Adres kaynağından görsel verisini yükler.
-// ----------------------------------------------------------------------------
 function loadImageFromUrl(url) {
   return new Promise((resolve, reject) => {
     const image = new Image();
@@ -805,11 +636,6 @@ function loadImageFromUrl(url) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  splitDataUrl(dataUrl, fallbackMimeType = 'application/octet-stream')
-//  Veri adres parçalara böler.
-// ----------------------------------------------------------------------------
 function splitDataUrl(dataUrl, fallbackMimeType = 'application/octet-stream') {
   const match = String(dataUrl || '').match(/^data:([^;]+);base64,(.*)$/);
 
@@ -826,11 +652,6 @@ function splitDataUrl(dataUrl, fallbackMimeType = 'application/octet-stream') {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  guessBankAiMimeType(name = '')
-//  Banka yapay zekâ mime tür tahmin eder.
-// ----------------------------------------------------------------------------
 function guessBankAiMimeType(name = '') {
   if (/\.pdf$/i.test(name)) {
     return 'application/pdf';
@@ -855,13 +676,7 @@ function guessBankAiMimeType(name = '') {
   return /\.jpe?g$/i.test(name) ? 'image/jpeg' : 'application/octet-stream';
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeAiBankMovements(items)
-//  Yapay zekâ banka hareketler metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeAiBankMovements(items) {
-
   if (!Array.isArray(items)) {
     return [];
   }
@@ -918,11 +733,6 @@ function normalizeAiBankMovements(items) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeAiBankDate(value)
-//  Yapay zekâ banka tarih metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeAiBankDate(value) {
   const text = String(value || '').trim();
 
@@ -933,21 +743,11 @@ function normalizeAiBankDate(value) {
   return parseBankDate(text) || findDayMonthDateInText(text) || '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeAiBankTime(value)
-//  Yapay zekâ banka saat metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeAiBankTime(value) {
   const match = String(value || '').match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?::[0-5]\d)?\b/);
   return match ? `${match[1].padStart(2, '0')}:${match[2]}` : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  readFileAsArrayBuffer(file)
-//  Dosya as dizi buffer verisini okur.
-// ----------------------------------------------------------------------------
 function readFileAsArrayBuffer(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -957,11 +757,6 @@ function readFileAsArrayBuffer(file) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  readFileAsText(file)
-//  Dosya as metin verisini okur.
-// ----------------------------------------------------------------------------
 function readFileAsText(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -971,11 +766,6 @@ function readFileAsText(file) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadPdfJs()
-//  PDF js verisini yükler. (Eşzamansız çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function loadPdfJs() {
   if (pdfJsModule) {
     return pdfJsModule;
@@ -985,16 +775,9 @@ async function loadPdfJs() {
     `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.mjs`
   );
   pdfJsModule.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.worker.mjs`;
-
   return pdfJsModule;
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractPdfText(buffer)
-//  PDF metin bilgisini ayıklar. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function extractPdfText(buffer) {
   const pdfjsLib = await loadPdfJs();
 
@@ -1014,14 +797,7 @@ async function extractPdfText(buffer) {
   return pages.join('\n');
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractPdfOcrText(buffer, sourceName = 'PDF')
-//  PDF metin tanıma metin bilgisini ayıklar. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function extractPdfOcrText(buffer, sourceName = 'PDF') {
-
   bankImportStatus.textContent = `${sourceName} metin içermiyor; sayfalar görsel olarak okunuyor...`;
 
   const pdfjsLib = await loadPdfJs();
@@ -1062,12 +838,6 @@ async function extractPdfOcrText(buffer, sourceName = 'PDF') {
   return pages.join('\n');
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadTesseract()
-//  Tesseract verisini yükler. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function loadTesseract() {
   if (window.Tesseract) {
     return window.Tesseract;
@@ -1078,7 +848,6 @@ async function loadTesseract() {
       const script = document.createElement('script');
       script.src = TESSERACT_URL;
       script.async = true;
-
       script.onload = () => {
         if (window.Tesseract) {
           resolve(window.Tesseract);
@@ -1087,7 +856,6 @@ async function loadTesseract() {
 
         reject(new Error('Görsel okuma motoru başlatılamadı.'));
       };
-
       script.onerror = () => reject(new Error('Görsel okuma motoru yüklenemedi.'));
       document.head.append(script);
     });
@@ -1096,19 +864,12 @@ async function loadTesseract() {
   return tesseractLoadPromise;
 }
 
-
-// ----------------------------------------------------------------------------
-//  recognizeBankImageUrl(url, statusLabel = 'Görsel', pageSegmentationMode = '6')
-//  Recognize banka görsel adres işlemini yapar. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function recognizeBankImageUrl(url, statusLabel = 'Görsel', pageSegmentationMode = '6') {
   if (statusLabel) {
     bankImportStatus.textContent = `${statusLabel} OCR ile okunuyor...`;
   }
 
   const worker = await createBankOcrWorker();
-
   try {
     return extractOcrTextFromResult(
       await recognizeBankImageData(worker, url, pageSegmentationMode)
@@ -1118,12 +879,6 @@ async function recognizeBankImageUrl(url, statusLabel = 'Görsel', pageSegmentat
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankOcrWorker()
-//  Banka metin tanıma işçi nesnesini oluşturur. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function createBankOcrWorker() {
   const tesseract = await withTimeout(
     loadTesseract(),
@@ -1135,7 +890,6 @@ async function createBankOcrWorker() {
     if (expired) await worker.terminate();
     return worker;
   });
-
   try {
     return await withTimeout(pending, BANK_OCR_TIMEOUT_MS, 'Görsel okuma motoru başlatılamadı.');
   } catch (error) {
@@ -1144,12 +898,6 @@ async function createBankOcrWorker() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  recognizeBankImageData(worker, image, mode = '6', whitelist = '')
-//  Recognize banka görsel veri işlemini yapar. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function recognizeBankImageData(worker, image, mode = '6', whitelist = '') {
   // Okuma parametreleri createWorker secenekleri degil, motor parametreleridir.
   await worker.setParameters({
@@ -1164,13 +912,7 @@ async function recognizeBankImageData(worker, image, mode = '6', whitelist = '')
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractOcrTextFromResult(result)
-//  Sonuç kaynağından metin tanıma metin bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractOcrTextFromResult(result) {
-
   const data = result?.data || {};
 
   const parts = [
@@ -1199,18 +941,10 @@ function extractOcrTextFromResult(result) {
   return chooseBestBankOcrText(uniqueParts);
 }
 
-
-// ----------------------------------------------------------------------------
-//  chooseBestBankOcrText(candidates)
-//  En iyi banka metin tanıma metin seçimini yapar.
-// ----------------------------------------------------------------------------
 function chooseBestBankOcrText(candidates) {
-
   const uniqueCandidates = (candidates || []).filter(Boolean);
 
-  // Puan aday işlemini yapar.
   const scoreCandidate = (text, index) => {
-
     const movements = safeParseBankMovementsForOcrScore(text);
 
     const lines = getBankOcrLines(text);
@@ -1261,11 +995,6 @@ function chooseBestBankOcrText(candidates) {
   return withMovements.sort((a, b) => b.score - a.score || a.index - b.index)[0].text;
 }
 
-
-// ----------------------------------------------------------------------------
-//  safeParseBankMovementsForOcrScore(text)
-//  Metin tanıma puan için güvenli parse banka hareketler işlemini yapar.
-// ----------------------------------------------------------------------------
 function safeParseBankMovementsForOcrScore(text) {
   try {
     return parseBankMovements(text);
@@ -1274,12 +1003,6 @@ function safeParseBankMovementsForOcrScore(text) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  isSuspiciousBankRateMovement(movement)
-//  Suspicious banka oran hareket olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isSuspiciousBankRateMovement(movement) {
   const amount = Number(movement?.amount || 0);
 
@@ -1293,11 +1016,6 @@ function isSuspiciousBankRateMovement(movement) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildOcrTextFromLines(lines)
-//  Hatlar kaynağından metin tanıma metin yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildOcrTextFromLines(lines) {
   if (!Array.isArray(lines)) {
     return '';
@@ -1309,13 +1027,7 @@ function buildOcrTextFromLines(lines) {
     .join('\n');
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildOcrTextFromWords(words)
-//  Kelimeler kaynağından metin tanıma metin yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildOcrTextFromWords(words) {
-
   if (!Array.isArray(words) || !words.length) {
     return '';
   }
@@ -1362,14 +1074,7 @@ function buildOcrTextFromWords(words) {
     .join('\n');
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractImageText(file)
-//  Görsel metin bilgisini ayıklar. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function extractImageText(file) {
-
   bankImportStatus.textContent = `${file.name} ekran görüntüsü okunuyor...`;
 
   let imageUrl = URL.createObjectURL(file);
@@ -1407,13 +1112,11 @@ async function extractImageText(file) {
     }
 
     let cardRows = [];
-
     try {
       cardRows = await extractPositionedBankCardRows(file, originalResults, worker);
     } catch (error) {
       console.warn('Kart alanları ayrı okunamadı; tam görüntü sonucu kullanılacak.', error);
     }
-
     if (cardRows.length) {
       const cell = value => `"${String(value).replace(/"/g, '""')}"`;
       return [
@@ -1429,7 +1132,6 @@ async function extractImageText(file) {
         ),
       ].join('\n');
     }
-
     const bestText = chooseBestBankOcrText(candidates);
 
     if (!bestText) {
@@ -1440,20 +1142,14 @@ async function extractImageText(file) {
   } finally {
     if (worker) await worker.terminate();
     URL.revokeObjectURL(imageUrl);
-
     if (processedUrl) {
       URL.revokeObjectURL(processedUrl);
     }
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractPositionedBankCardRows(file, results, worker)
 // Kart ekraninda sutunlari ayri okumak, magaza kodlarinin tutara ve komsu islemlerin birbirine eklenmesini onler.
-// ----------------------------------------------------------------------------
 async function extractPositionedBankCardRows(file, results, worker) {
-
   const screens = results.filter(
     data =>
       normalizeBankText(data.text).includes('kart hareketleri') &&
@@ -1462,7 +1158,6 @@ async function extractPositionedBankCardRows(file, results, worker) {
   if (!screens.length || !window.createImageBitmap) return [];
 
   const bitmap = await createImageBitmap(file);
-
   try {
     const { width, height } = bitmap;
     const layouts = screens
@@ -1502,13 +1197,11 @@ async function extractPositionedBankCardRows(file, results, worker) {
         canvas.width - 32,
         canvas.height - 32
       );
-
       return canvas;
     };
     const rows = [];
     const globalYear =
       String(layout.data.text).match(/\b20\d{2}\b/)?.[0] || getTurkeyTodayISO().slice(0, 4);
-
     for (let index = 0; index < layout.months.length; index++) {
       bankImportStatus.textContent = `${file.name}: ${index + 1}/${layout.months.length} hareketin alanları okunuyor...`;
       const month = layout.months[index];
@@ -1541,13 +1234,10 @@ async function extractPositionedBankCardRows(file, results, worker) {
         vote.confidence += Number(confidence) || 0;
         dayVotes.set(day, vote);
       };
-
       dateWords
         .filter(word => word.bbox.y1 < month.bbox.y0)
         .forEach(word => voteDay(word.text, word.confidence));
-
       voteDay(dayResult.data.text, dayResult.data.confidence);
-
       const day =
         [...dayVotes.values()].sort((a, b) => b.count - a.count || b.confidence - a.confidence)[0]
           ?.day || 0;
@@ -1555,7 +1245,6 @@ async function extractPositionedBankCardRows(file, results, worker) {
         .filter(word => word.bbox.y0 > month.bbox.y1 && /^20\d{2}$/.test(word.text))
         .sort((a, b) => b.confidence - a.confidence)[0];
       let monthNumber = getPositionedBankMonth(month.text);
-
       if (!monthNumber) {
         const monthResult = await recognizeBankImageData(
           worker,
@@ -1564,7 +1253,6 @@ async function extractPositionedBankCardRows(file, results, worker) {
         );
         monthNumber = getPositionedBankMonth(monthResult.data.text.trim());
       }
-
       const date =
         day >= 1 && day <= 31 ? buildIsoDate(yearWord?.text || globalYear, monthNumber, day) : '';
       const amountResult = await recognizeBankImageData(
@@ -1592,36 +1280,23 @@ async function extractPositionedBankCardRows(file, results, worker) {
       const type = inferBankTemplateTransactionType(title, amount, [title]);
       rows.push({ date, title, amount: amount.amount, type });
     }
-
     return rows;
   } finally {
     bitmap.close();
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  getPositionedBankMonth(text)
-//  Konumlandırılmış banka ay değerini döndürür.
-// ----------------------------------------------------------------------------
 function getPositionedBankMonth(text) {
   return getBankMonthNumber(normalizeBankText(text).replace(/^adu$/, 'agu'));
 }
 
-
-// ----------------------------------------------------------------------------
-//  findPositionedBankDateAnchors(words, width, height)
-//  Konumlandırılmış banka tarih anchors öğesini bulur.
-// ----------------------------------------------------------------------------
 function findPositionedBankDateAnchors(words, width, height) {
-
   const dateColumn = words.filter(
     word => word.bbox && word.bbox.x1 < width * 0.19 && word.bbox.y0 > height * 0.12
   );
   const months = dateColumn.filter(
     word => getPositionedBankMonth(word.text) && normalizeBankText(word.text) !== 'ara'
   );
-
   // Ay adi yanlis okunsa bile altindaki yil, yeni bir hareketin baslangicini korur.
   dateColumn
     .filter(word => /^20\d{2}$/.test(word.text))
@@ -1632,7 +1307,6 @@ function findPositionedBankDateAnchors(words, width, height) {
         )
       )
         return;
-
       const preceding = dateColumn
         .filter(
           word =>
@@ -1643,18 +1317,10 @@ function findPositionedBankDateAnchors(words, width, height) {
         .sort((a, b) => b.bbox.y1 - a.bbox.y1)[0];
       if (preceding) months.push(preceding);
     });
-
   return months.sort((a, b) => a.bbox.y0 - b.bbox.y0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  preprocessImageForBankOcr(file)
-//  Banka metin tanıma için preprocess görsel işlemini yapar. (Eşzamansız
-//  çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function preprocessImageForBankOcr(file) {
-
   if (!window.createImageBitmap) {
     return '';
   }
@@ -1698,18 +1364,12 @@ async function preprocessImageForBankOcr(file) {
     bitmap.close?.();
 
     const blob = await canvasToPngBlob(canvas);
-
     return URL.createObjectURL(blob);
   } catch {
     return '';
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  canvasToPngBlob(canvas)
-//  Png dosya verisi hedefine tuval işlemini yapar.
-// ----------------------------------------------------------------------------
 function canvasToPngBlob(canvas) {
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => {
@@ -1723,13 +1383,7 @@ function canvasToPngBlob(canvas) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  textContentToLines(items)
-//  Hatlar hedefine metin içerik işlemini yapar.
-// ----------------------------------------------------------------------------
 function textContentToLines(items) {
-
   const rows = [];
 
   items.forEach(item => {
@@ -1766,13 +1420,7 @@ function textContentToLines(items) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  previewBankImport(options = {})
-//  Banka içe aktarım önizlemesini gösterir.
-// ----------------------------------------------------------------------------
 function previewBankImport(options = {}) {
-
   const { sourceName = 'Metin', updateStatus = true } = options;
 
   const raw = bankImportText.value.trim();
@@ -1780,11 +1428,9 @@ function previewBankImport(options = {}) {
   if (!raw) {
     pendingBankImports = [];
     renderBankImportPreview();
-
     if (updateStatus) {
       bankImportStatus.textContent = 'Önce banka hareketlerini yapıştır veya dosya seç.';
     }
-
     return;
   }
 
@@ -1823,13 +1469,7 @@ function previewBankImport(options = {}) {
     '. Eklemek istediklerini kontrol edip menüden ilgili ekleme seçeneğine tekrar bas.';
 }
 
-
-// ----------------------------------------------------------------------------
-//  resetBankImportInputState(statusText = 'Banka içe aktarma alanı temizlendi.')
-//  Banka içe aktarım giriş alanı durum durumunu sıfırlar.
-// ----------------------------------------------------------------------------
 function resetBankImportInputState(statusText = 'Banka içe aktarma alanı temizlendi.') {
-
   pendingBankImports = [];
   pendingBankFiles = [];
 
@@ -1882,20 +1522,13 @@ function resetBankImportInputState(statusText = 'Banka içe aktarma alanı temiz
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  confirmBankImport(options = {})
-//  Banka içe aktarım onayı ister.
-// ----------------------------------------------------------------------------
 function confirmBankImport(options = {}) {
-
   const { updateStatus = true } = options;
 
   if (!pendingBankImports.length) {
     if (updateStatus) {
       bankImportStatus.textContent = 'Önce banka hareketlerini önizle.';
     }
-
     return;
   }
 
@@ -1917,7 +1550,6 @@ function confirmBankImport(options = {}) {
     if (updateStatus) {
       bankImportStatus.textContent = 'Eklenecek yeni hareket seçilmedi.';
     }
-
     return;
   }
 
@@ -1925,9 +1557,9 @@ function confirmBankImport(options = {}) {
   const followSelections = new Map();
 
   for (const item of selectedItems) {
-    const extraOptions  = getBankImportExtraOptions(item);
+    const extraOptions = getBankImportExtraOptions(item);
     const followOptions = getBankImportFollowOptions(item);
-    const now           = getTurkeyNowDateTime();
+    const now = getTurkeyNowDateTime();
     const time =
       getTimePart(item.transaction?.transactionAt || item.raw || '') || getTurkeyNowTime();
     const baseValues = {
@@ -1954,27 +1586,22 @@ function confirmBankImport(options = {}) {
         entries[0],
         extraOptions.debtReceivableId
       );
-
       if (baglantiHatasi) {
         bankImportStatus.textContent = baglantiHatasi;
         bankImportPreviewStatus.textContent = baglantiHatasi;
         openBankImportPreviewModal();
-
         return;
       }
-
       entries[0] = borcAlacakGelirGiderOdemesiniHazirla(entries[0], extraOptions.debtReceivableId);
     }
 
     const followError = entries
       .map(entry => validateNewTransactionFollow(entry, followOptions, extraOptions.isDebtPayment))
       .find(Boolean);
-
     if (followError) {
       bankImportStatus.textContent = followError;
       bankImportPreviewStatus.textContent = followError;
       openBankImportPreviewModal();
-
       return;
     }
 
@@ -1986,7 +1613,6 @@ function confirmBankImport(options = {}) {
     if (updateStatus) {
       bankImportStatus.textContent = 'Eklenecek yeni hareket seçilmedi.';
     }
-
     return;
   }
 
@@ -2003,7 +1629,6 @@ function confirmBankImport(options = {}) {
       bankImportStatus.textContent =
         'Transfer kayıtları için her satırda kaynak ve farklı bir karşı kart / hesap seçmelisin.';
     }
-
     openBankImportPreviewModal();
     return;
   }
@@ -2016,13 +1641,11 @@ function confirmBankImport(options = {}) {
     if (updateStatus && bankImportStatus && bankImportPreviewStatus?.textContent) {
       bankImportStatus.textContent = bankImportPreviewStatus.textContent;
     }
-
     openBankImportPreviewModal();
     return;
   }
 
   let changedPaymentAccount = false;
-
   selectedTransactions.forEach(transaction => {
     if (applyTransactionPaymentEffect(transaction, 1)) {
       changedPaymentAccount = true;
@@ -2034,17 +1657,14 @@ function confirmBankImport(options = {}) {
   }
 
   transactions = [...selectedTransactions, ...transactions].sort(compareTransactionsNewestFirst);
-
   selectedTransactions.forEach(item =>
     applyNewTransactionFollow(item, followSelections.get(item.id))
   );
-
   selectedTransactions.forEach(entry => {
     if (entry.debtPaymentId && typeof borcAlacakGelirGiderOdemesiniUygula === 'function') {
       borcAlacakGelirGiderOdemesiniUygula(entry);
     }
   });
-
   persistTransactions({ cloudUpserts: selectedTransactions });
   render();
 
@@ -2058,22 +1678,11 @@ function confirmBankImport(options = {}) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  clearBankImport()
-//  Banka içe aktarım içeriğini temizler.
-// ----------------------------------------------------------------------------
 function clearBankImport() {
   resetBankImportInputState('Banka içe aktarma alanı temizlendi.');
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderBankImportPreview()
-//  Banka içe aktarım önizleme görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderBankImportPreview() {
-
   bankImportPreview.innerHTML = '';
   bankImportPreview.hidden = true;
   renderBankImportPreviewModal();
@@ -2148,7 +1757,6 @@ function renderBankImportPreview() {
     checkbox.checked = item.valid && !item.duplicate;
     checkbox.disabled = !item.valid || item.duplicate;
     row.classList.toggle('selected', checkbox.checked);
-
     checkbox.addEventListener('change', () => {
       row.classList.toggle('selected', checkbox.checked);
     });
@@ -2210,27 +1818,15 @@ function renderBankImportPreview() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  setBankImportPreviewSelection(checked)
-//  Banka içe aktarım önizleme seçim değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setBankImportPreviewSelection(checked) {
   const root = bankImportPreviewList || bankImportPreview;
-
   root.querySelectorAll('.bank-import-check:not(:disabled)').forEach(input => {
     input.checked = checked;
     input.closest('.bank-import-item')?.classList.toggle('selected', checked);
   });
-
   updateBankImportPreviewSummary();
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderBankImportPreviewModal()
-//  Banka içe aktarım önizleme pencere görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderBankImportPreviewModal() {
   if (!bankImportPreviewList) {
     return;
@@ -2247,17 +1843,10 @@ function renderBankImportPreviewModal() {
   pendingBankImports.forEach((item, index) => {
     bankImportPreviewList.append(createBankImportPreviewEditRow(item, index));
   });
-
   updateBankImportPreviewSummary();
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankImportPreviewEditRow(item, index)
-//  Banka içe aktarım önizleme düzenleme satır nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBankImportPreviewEditRow(item, index) {
-
   const row = document.createElement('article');
   row.className = 'bank-import-item bank-import-edit-item';
 
@@ -2280,7 +1869,6 @@ function createBankImportPreviewEditRow(item, index) {
   checkbox.checked = item.valid && !item.duplicate;
   checkbox.disabled = !item.valid || item.duplicate;
   row.classList.toggle('selected', checkbox.checked);
-
   checkbox.addEventListener('change', () => {
     row.classList.toggle('selected', checkbox.checked);
     updateBankImportPreviewSummary();
@@ -2299,7 +1887,6 @@ function createBankImportPreviewEditRow(item, index) {
     meta.textContent = `${item.reason}${item.sourceName ? ` · ${item.sourceName}` : ''}`;
     body.append(title, meta);
     row.append(checkbox, body);
-
     return row;
   }
 
@@ -2361,28 +1948,16 @@ function createBankImportPreviewEditRow(item, index) {
   body.append(mainRow, categoryRow, paymentRow, choiceRow);
 
   row.append(checkbox, body);
-
   return row;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankImportEditField(labelText, control)
-//  Banka içe aktarım düzenleme alan nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBankImportEditField(labelText, control) {
   const label = document.createElement('label');
   label.textContent = labelText;
   label.append(control);
-
   return label;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankImportExtraOptions(item)
-//  Banka içe aktarım ek seçenekler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankImportExtraOptions(item) {
   if (!item.extraOptions) {
     item.extraOptions = {
@@ -2394,52 +1969,36 @@ function getBankImportExtraOptions(item) {
       debtReceivableId: '',
     };
   }
-
   if (
     !Number.isInteger(Number(item.extraOptions.installmentCount)) ||
     Number(item.extraOptions.installmentCount) < 2
   ) {
     item.extraOptions.installmentCount = 2;
   }
-
   return item.extraOptions;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankImportFollowOptions(item)
-//  Banka içe aktarım takip seçenekler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankImportFollowOptions(item) {
   if (!item.followOptions) {
     item.followOptions = { selected: false, listType: 'debt', dueDate: '' };
   }
-
   item.followOptions.selected = Boolean(item.followOptions.selected);
   item.followOptions.listType =
     item.followOptions.listType === 'receivable' ? 'receivable' : 'debt';
   item.followOptions.dueDate = String(item.followOptions.dueDate || '');
-
   return item.followOptions;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankImportOptionalDeck(index, item)
-//  Banka içe aktarım isteğe bağlı deck nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBankImportOptionalDeck(index, item) {
-
-  const extraOptions  = getBankImportExtraOptions(item);
+  const extraOptions = getBankImportExtraOptions(item);
   const followOptions = getBankImportFollowOptions(item);
-  const transferMi    = item.transaction.type === 'transfer';
+  const transferMi = item.transaction.type === 'transfer';
 
   if (transferMi) {
     extraOptions.isInstallment = false;
     extraOptions.isDebtPayment = false;
     extraOptions.debtReceivableId = '';
   }
-
   if (extraOptions.isDebtPayment) {
     extraOptions.isInstallment = false;
   }
@@ -2459,7 +2018,6 @@ function createBankImportOptionalDeck(index, item) {
   const noteInput = noteField.querySelector('input');
   noteInput.value = String(extraOptions.note || '');
   noteInput.disabled = !extraOptions.noteEnabled;
-
   noteInput.addEventListener('input', () => {
     getBankImportExtraOptions(item).note = noteInput.value;
   });
@@ -2470,7 +2028,6 @@ function createBankImportOptionalDeck(index, item) {
   const noteCheckbox = noteToggle.querySelector('input');
   noteCheckbox.checked = Boolean(extraOptions.noteEnabled);
   noteCheckbox.disabled = Boolean(item.duplicate);
-
   noteToggle.addEventListener('change', () => {
     const options = getBankImportExtraOptions(item);
     options.noteEnabled = Boolean(noteCheckbox.checked);
@@ -2501,7 +2058,6 @@ function createBankImportOptionalDeck(index, item) {
   installmentCountInput.value = String(extraOptions.installmentCount || 2);
   installmentCountField.hidden = !extraOptions.isInstallment;
   installmentCountInput.disabled = !extraOptions.isInstallment;
-
   installmentCheckbox.addEventListener('change', () => {
     const options = getBankImportExtraOptions(item);
     options.isInstallment =
@@ -2510,17 +2066,14 @@ function createBankImportOptionalDeck(index, item) {
       item.transaction.type !== 'transfer';
     installmentCountField.hidden = !options.isInstallment;
     installmentCountInput.disabled = !options.isInstallment;
-
     if (options.isInstallment && Number(installmentCountInput.value || 0) < 2) {
       installmentCountInput.value = '2';
     }
   });
-
   installmentCountInput.addEventListener('input', () => {
     const count = Math.max(2, Math.min(60, Math.trunc(Number(installmentCountInput.value || 2))));
     getBankImportExtraOptions(item).installmentCount = count;
   });
-
   installmentCountInput.addEventListener('change', () => {
     const count = Math.max(2, Math.min(60, Math.trunc(Number(installmentCountInput.value || 2))));
     installmentCountInput.value = String(count);
@@ -2542,20 +2095,18 @@ function createBankImportOptionalDeck(index, item) {
       <p data-bank-debt-payment-hint></p>
     </div>`;
   const debtPaymentCheckbox = debtPaymentGroup.querySelector('[data-bank-debt-payment-toggle]');
-  const debtPaymentOptions  = debtPaymentGroup.querySelector('[data-bank-debt-payment-options]');
-  const debtPaymentTarget   = debtPaymentGroup.querySelector('[data-bank-debt-payment-target]');
-  const debtPaymentLabel    = debtPaymentGroup.querySelector('[data-bank-debt-payment-label]');
-  const debtPaymentHint     = debtPaymentGroup.querySelector('[data-bank-debt-payment-hint]');
+  const debtPaymentOptions = debtPaymentGroup.querySelector('[data-bank-debt-payment-options]');
+  const debtPaymentTarget = debtPaymentGroup.querySelector('[data-bank-debt-payment-target]');
+  const debtPaymentLabel = debtPaymentGroup.querySelector('[data-bank-debt-payment-label]');
+  const debtPaymentHint = debtPaymentGroup.querySelector('[data-bank-debt-payment-hint]');
   debtPaymentCheckbox.checked = Boolean(extraOptions.isDebtPayment);
   debtPaymentCheckbox.disabled = Boolean(item.duplicate || transferMi);
   debtPaymentOptions.hidden = !extraOptions.isDebtPayment;
   debtPaymentTarget.disabled = !extraOptions.isDebtPayment;
-
   debtPaymentCheckbox.addEventListener('change', () => {
     const options = getBankImportExtraOptions(item);
     options.isDebtPayment =
       Boolean(debtPaymentCheckbox.checked) && item.transaction.type !== 'transfer';
-
     if (options.isDebtPayment) {
       options.isInstallment = false;
       installmentCheckbox.checked = false;
@@ -2567,23 +2118,19 @@ function createBankImportOptionalDeck(index, item) {
         item.duplicate || item.transaction.type === 'transfer'
       );
     }
-
     debtPaymentOptions.hidden = !options.isDebtPayment;
     debtPaymentTarget.disabled = !options.isDebtPayment;
   });
-
   fillBankImportDebtPaymentOptions(item, debtPaymentTarget, debtPaymentLabel, debtPaymentHint);
   debtPaymentTarget.value = String(extraOptions.debtReceivableId || '');
-
   debtPaymentTarget.addEventListener('change', () => {
     getBankImportExtraOptions(item).debtReceivableId = String(debtPaymentTarget.value || '');
     fillBankImportDebtPaymentOptions(item, debtPaymentTarget, debtPaymentLabel, debtPaymentHint);
   });
 
-  const followControl     = createNewTransactionFollowControl(followOptions);
+  const followControl = createNewTransactionFollowControl(followOptions);
   const followToggleLabel = followControl.querySelector('.transaction-follow-toggle');
-  const followCheckbox    = followToggleLabel?.querySelector('input[type="checkbox"]');
-
+  const followCheckbox = followToggleLabel?.querySelector('input[type="checkbox"]');
   if (followCheckbox) {
     followCheckbox.disabled = Boolean(item.duplicate);
   }
@@ -2597,7 +2144,6 @@ function createBankImportOptionalDeck(index, item) {
   details.append(noteField, installmentGroup, debtPaymentGroup, followControl);
   deck.append(toggles, details);
 
-  // Takip seçenekler verisini eşitler.
   const syncFollowOptions = () => {
     item.followOptions = readNewTransactionFollowControl(deck);
   };
@@ -2608,13 +2154,7 @@ function createBankImportOptionalDeck(index, item) {
   return deck;
 }
 
-
-// ----------------------------------------------------------------------------
-//  fillBankImportDebtPaymentOptions(item, select, label, hint)
-//  Banka içe aktarım borç ödeme seçenekler doldurur.
-// ----------------------------------------------------------------------------
 function fillBankImportDebtPaymentOptions(item, select, label, hint) {
-
   const extraOptions = getBankImportExtraOptions(item);
   const alacakMi = item.transaction?.type === 'income';
   const uygunKayitlar = (typeof borcAlacakKayitlari !== 'undefined' ? borcAlacakKayitlari : [])
@@ -2632,7 +2172,6 @@ function fillBankImportDebtPaymentOptions(item, select, label, hint) {
   if (label) {
     label.textContent = alacakMi ? 'Tahsil edilecek alacak' : 'Ödenecek borç / taksit';
   }
-
   if (select) {
     const seciliKayitId = String(extraOptions.debtReceivableId || select.value || '');
     select.innerHTML = '';
@@ -2646,18 +2185,15 @@ function fillBankImportDebtPaymentOptions(item, select, label, hint) {
         ? 'Kalan alacak kaydı bulunmuyor'
         : 'Kalan borç veya taksit kaydı bulunmuyor';
     select.append(placeholder);
-
     uygunKayitlar.forEach(entry => {
       const option = document.createElement('option');
       option.value = entry.id;
       option.textContent = `${entry.person} · ${borcAlacakListeTuruEtiketi(entry.listType)} · Kalan ${currency.format(entry.amount)}`;
       select.append(option);
     });
-
     select.value = uygunKayitlar.some(entry => entry.id === seciliKayitId) ? seciliKayitId : '';
     extraOptions.debtReceivableId = select.value;
   }
-
   if (hint) {
     const kayit =
       typeof borcAlacakKayitlari !== 'undefined'
@@ -2673,11 +2209,6 @@ function fillBankImportDebtPaymentOptions(item, select, label, hint) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankImportEditInput(index, field, value, type)
-//  Banka içe aktarım düzenleme giriş alanı nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBankImportEditInput(index, field, value, type) {
   const input = document.createElement('input');
   input.type = type;
@@ -2692,23 +2223,14 @@ function createBankImportEditInput(index, field, value, type) {
   input.addEventListener('input', () =>
     updateBankImportTransactionField(index, field, input.value)
   );
-
   input.addEventListener('change', () =>
     updateBankImportTransactionField(index, field, input.value)
   );
-
   return input;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankImportTypeSelect(index, value)
-//  Banka içe aktarım tür seçim nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBankImportTypeSelect(index, value) {
-
   const select = document.createElement('select');
-
   [
     ['income', 'Gelir'],
     ['expense', 'Gider'],
@@ -2719,17 +2241,13 @@ function createBankImportTypeSelect(index, value) {
     option.textContent = label;
     select.append(option);
   });
-
   select.value = ['income', 'expense', 'transfer'].includes(value) ? value : 'expense';
-
   select.addEventListener('change', () => {
     updateBankImportTransactionField(index, 'type', select.value);
 
     const item = pendingBankImports[index];
-
     if (item?.valid) {
       item.transaction.category = transactionCategories[select.value]?.[0] || 'Diğer';
-
       item.transaction.paymentMethod =
         select.value === 'transfer'
           ? 'transfer'
@@ -2737,46 +2255,29 @@ function createBankImportTypeSelect(index, value) {
               paymentAccounts.find(account => account.id === item.transaction.paymentAccountId)
             );
     }
-
     renderBankImportPreviewModal();
   });
-
   return select;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankImportCategorySelect(index, type, value)
-//  Banka içe aktarım kategori seçim nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBankImportCategorySelect(index, type, value) {
   const select = document.createElement('select');
-
   (transactionCategories[type] || transactionCategories.expense).forEach(category => {
     const option = document.createElement('option');
     option.value = category;
     option.textContent = category;
     select.append(option);
   });
-
   select.value = Array.from(select.options).some(option => option.value === value)
     ? value
     : select.options[0]?.value || '';
-
   select.addEventListener('change', () =>
     updateBankImportTransactionField(index, 'category', select.value)
   );
-
   return select;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBankImportPaymentAccountSelect(index, field, value, excludeValue = '')
-//  Banka içe aktarım ödeme hesap seçim nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBankImportPaymentAccountSelect(index, field, value, excludeValue = '') {
-
   const select = document.createElement('select');
 
   const currentValue = String(value || '');
@@ -2800,22 +2301,14 @@ function createBankImportPaymentAccountSelect(index, field, value, excludeValue 
   select.value = Array.from(select.options).some(option => option.value === currentValue)
     ? currentValue
     : '';
-
   select.addEventListener('change', () => {
     updateBankImportTransactionField(index, field, select.value);
     renderBankImportPreviewModal();
   });
-
   return select;
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateBankImportTransactionField(index, field, value)
-//  Banka içe aktarım işlem alan bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateBankImportTransactionField(index, field, value) {
-
   const item = pendingBankImports[index];
 
   if (!item?.valid || !item.transaction) {
@@ -2827,13 +2320,11 @@ function updateBankImportTransactionField(index, field, value) {
     item.transaction.amount = Number.isFinite(amount) && amount > 0 ? Number(amount.toFixed(2)) : 0;
   } else if (field === 'type') {
     item.transaction.type = ['income', 'expense', 'transfer'].includes(value) ? value : 'expense';
-
     if (item.transaction.type === 'transfer') {
       item.transaction.category = transactionCategories.transfer?.[0] || 'Transfer';
       item.transaction.paymentMethod = 'transfer';
     } else {
       item.transaction.transferAccountId = '';
-
       item.transaction.paymentMethod = getPaymentMethodForImportAccount(
         paymentAccounts.find(account => account.id === item.transaction.paymentAccountId)
       );
@@ -2858,7 +2349,6 @@ function updateBankImportTransactionField(index, field, value) {
     );
     item.transaction.paymentMethod =
       item.transaction.type === 'transfer' ? 'transfer' : getPaymentMethodForImportAccount(account);
-
     if (item.transaction.transferAccountId === item.transaction.paymentAccountId) {
       item.transaction.transferAccountId = '';
     }
@@ -2874,13 +2364,7 @@ function updateBankImportTransactionField(index, field, value) {
   updateBankImportPreviewSummary();
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyBankImportAccountToPending(accountId = '')
-//  Bekleyen hedefine banka içe aktarım hesap ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyBankImportAccountToPending(accountId = '') {
-
   const account = accountId ? paymentAccounts.find(item => item.id === accountId) : null;
 
   const paymentMethod = getPaymentMethodForImportAccount(account);
@@ -2909,11 +2393,6 @@ function applyBankImportAccountToPending(accountId = '') {
   renderBankImportPreview();
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyBankImportTransferAccountToPending(accountId = '')
-//  Bekleyen hedefine banka içe aktarım transfer hesap ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyBankImportTransferAccountToPending(accountId = '') {
   const sourceAccount = getBankImportSelectedAccount();
 
@@ -2941,13 +2420,7 @@ function applyBankImportTransferAccountToPending(accountId = '') {
   renderBankImportPreview();
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateBankImportPreviewSummary()
-//  Banka içe aktarım önizleme özet bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateBankImportPreviewSummary() {
-
   const readyCount = pendingBankImports.filter(item => item.valid && !item.duplicate).length;
 
   const selectedCount = bankImportPreviewList
@@ -2992,11 +2465,6 @@ function updateBankImportPreviewSummary() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openBankImportPreviewModal()
-//  Banka içe aktarım önizleme pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openBankImportPreviewModal() {
   renderBankImportPreview();
 
@@ -3011,24 +2479,13 @@ function openBankImportPreviewModal() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeBankImportPreviewModal()
-//  Banka içe aktarım önizleme pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeBankImportPreviewModal() {
   if (bankImportPreviewModal) {
     bankImportPreviewModal.hidden = true;
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankMovements(raw)
-//  Banka hareketler metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankMovements(raw) {
-
   const normalizedRaw = normalizeBankOcrRawText(raw);
 
   const receiptMovements = dedupeBankMovements(parseBankReceipts(normalizedRaw));
@@ -3099,13 +2556,7 @@ function parseBankMovements(raw) {
   return dedupeBankMovements(allMovements);
 }
 
-
-// ----------------------------------------------------------------------------
-//  selectBestBankScreenMovements(raw, movementGroups, rowStartCount = 0)
-//  En iyi banka ekran hareketler öğesini seçer.
-// ----------------------------------------------------------------------------
 function selectBestBankScreenMovements(raw, movementGroups, rowStartCount = 0) {
-
   const groups = (movementGroups || [])
     .map((items, index) => ({ items: dedupeBankMovements(items || []), index }))
     .filter(group => group.items.length);
@@ -3141,11 +2592,6 @@ function selectBestBankScreenMovements(raw, movementGroups, rowStartCount = 0) {
     .sort((left, right) => right.score - left.score || left.index - right.index)[0].items;
 }
 
-
-// ----------------------------------------------------------------------------
-//  isStrictBankCardScreen(raw)
-//  Strict banka kart ekran olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isStrictBankCardScreen(raw) {
   const text = normalizeBankText(raw);
   return (
@@ -3156,12 +2602,6 @@ function isStrictBankCardScreen(raw) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  shouldTrustStructuredBankRows(raw, movements)
-//  Güven structured banka satırlar yapılabilir/gerekli mi diye bakar
-//  (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function shouldTrustStructuredBankRows(raw, movements) {
   if (!movements.length) {
     return false;
@@ -3180,12 +2620,6 @@ function shouldTrustStructuredBankRows(raw, movements) {
   return false;
 }
 
-
-// ----------------------------------------------------------------------------
-//  shouldTrustBankAppTemplateRows(raw, movements)
-//  Güven banka uygulama şablon satırlar yapılabilir/gerekli mi diye bakar
-//  (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function shouldTrustBankAppTemplateRows(raw, movements) {
   if (!movements.length) {
     return false;
@@ -3209,13 +2643,7 @@ function shouldTrustBankAppTemplateRows(raw, movements) {
   return indicators.some(indicator => text.includes(indicator));
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankAppTemplateRows(raw)
-//  Banka uygulama şablon satırlar metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankAppTemplateRows(raw) {
-
   const sourceLines = getBankOcrLines(raw);
 
   const lines = [];
@@ -3250,11 +2678,6 @@ function parseBankAppTemplateRows(raw) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  countBankAppTemplateRowStarts(raw)
-//  Banka uygulama şablon satır starts sayısını bulur.
-// ----------------------------------------------------------------------------
 function countBankAppTemplateRowStarts(raw) {
   const sourceLines = getBankOcrLines(raw);
 
@@ -3281,13 +2704,7 @@ function countBankAppTemplateRowStarts(raw) {
   return starts.length;
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankTemplateRowStart(lines, index)
-//  Banka şablon satır start metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankTemplateRowStart(lines, index) {
-
   const line = String(lines[index] || '').trim();
 
   if (!line || isBankTemplateSoftNoiseLine(line)) {
@@ -3356,13 +2773,7 @@ function parseBankTemplateRowStart(lines, index) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankTemplateDateFromLine(line)
-//  Hat kaynağından banka şablon tarih metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankTemplateDateFromLine(line) {
-
   const text = String(line || '');
 
   const monthRegex =
@@ -3398,11 +2809,6 @@ function parseBankTemplateDateFromLine(line) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasBankTemplateRowEvidence(contextLines, normalizedContext)
-//  Banka şablon satır kanıt var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasBankTemplateRowEvidence(contextLines, normalizedContext) {
   const lines = contextLines || [];
 
@@ -3417,11 +2823,6 @@ function hasBankTemplateRowEvidence(contextLines, normalizedContext) {
   return hasAmount && (hasTitle || rowKeywordCount > 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasBankTemplateLooseRowEvidence(contextLines, normalizedContext)
-//  Banka şablon gevşek satır kanıt var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasBankTemplateLooseRowEvidence(contextLines, normalizedContext) {
   const lines = contextLines || [];
 
@@ -3434,13 +2835,7 @@ function hasBankTemplateLooseRowEvidence(contextLines, normalizedContext) {
   return hasTitle || rowKeywordCount > 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankTemplateBlock(block, start)
-//  Banka şablon blok metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankTemplateBlock(block, start) {
-
   if (!block.length || isBankTemplateNoiseBlock(block)) {
     return null;
   }
@@ -3478,11 +2873,6 @@ function parseBankTemplateBlock(block, start) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractBankTemplateTitle(block, amountDetails, start)
-//  Banka şablon başlık bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractBankTemplateTitle(block, amountDetails, start) {
   const selected = [];
 
@@ -3505,13 +2895,7 @@ function extractBankTemplateTitle(block, amountDetails, start) {
   return cleanBankTitle(selected.slice(0, 2).join(' - ')).slice(0, 90);
 }
 
-
-// ----------------------------------------------------------------------------
-//  inferBankTemplateTransactionType(title, amountDetails, block)
-//  Banka şablon işlem tür çıkarımı yapar.
-// ----------------------------------------------------------------------------
 function inferBankTemplateTransactionType(title, amountDetails, block) {
-
   const text = normalizeBankText(`${title} ${block.join(' ')}`);
 
   if (/\bodeme\b.{0,24}\btesekkur\b/.test(text)) {
@@ -3551,11 +2935,6 @@ function inferBankTemplateTransactionType(title, amountDetails, block) {
   return inferTransactionType(title, amountDetails.sign, amountDetails.hasExplicitSign);
 }
 
-
-// ----------------------------------------------------------------------------
-//  isBankTemplateTitleLine(value)
-//  Banka şablon başlık hat olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isBankTemplateTitleLine(value) {
   const normalized = normalizeBankText(value);
 
@@ -3581,11 +2960,6 @@ function isBankTemplateTitleLine(value) {
   return !/^\d+(?:\s+\d{1,2})?$/.test(normalized);
 }
 
-
-// ----------------------------------------------------------------------------
-//  isBankTemplateNoiseBlock(block)
-//  Banka şablon gürültü blok olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isBankTemplateNoiseBlock(block) {
   const text = normalizeBankText((block || []).join(' '));
 
@@ -3607,12 +2981,6 @@ function isBankTemplateNoiseBlock(block) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  isBankTemplateHardStopLine(value)
-//  Banka şablon hard durak hat olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isBankTemplateHardStopLine(value) {
   const text = normalizeBankText(value);
 
@@ -3632,12 +3000,6 @@ function isBankTemplateHardStopLine(value) {
   return hardStops.some(keyword => text === keyword || text.includes(keyword));
 }
 
-
-// ----------------------------------------------------------------------------
-//  isBankTemplateSoftNoiseLine(value)
-//  Banka şablon soft gürültü hat olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isBankTemplateSoftNoiseLine(value) {
   const text = normalizeBankText(value);
 
@@ -3659,11 +3021,6 @@ function isBankTemplateSoftNoiseLine(value) {
   return softNoise.some(keyword => text === keyword || text.includes(keyword));
 }
 
-
-// ----------------------------------------------------------------------------
-//  dedupeBankMovements(movements)
-//  Banka hareketler tekrarlarını ayıklar.
-// ----------------------------------------------------------------------------
 function dedupeBankMovements(movements) {
   const accepted = [];
 
@@ -3682,13 +3039,7 @@ function dedupeBankMovements(movements) {
   return accepted;
 }
 
-
-// ----------------------------------------------------------------------------
-//  areSameBankMovement(left, right)
-//  Aynı banka hareket olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function areSameBankMovement(left, right) {
-
   if (!left || !right) {
     return false;
   }
@@ -3740,7 +3091,6 @@ function areSameBankMovement(left, right) {
   }
 
   let overlap = 0;
-
   leftTokens.forEach(token => {
     if (rightTokens.has(token)) {
       overlap += 1;
@@ -3750,11 +3100,6 @@ function areSameBankMovement(left, right) {
   return overlap / smallerSize >= 0.55;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankMovementTimeKey(movement)
-//  Banka hareket saat anahtar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankMovementTimeKey(movement) {
   const raw = `${movement?.raw || ''} ${movement?.transactionAt || ''}`;
 
@@ -3765,17 +3110,10 @@ function getBankMovementTimeKey(movement) {
   }
 
   const compactMatch = normalizeBankText(raw).match(/\b([01]?\d|2[0-3])\s*([0-5]\d)\b/);
-
   return compactMatch ? `${compactMatch[1].padStart(2, '0')}:${compactMatch[2]}` : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankMovementDedupeTitle(movement)
-//  Banka hareket dedupe başlık değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankMovementDedupeTitle(movement) {
-
   const rawTitle = `${movement?.title || ''} ${movement?.raw || ''}`;
 
   const withoutMoney = rawTitle
@@ -3816,13 +3154,7 @@ function getBankMovementDedupeTitle(movement) {
     .join(' ');
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeBankOcrRawText(raw)
-//  Banka metin tanıma ham metin metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeBankOcrRawText(raw) {
-
   const lines = String(raw || '')
     .replace(/[−–—]/g, '-')
     .replace(/[|¦]/g, ' ')
@@ -3844,9 +3176,9 @@ function normalizeBankOcrRawText(raw) {
 
   if (hasPerMovementBalance) {
     for (let index = 1; index < lines.length; index += 1) {
-      const dateWithDetail  = lines[index].match(/^(\d{1,2})\s+(.+)$/);
+      const dateWithDetail = lines[index].match(/^(\d{1,2})\s+(.+)$/);
       const previousAmounts = findUsableMoneyMatchesInLine(lines[index - 1] || '');
-      const currentAmounts  = findUsableMoneyMatchesInLine(lines[index]);
+      const currentAmounts = findUsableMoneyMatchesInLine(lines[index]);
 
       if (
         dateWithDetail &&
@@ -3882,11 +3214,6 @@ function normalizeBankOcrRawText(raw) {
   return lines.join('\n');
 }
 
-
-// ----------------------------------------------------------------------------
-//  fixCommonBankOcrTokens(value)
-//  Common banka metin tanıma anahtarlar düzeltmesini yapar.
-// ----------------------------------------------------------------------------
 function fixCommonBankOcrTokens(value) {
   return String(value || '')
     .replace(/^\s*0\s*(?:=|g|D)\s+(?=[A-Za-zÇĞİÖŞÜçğıöşü])/i, '05 ')
@@ -3911,11 +3238,6 @@ function fixCommonBankOcrTokens(value) {
     .replace(/\b[0O]DEME\b/gi, 'ÖDEME');
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeOcrMoneyCharacters(value)
-//  Metin tanıma para characters metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeOcrMoneyCharacters(value) {
   const text = String(value || '');
   return text.replace(/[oO]/g, (char, index, source) => {
@@ -3927,16 +3249,10 @@ function normalizeOcrMoneyCharacters(value) {
       !before || /[\d.,+\-₺]/.test(before) || (/\s/.test(before) && /[\d.,]/.test(after));
 
     const afterLooksNumeric = !after || /[\d.,\s₺TLTRY+\-]/i.test(after);
-
     return beforeLooksNumeric && afterLooksNumeric ? '0' : char;
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankOcrLines(raw)
-//  Banka metin tanıma hatlar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankOcrLines(raw) {
   return String(raw || '')
     .split(/\r?\n/)
@@ -3948,31 +3264,15 @@ function getBankOcrLines(raw) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasAnyBankKeyword(normalizedText, keywords)
-//  Herhangi banka keyword var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasAnyBankKeyword(normalizedText, keywords) {
   const text = normalizeBankText(normalizedText);
   return keywords.some(keyword => text.includes(keyword));
 }
 
-
-// ----------------------------------------------------------------------------
-//  isIgnoredBankOcrLine(value)
-//  İgnored banka metin tanıma hat olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isIgnoredBankOcrLine(value) {
   return hasAnyBankKeyword(value, BANK_OCR_IGNORE_KEYWORDS);
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasBankRowContext(value)
-//  Banka satır bağlam var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasBankRowContext(value) {
   return (
     hasAnyBankKeyword(value, BANK_OCR_ROW_KEYWORDS) ||
@@ -3980,13 +3280,7 @@ function hasBankRowContext(value) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseMobileBankOcrRows(raw)
-//  Mobil banka metin tanıma satırlar metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseMobileBankOcrRows(raw) {
-
   const lines = getBankOcrLines(raw);
 
   const starts = [];
@@ -4009,17 +3303,11 @@ function parseMobileBankOcrRows(raw) {
 
       const block = lines.slice(start.index, nextStart);
       const previousLines = lines.slice(Math.max(0, start.index - 16), start.index);
-
       return parseMobileBankOcrBlock(block, start, previousLines);
     })
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  countMobileBankOcrStarts(lines)
-//  Mobil banka metin tanıma starts sayısını bulur.
-// ----------------------------------------------------------------------------
 function countMobileBankOcrStarts(lines) {
   const starts = [];
 
@@ -4034,13 +3322,7 @@ function countMobileBankOcrStarts(lines) {
   return starts.length;
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseSignedBankOcrAmounts(raw)
-//  İmzalı banka metin tanıma tutarlar metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseSignedBankOcrAmounts(raw) {
-
   const lines = getBankOcrLines(raw);
 
   const movements = [];
@@ -4094,13 +3376,7 @@ function parseSignedBankOcrAmounts(raw) {
   return dedupeBankMovements(movements);
 }
 
-
-// ----------------------------------------------------------------------------
-//  findSignedBankAmountDate(line, contextLines)
-//  İmzalı banka tutar tarih öğesini bulur.
-// ----------------------------------------------------------------------------
 function findSignedBankAmountDate(line, contextLines) {
-
   const lineDate = findDateMatch(line);
 
   if (lineDate) {
@@ -4144,11 +3420,6 @@ function findSignedBankAmountDate(line, contextLines) {
   return '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  findDayMonthDateInText(value)
-//  Metin içindeki gün ay tarih öğesini bulur.
-// ----------------------------------------------------------------------------
 function findDayMonthDateInText(value) {
   const currentYear = Number(getTurkeyTodayISO().slice(0, 4));
 
@@ -4174,11 +3445,6 @@ function findDayMonthDateInText(value) {
   return buildIsoDate(year, month, day);
 }
 
-
-// ----------------------------------------------------------------------------
-//  findDayAndMonthAnywhereInText(value)
-//  Gün ve metin içindeki ay anywhere öğesini bulur.
-// ----------------------------------------------------------------------------
 function findDayAndMonthAnywhereInText(value) {
   const text = String(value || '');
 
@@ -4199,17 +3465,10 @@ function findDayAndMonthAnywhereInText(value) {
   const yearMatch = text.match(/\b20\d{2}\b/);
 
   const year = yearMatch ? Number(yearMatch[0]) : Number(getTurkeyTodayISO().slice(0, 4));
-
   return buildIsoDate(year, month, day);
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractSignedBankAmountTitle(line, match)
-//  İmzalı banka tutar başlık bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractSignedBankAmountTitle(line, match) {
-
   const source = String(line || '');
 
   const amountStart = Number(match?.index || source.indexOf(match?.text || ''));
@@ -4254,13 +3513,7 @@ function extractSignedBankAmountTitle(line, match) {
   return title.slice(0, 90);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getMobileBankRowStart(line, lines, index)
-//  Mobil banka satır start değerini döndürür.
-// ----------------------------------------------------------------------------
 function getMobileBankRowStart(line, lines, index) {
-
   const text = String(line || '').trim();
 
   const match = text.match(/^(\d{1,2})(?:\s+|$)(.*)$/);
@@ -4326,13 +3579,7 @@ function getMobileBankRowStart(line, lines, index) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseMobileBankOcrBlock(block, start, previousLines = [])
-//  Mobil banka metin tanıma blok metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseMobileBankOcrBlock(block, start, previousLines = []) {
-
   const amountDetails = findBankMovementAmount(block);
 
   if (!amountDetails) {
@@ -4363,13 +3610,7 @@ function parseMobileBankOcrBlock(block, start, previousLines = []) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildMobileBankOcrDate(block, day, previousLines = [])
-//  Mobil banka metin tanıma tarih yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildMobileBankOcrDate(block, day, previousLines = []) {
-
   const currentDate = getTurkeyTodayISO();
 
   const currentYear = Number(currentDate.slice(0, 4));
@@ -4389,7 +3630,6 @@ function buildMobileBankOcrDate(block, day, previousLines = []) {
 
     if (!year) {
       const yearMatch = String(line || '').match(/\b20\d{2}\b/);
-
       if (yearMatch) {
         year = Number(yearMatch[0]);
       }
@@ -4406,7 +3646,6 @@ function buildMobileBankOcrDate(block, day, previousLines = []) {
 
       if (!year) {
         const yearMatch = String(line || '').match(/\b20\d{2}\b/);
-
         if (yearMatch) {
           year = Number(yearMatch[0]);
         }
@@ -4420,10 +3659,8 @@ function buildMobileBankOcrDate(block, day, previousLines = []) {
 
   if (!month) {
     const dateMatch = findDateMatch(context);
-
     if (dateMatch) {
       const parsed = parseBankDate(dateMatch.text);
-
       if (parsed) {
         return parsed;
       }
@@ -4436,13 +3673,7 @@ function buildMobileBankOcrDate(block, day, previousLines = []) {
   return buildIsoDate(year, month, day);
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractMobileBankOcrTitle(block, amountDetails, day)
-//  Mobil banka metin tanıma başlık bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractMobileBankOcrTitle(block, amountDetails, day) {
-
   const titleLines = [];
 
   block.forEach((line, index) => {
@@ -4495,11 +3726,6 @@ function extractMobileBankOcrTitle(block, amountDetails, day) {
   ).slice(0, 90);
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankScreenshotMovements(raw)
-//  Banka ekran görüntüsü hareketler metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankScreenshotMovements(raw) {
   const lines = getBankOcrLines(raw);
 
@@ -4527,13 +3753,7 @@ function parseBankScreenshotMovements(raw) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankScreenshotDateAt(lines, index)
-//  Banka ekran görüntüsü tarih metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankScreenshotDateAt(lines, index) {
-
   const line = lines[index] || '';
 
   const sameLine = parseBankScreenshotDateFromLine(line);
@@ -4572,7 +3792,6 @@ function parseBankScreenshotDateAt(lines, index) {
 
     if (!year) {
       const yearMatch = candidate.match(/\b20\d{2}\b/);
-
       if (yearMatch) {
         year = Number(yearMatch[0]);
         continue;
@@ -4581,7 +3800,6 @@ function parseBankScreenshotDateAt(lines, index) {
 
     if (!time) {
       const timeMatch = candidate.match(/\b([01]?\d|2[0-3])[:.][0-5]\d\b/);
-
       if (timeMatch) {
         time = timeMatch[0].replace('.', ':');
       }
@@ -4599,13 +3817,7 @@ function parseBankScreenshotDateAt(lines, index) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankScreenshotDateFromLine(line)
-//  Hat kaynağından banka ekran görüntüsü tarih metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankScreenshotDateFromLine(line) {
-
   const text = String(line || '');
 
   const normalized = normalizeBankText(text);
@@ -4643,11 +3855,6 @@ function parseBankScreenshotDateFromLine(line) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBankMonthNumber(value)
-//  Banka ay sayı değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBankMonthNumber(value) {
   const text = normalizeBankText(value);
 
@@ -4671,15 +3878,9 @@ function getBankMonthNumber(value) {
   const foundIndex = months.findIndex(aliases =>
     aliases.some(alias => text === alias || tokens.includes(alias))
   );
-
   return foundIndex >= 0 ? foundIndex + 1 : 0;
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankScreenshotBlock(block, dateInfo)
-//  Banka ekran görüntüsü blok metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankScreenshotBlock(block, dateInfo) {
   const amountDetails = findBankMovementAmount(block);
 
@@ -4702,13 +3903,7 @@ function parseBankScreenshotBlock(block, dateInfo) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  findBankMovementAmount(block)
-//  Banka hareket tutar öğesini bulur.
-// ----------------------------------------------------------------------------
 function findBankMovementAmount(block) {
-
   const candidates = [];
 
   block.forEach((line, lineIndex) => {
@@ -4759,10 +3954,10 @@ function findBankMovementAmount(block) {
     });
   });
 
-  const explicitCandidates         = candidates.filter(item => item.explicit && !item.looksBalance);
-  const unsignedCandidates         = candidates.filter(item => !item.explicit && !item.looksBalance);
+  const explicitCandidates = candidates.filter(item => item.explicit && !item.looksBalance);
+  const unsignedCandidates = candidates.filter(item => !item.explicit && !item.looksBalance);
   const positiveExplicitCandidates = explicitCandidates.filter(item => item.sign > 0);
-  const blockText                  = (block || []).join(' ');
+  const blockText = (block || []).join(' ');
 
   if (
     positiveExplicitCandidates.length &&
@@ -4790,11 +3985,6 @@ function findBankMovementAmount(block) {
   return null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  findUsableMoneyMatchesInLine(line)
-//  Hat içindeki kullanılabilir para eşleşmeler öğesini bulur.
-// ----------------------------------------------------------------------------
 function findUsableMoneyMatchesInLine(line) {
   const normalized = normalizeBankText(line);
 
@@ -4822,11 +4012,6 @@ function findUsableMoneyMatchesInLine(line) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  adjustBankAmountDetailsForContext(details, line, match)
-//  Bağlam için adjust banka tutar ayrıntılar işlemini yapar.
-// ----------------------------------------------------------------------------
 function adjustBankAmountDetailsForContext(details, line, match) {
   if (!details) {
     return null;
@@ -4853,11 +4038,6 @@ function adjustBankAmountDetailsForContext(details, line, match) {
   return details;
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasBankIncomeContext(value)
-//  Banka gelir bağlam var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasBankIncomeContext(value) {
   const text = normalizeBankText(value);
 
@@ -4875,11 +4055,6 @@ function hasBankIncomeContext(value) {
   return incomeKeywords.some(keyword => text.includes(keyword));
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasBankExpenseContext(value)
-//  Banka gider bağlam var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasBankExpenseContext(value) {
   const text = normalizeBankText(value);
 
@@ -4898,12 +4073,6 @@ function hasBankExpenseContext(value) {
   return expenseKeywords.some(keyword => text.includes(keyword));
 }
 
-
-// ----------------------------------------------------------------------------
-//  isBankBalanceAmountMatch(line, match)
-//  Banka bakiye tutar eşleşme olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isBankBalanceAmountMatch(line, match) {
   const text = String(line || '');
 
@@ -4920,13 +4089,7 @@ function isBankBalanceAmountMatch(line, match) {
   return false;
 }
 
-
-// ----------------------------------------------------------------------------
-//  isLikelyBankNoiseAmount(line, match, details)
-//  Olası banka gürültü tutar olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isLikelyBankNoiseAmount(line, match, details) {
-
   const amountText = String(match?.text || '').trim();
 
   const source = String(line || '');
@@ -4987,13 +4150,7 @@ function isLikelyBankNoiseAmount(line, match, details) {
   return false;
 }
 
-
-// ----------------------------------------------------------------------------
-//  findMoneyMatchesInLine(line)
-//  Hat içindeki para eşleşmeler öğesini bulur.
-// ----------------------------------------------------------------------------
 function findMoneyMatchesInLine(line) {
-
   const text = normalizeOcrMoneyCharacters(line);
 
   const moneyPattern =
@@ -5029,13 +4186,7 @@ function findMoneyMatchesInLine(line) {
   return matches;
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractBankMovementTitle(block, amountDetails)
-//  Banka hareket başlık bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractBankMovementTitle(block, amountDetails) {
-
   const ignoredWords = [...BANK_OCR_IGNORE_KEYWORDS, ...BANK_OCR_BALANCE_KEYWORDS, 'tekrarla'];
 
   const cleanedLines = block
@@ -5079,13 +4230,7 @@ function extractBankMovementTitle(block, amountDetails) {
   ).slice(0, 90);
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseLooseBankMovementRows(raw)
-//  Gevşek banka hareket satırlar metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseLooseBankMovementRows(raw) {
-
   const lines = getBankOcrLines(raw);
 
   const joinedRows = [];
@@ -5100,15 +4245,12 @@ function parseLooseBankMovementRows(raw) {
     }
 
     const row = [line];
-
     for (let offset = 1; offset <= 5 && index + offset < lines.length; offset += 1) {
       row.push(lines[index + offset]);
-
       if (findBankMovementAmount(row)) {
         break;
       }
     }
-
     joinedRows.push(row.join(' '));
   }
 
@@ -5141,13 +4283,7 @@ function parseLooseBankMovementRows(raw) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankReceipts(raw)
-//  Banka fişler metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankReceipts(raw) {
-
   const text = String(raw || '');
 
   const normalized = normalizeBankText(text);
@@ -5200,13 +4336,7 @@ function parseBankReceipts(raw) {
   ];
 }
 
-
-// ----------------------------------------------------------------------------
-//  findReceiptAmountDetails(raw)
-//  Fiş tutar ayrıntılar öğesini bulur.
-// ----------------------------------------------------------------------------
 function findReceiptAmountDetails(raw) {
-
   const lines = String(raw || '')
     .split(/\r?\n/)
     .map(line => line.trim())
@@ -5245,13 +4375,7 @@ function findReceiptAmountDetails(raw) {
   return extractLabeledAmountFromText(raw) || extractAmountFromText(raw);
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractReceiptAmountFromLine(line)
-//  Hat kaynağından fiş tutar bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractReceiptAmountFromLine(line) {
-
   const moneySource = String.raw`([+-]?\s*(?:₺\s*)?(?:\d{1,3}(?:[.\s]\d{3})+|\d+)(?:[,.]\d{1,2})?\s*(?:TL|TRY|₺)?)`;
 
   const patterns = [
@@ -5270,7 +4394,6 @@ function extractReceiptAmountFromLine(line) {
 
     if (match) {
       const parsed = parseBankAmount(match[1]);
-
       if (parsed) {
         return { ...parsed, match: match[1], index: match.index || 0 };
       }
@@ -5280,13 +4403,7 @@ function extractReceiptAmountFromLine(line) {
   return extractAmountFromText(line);
 }
 
-
-// ----------------------------------------------------------------------------
-//  inferReceiptType(raw, amountLine = '', amountDetails = null)
-//  Fiş tür çıkarımı yapar.
-// ----------------------------------------------------------------------------
 function inferReceiptType(raw, amountLine = '', amountDetails = null) {
-
   if (amountDetails?.sign < 0) {
     return 'expense';
   }
@@ -5325,11 +4442,6 @@ function inferReceiptType(raw, amountLine = '', amountDetails = null) {
   return 'expense';
 }
 
-
-// ----------------------------------------------------------------------------
-//  findReceiptDate(raw)
-//  Fiş tarih öğesini bulur.
-// ----------------------------------------------------------------------------
 function findReceiptDate(raw) {
   const text = String(raw || '');
 
@@ -5353,17 +4465,10 @@ function findReceiptDate(raw) {
   }
 
   const dateMatch = findDateMatch(text);
-
   return dateMatch ? parseBankDate(dateMatch.text) : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  findReceiptTitle(raw)
-//  Fiş başlık öğesini bulur.
-// ----------------------------------------------------------------------------
 function findReceiptTitle(raw) {
-
   const text = String(raw || '');
 
   const lines = text
@@ -5440,18 +4545,11 @@ function findReceiptTitle(raw) {
   return cleanBankTitle(merchantLine || 'Banka Dekontu');
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractReceiptField(lines, labels)
-//  Fiş alan bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractReceiptField(lines, labels) {
-
   const normalizedLabels = labels.map(normalizeBankText);
 
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
-
     for (const label of labels) {
       const pattern = new RegExp(
         `${escapeRegExp(label)}\\s*:\\s*([^:]+?)(?=\\s+[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ\\s/.-]{1,40}\\s*:|$)`,
@@ -5494,12 +4592,6 @@ function extractReceiptField(lines, labels) {
   return '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  shouldReadReceiptFieldContinuation(label)
-//  Read fiş alan devam yapılabilir/gerekli mi diye bakar (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function shouldReadReceiptFieldContinuation(label) {
   const normalized = normalizeBankText(label);
   return (
@@ -5509,11 +4601,6 @@ function shouldReadReceiptFieldContinuation(label) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getReceiptFieldContinuation(lines, index)
-//  Fiş alan devam değerini döndürür.
-// ----------------------------------------------------------------------------
 function getReceiptFieldContinuation(lines, index) {
   const nextLine = cleanBankTitle(lines[index + 1] || '');
 
@@ -5539,22 +4626,11 @@ function getReceiptFieldContinuation(lines, index) {
   return nextLine;
 }
 
-
-// ----------------------------------------------------------------------------
-//  escapeRegExp(value)
-//  Reg exp içindeki özel karakterleri kaçışlar.
-// ----------------------------------------------------------------------------
 function escapeRegExp(value) {
   return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankCsv(raw)
-//  Banka CSV metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankCsv(raw) {
-
   const delimiter = detectCsvDelimiter(raw);
 
   if (!delimiter) {
@@ -5659,11 +4735,6 @@ function parseBankCsv(raw) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankText(raw)
-//  Banka metin metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankText(raw) {
   const lines = raw
     .split(/\r?\n/)
@@ -5684,13 +4755,7 @@ function parseBankText(raw) {
   return parseBankTextChunks(blocks);
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankTextChunks(chunks)
-//  Banka metin chunks metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankTextChunks(chunks) {
-
   return chunks
     .map(chunk => {
       const normalized = normalizeBankText(chunk);
@@ -5731,13 +4796,7 @@ function parseBankTextChunks(chunks) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  detectCsvDelimiter(raw)
-//  CSV delimiter durumunu algılar.
-// ----------------------------------------------------------------------------
 function detectCsvDelimiter(raw) {
-
   const lines = raw
     .split(/\r?\n/)
     .map(line => line.trim())
@@ -5772,13 +4831,7 @@ function detectCsvDelimiter(raw) {
   return bestDelimiter;
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseDelimitedLine(line, delimiter)
-//  Delimited hat metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseDelimitedLine(line, delimiter) {
-
   const cells = [];
 
   let current = '';
@@ -5811,15 +4864,9 @@ function parseDelimitedLine(line, delimiter) {
   }
 
   cells.push(current.trim());
-
   return cells;
 }
 
-
-// ----------------------------------------------------------------------------
-//  findHeaderIndex(headers, includes, excludes = [])
-//  Üst bilgi sıra öğesini bulur.
-// ----------------------------------------------------------------------------
 function findHeaderIndex(headers, includes, excludes = []) {
   return headers.findIndex(
     header =>
@@ -5828,13 +4875,7 @@ function findHeaderIndex(headers, includes, excludes = []) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCsvAmountDetails(row, amountIndex, debitIndex, creditIndex)
-//  CSV tutar ayrıntılar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCsvAmountDetails(row, amountIndex, debitIndex, creditIndex) {
-
   const credit = creditIndex >= 0 ? parseBankAmount(row[creditIndex]) : null;
 
   const debit = debitIndex >= 0 ? parseBankAmount(row[debitIndex]) : null;
@@ -5864,13 +4905,7 @@ function getCsvAmountDetails(row, amountIndex, debitIndex, creditIndex) {
   return amount;
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractLabeledAmountFromText(text)
-//  Metin kaynağından labeled tutar bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractLabeledAmountFromText(text) {
-
   const amountSource = String.raw`([+-]?\s*(?:₺\s*)?(?:\d{1,3}(?:[.\s]\d{3})+|\d+)(?:[,.]\d{1,2})?\s*(?:TL|TRY|₺)?)`;
 
   const patterns = [
@@ -5901,13 +4936,7 @@ function extractLabeledAmountFromText(text) {
   return null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractAmountFromText(text)
-//  Metin kaynağından tutar bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractAmountFromText(text) {
-
   const amountPattern =
     /[+-]?\s*(?:₺\s*)?(?:\d{1,3}(?:[.\s]\d{3})+|\d+)(?:[,.]\d{1,2})?\s*(?:TL|TRY|₺)?/gi;
 
@@ -5926,7 +4955,6 @@ function extractAmountFromText(text) {
       }
 
       const hasMoneySignal = isMoneyLikeAmount(candidate.match);
-
       return hasMoneySignal || candidate.amount >= 1000;
     });
 
@@ -5947,23 +4975,11 @@ function extractAmountFromText(text) {
   return candidates[candidates.length - 1];
 }
 
-
-// ----------------------------------------------------------------------------
-//  isMoneyLikeAmount(value)
-//  Para like tutar olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isMoneyLikeAmount(value) {
   return /[+-]|₺|TL|TRY|[.,]\d{1,2}\b|\d{1,3}(?:[.\s]\d{3})+/i.test(String(value || ''));
 }
 
-
-// ----------------------------------------------------------------------------
-//  isLikelySequenceOrTimeAmount(source, candidate)
-//  Olası sıra veya saat tutar olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isLikelySequenceOrTimeAmount(source, candidate) {
-
   const text = String(source || '');
 
   const index = candidate.index || 0;
@@ -5992,13 +5008,7 @@ function isLikelySequenceOrTimeAmount(source, candidate) {
   return false;
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankAmount(input)
-//  Banka tutar metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankAmount(input) {
-
   const original = String(input || '').trim();
 
   if (!/\d/.test(original)) {
@@ -6072,11 +5082,6 @@ function parseBankAmount(input) {
   return { amount: Math.abs(amount), sign, hasExplicitSign };
 }
 
-
-// ----------------------------------------------------------------------------
-//  findDateMatch(input)
-//  Tarih eşleşme öğesini bulur.
-// ----------------------------------------------------------------------------
 function findDateMatch(input) {
   const text = String(input || '');
 
@@ -6097,13 +5102,7 @@ function findDateMatch(input) {
   return null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseBankDate(input)
-//  Banka tarih metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseBankDate(input) {
-
   const dateMatch = findDateMatch(input);
 
   if (!dateMatch) {
@@ -6142,11 +5141,6 @@ function parseBankDate(input) {
   return buildIsoDate(parts[2], parts[1], parts[0]);
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildIsoDate(yearValue, monthValue, dayValue)
-//  ISO tarih yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildIsoDate(yearValue, monthValue, dayValue) {
   let year = Number(yearValue);
 
@@ -6165,13 +5159,7 @@ function buildIsoDate(yearValue, monthValue, dayValue) {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  cleanBankTitle(title)
-//  Banka başlık temizliğini yapar.
-// ----------------------------------------------------------------------------
 function cleanBankTitle(title) {
-
   return String(title || '')
     .replace(/^\s*\d{1,2}\s+(?=[A-ZÇĞİÖŞÜa-zçğıöşü])/u, ' ')
     .replace(/(\bGIDEN\s+FAST\b.+?)\s+-\s+GELEN\s+FAST\b.*$/i, '$1')
@@ -6207,11 +5195,6 @@ function cleanBankTitle(title) {
     .trim();
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildBankTitleFromRow(row, usedIndexes)
-//  Satır kaynağından banka başlık yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildBankTitleFromRow(row, usedIndexes) {
   return row
     .filter((cell, index) => cell && !usedIndexes.includes(index))
@@ -6219,13 +5202,7 @@ function buildBankTitleFromRow(row, usedIndexes) {
     .trim();
 }
 
-
-// ----------------------------------------------------------------------------
-//  inferTransactionType(title, sign = 1, hasExplicitSign = false)
-//  İşlem tür çıkarımı yapar.
-// ----------------------------------------------------------------------------
 function inferTransactionType(title, sign = 1, hasExplicitSign = false) {
-
   if (sign < 0) {
     return 'expense';
   }
@@ -6235,7 +5212,6 @@ function inferTransactionType(title, sign = 1, hasExplicitSign = false) {
   }
 
   const text = normalizeBankText(title);
-
   if (/\bodeme\b.{0,24}\btesekkur\b/.test(text)) {
     return 'income';
   }
@@ -6260,13 +5236,7 @@ function inferTransactionType(title, sign = 1, hasExplicitSign = false) {
   return incomeKeywords.some(keyword => text.includes(keyword)) ? 'income' : 'expense';
 }
 
-
-// ----------------------------------------------------------------------------
-//  categorizeBankTransaction(title, type)
-//  Categorize banka işlem işlemini yapar.
-// ----------------------------------------------------------------------------
 function categorizeBankTransaction(title, type) {
-
   const text = normalizeBankText(title);
 
   if (type === 'transfer') {
@@ -6344,11 +5314,6 @@ function categorizeBankTransaction(title, type) {
   return 'Diğer';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionSignature(item)
-//  İşlem imza değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionSignature(item) {
   const time = getTransactionTime(item) || '';
   return [
@@ -6362,11 +5327,6 @@ function getTransactionSignature(item) {
   ].join('|');
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeBankText(value)
-//  Banka metin metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeBankText(value) {
   const map = {
     ç: 'c',
@@ -6386,11 +5346,6 @@ function normalizeBankText(value) {
     .trim();
 }
 
-
-// ----------------------------------------------------------------------------
-//  isValidTransaction(item)
-//  Geçerli işlem olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isValidTransaction(item) {
   return (
     item &&

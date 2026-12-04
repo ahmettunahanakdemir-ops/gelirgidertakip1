@@ -1,15 +1,3 @@
-/* ============================================================================
-   Akış Bütçe — Duyarlı PWA overrides
-   ----------------------------------------------------------------------------
-   Bu dosya duyarlı pwa overrides ile ilgili görünüm (stil) kurallarını
-   içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bu dosyada 68 bölüm vardır; her bölüm
-   "---------- N. Bölüm adı ----------" satırıyla başlar.
-   ============================================================================ */
-
-/* ---------- 1. Uyarlama: genişliği en az 1280px olan ekranlar ---------- */
 @media (min-width: 1280px) {
   html:not(.history-compact-layout) #historyView .history-filters > #historySearchButton,
   html:not(.history-compact-layout) #historyView .history-filters > #clearHistoryRangeButton,
@@ -37,9 +25,6 @@
     padding-bottom: 0 !important;
   }
 }
-
-
-/* ---------- 2. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     .workspace {
@@ -238,7 +223,6 @@
     }
   }
 }
-
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     .topbar {
@@ -291,7 +275,6 @@
     }
   }
 }
-
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     .topbar {
@@ -417,9 +400,6 @@ select,
 textarea {
   font: inherit;
 }
-
-
-/* ---------- 3. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   html,
   body,
@@ -714,9 +694,6 @@ textarea {
     -webkit-overflow-scrolling: touch;
   }
 }
-
-
-/* ---------- 4. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (display-mode: standalone) and (max-width: 768px) {
   .workspace {
     padding-top: max(14px, env(safe-area-inset-top)) !important;
@@ -728,9 +705,6 @@ textarea {
     top: max(16px, env(safe-area-inset-top)) !important;
   }
 }
-
-
-/* ---------- 5. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   .topbar {
     padding: 78px 16px 16px !important;
@@ -748,9 +722,6 @@ textarea {
     max-width: min(150px, calc(100vw - 110px)) !important;
   }
 }
-
-
-/* ---------- 6. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #appShell,
   .app-shell {
@@ -884,9 +855,6 @@ textarea {
     justify-self: center !important;
   }
 }
-
-
-/* ---------- 7. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .transaction-item,
   .recent-transactions-modal .transaction-item,
@@ -928,9 +896,6 @@ textarea {
     font-size: 0.82rem !important;
   }
 }
-
-
-/* ---------- 8. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .workspace {
     padding-top: max(8px, env(safe-area-inset-top)) !important;
@@ -1013,8 +978,6 @@ textarea {
   }
 }
 
-
-/* ---------- 9. Pencere kart  (html[data-theme='dark'] .modal-card inpu) ---------- */
 html[data-theme='dark'] .modal-card input,
 html[data-theme='dark'] .modal-card select,
 html[data-theme='dark'] .modal-card textarea,
@@ -1047,9 +1010,6 @@ body[data-theme='dark'] .panel option {
   color: #f4fbff !important;
   background: #0d1a27 !important;
 }
-
-
-/* ---------- 10. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .topbar {
     padding-top: 62px !important;
@@ -1084,9 +1044,6 @@ body[data-theme='dark'] .panel option {
     font-size: clamp(0.92rem, 4vw, 1.18rem) !important;
   }
 }
-
-
-/* ---------- 11. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .workspace {
     padding-top: max(6px, env(safe-area-inset-top)) !important;
@@ -1193,9 +1150,6 @@ body[data-theme='dark'] .panel option {
     text-align: center !important;
   }
 }
-
-
-/* ---------- 12. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .topbar {
     padding: 44px 14px 14px !important;
@@ -1225,9 +1179,6 @@ body[data-theme='dark'] .panel option {
     font-size: clamp(0.82rem, 3.35vw, 1.05rem) !important;
   }
 }
-
-
-/* ---------- 13. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     .topbar {
@@ -1242,8 +1193,6 @@ body[data-theme='dark'] .panel option {
   }
 }
 
-
-/* ---------- 14. Pencere kart  (html[data-theme='dark'] .modal-card labe) ---------- */
 html[data-theme='dark'] .modal-card label,
 body[data-theme='dark'] .modal-card label,
 html[data-theme='dark'] .profile-form label,
@@ -1289,19 +1238,14 @@ body[data-theme='dark'] .profile-form option {
   color: #f7fbff !important;
   background: #0b1824 !important;
 }
-
 .cloud-backup-card {
   align-items: center;
 }
-
 .cloud-backup-card .primary-btn {
   width: auto;
   min-width: 132px;
   padding-inline: 26px;
 }
-
-
-/* ---------- 15. Uyarlama: genişliği en fazla 680px olan ekranlar ---------- */
 @media (max-width: 680px) {
   .cloud-backup-card {
     align-items: stretch;
@@ -1311,9 +1255,6 @@ body[data-theme='dark'] .profile-form option {
     width: 100%;
   }
 }
-
-
-/* ---------- 16. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .topbar > div:first-child {
     padding-left: 42px !important;
@@ -1336,9 +1277,6 @@ body[data-theme='dark'] .profile-form option {
     white-space: nowrap !important;
   }
 }
-
-
-/* ---------- 17. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .topbar > div:first-child {
     padding-left: 38px !important;
@@ -1351,9 +1289,6 @@ body[data-theme='dark'] .profile-form option {
     font-size: clamp(0.68rem, 2.9vw, 0.88rem) !important;
   }
 }
-
-
-/* ---------- 18. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .payment-card,
   .payment-card.bank_account,
@@ -1386,9 +1321,6 @@ body[data-theme='dark'] .profile-form option {
     font-size: 0.73rem !important;
   }
 }
-
-
-/* ---------- 19. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .payment-card,
   .payment-card.bank_account,
@@ -1421,9 +1353,6 @@ body[data-theme='dark'] .profile-form option {
     font-size: 0.68rem !important;
   }
 }
-
-
-/* ---------- 20. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .payment-account-list {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1551,9 +1480,6 @@ body[data-theme='dark'] .profile-form option {
     -webkit-text-fill-color: #111111 !important;
   }
 }
-
-
-/* ---------- 21. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   .payment-card,
   .payment-card.bank_account,
@@ -1576,9 +1502,6 @@ body[data-theme='dark'] .profile-form option {
     font-size: 0.72rem !important;
   }
 }
-
-
-/* ---------- 22. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #paymentAccountRecordsModal .modal-card.modal-layout-standard {
     display: grid !important;
@@ -1673,7 +1596,6 @@ body[data-theme='dark'] .profile-form option {
     margin: 0 !important;
   }
 }
-
 .category-summary-heading {
   display: flex !important;
   align-items: flex-start !important;
@@ -1681,9 +1603,6 @@ body[data-theme='dark'] .profile-form option {
   gap: 16px !important;
   flex-wrap: wrap !important;
 }
-
-
-/* ---------- 23. Özet kategori süzgeç etiket  (.summary-category-filter-label) ---------- */
 .summary-category-filter-label {
   display: grid !important;
   gap: 7px !important;
@@ -1694,7 +1613,6 @@ body[data-theme='dark'] .profile-form option {
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
 }
-
 .summary-category-filter {
   width: 100% !important;
   min-height: 44px !important;
@@ -1719,23 +1637,15 @@ body[data-theme='dark'] .summary-category-filter {
   border-color: rgba(151, 183, 199, 0.18) !important;
   color: #e8f2f0 !important;
 }
-
-
-/* ---------- 24. Kategori satır gelir  (.category-row-income .category-bar span) ---------- */
 .category-row-income .category-bar span {
   background: linear-gradient(90deg, #22c55e, #86efac) !important;
 }
-
 .category-row-transfer .category-bar span {
   background: linear-gradient(90deg, #38bdf8, #7dd3fc) !important;
 }
-
 .category-row-all .category-bar span {
   background: linear-gradient(90deg, #14b8a6, #facc15) !important;
 }
-
-
-/* ---------- 25. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .category-summary-heading {
     flex-direction: column !important;
@@ -1747,8 +1657,6 @@ body[data-theme='dark'] .summary-category-filter {
   }
 }
 
-
-/* ---------- 26. Historyview  (#historyView) ---------- */
 #historyView,
 #historyView .history-panel,
 #historyView .panel,
@@ -1763,7 +1671,6 @@ body[data-theme='dark'] .summary-category-filter {
 #historyView .panel {
   overflow-x: hidden !important;
 }
-
 #historyView .history-heading {
   display: grid !important;
   grid-template-columns: 1fr !important;
@@ -1771,7 +1678,6 @@ body[data-theme='dark'] .summary-category-filter {
   align-items: stretch !important;
   width: 100% !important;
 }
-
 #historyView .history-heading > div:first-child {
   width: 100% !important;
   min-width: 0 !important;
@@ -1779,7 +1685,6 @@ body[data-theme='dark'] .summary-category-filter {
   margin: 0 !important;
   padding: 0 !important;
 }
-
 #historyView .history-filters {
   width: 100% !important;
   display: grid !important;
@@ -1799,7 +1704,6 @@ body[data-theme='dark'] .summary-category-filter {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-
 #historyView .history-filters > .range-filter {
   display: grid !important;
   grid-template-rows: 18px 44px !important;
@@ -1841,15 +1745,11 @@ body[data-theme='dark'] .summary-category-filter {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
-
 #historyView .history-filters > #searchInput {
   padding-left: 44px !important;
   padding-right: 14px !important;
   background-position: 16px center !important;
 }
-
-
-/* ---------- 27. Uyarlama: genişliği en az 769px olan ekranlar ---------- */
 @media (min-width: 769px) {
   #historyView .history-filters > .range-filter:nth-of-type(1) {
     grid-area: start !important;
@@ -1886,9 +1786,6 @@ body[data-theme='dark'] .summary-category-filter {
     grid-area: pdf !important;
   }
 }
-
-
-/* ---------- 28. Uyarlama: genişliği en az 1700px olan ekranlar ---------- */
 @media (min-width: 1700px) {
   html #historyView .history-filters {
     grid-template-columns:
@@ -1906,9 +1803,6 @@ body[data-theme='dark'] .summary-category-filter {
     grid-template-areas: 'start end type payment account searchInput searchBtn clear recent excel pdf' !important;
   }
 }
-
-
-/* ---------- 29. Uyarlama: genişliği en fazla 1699px olan ekranlar, genişliği en az 1200px olan ekranlar ---------- */
 @media (min-width: 1200px) and (max-width: 1699px) {
   html #historyView .history-filters {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
@@ -1918,9 +1812,6 @@ body[data-theme='dark'] .summary-category-filter {
       'excel pdf . . . .' !important;
   }
 }
-
-
-/* ---------- 30. Uyarlama: genişliği en fazla 1199px olan ekranlar, genişliği en az 769px olan ekranlar ---------- */
 @media (min-width: 769px) and (max-width: 1199px) {
   html #historyView .history-filters {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -1932,9 +1823,6 @@ body[data-theme='dark'] .summary-category-filter {
       'excel pdf .' !important;
   }
 }
-
-
-/* ---------- 31. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   html #historyView .history-filters {
     grid-template-columns: 1fr !important;
@@ -1943,9 +1831,6 @@ body[data-theme='dark'] .summary-category-filter {
     grid-area: auto !important;
   }
 }
-
-
-/* ---------- 32. Yerel yedek kart  (.local-backup-card) ---------- */
 .local-backup-card {
   margin-top: 12px !important;
 }
@@ -1963,9 +1848,6 @@ html[data-theme='dark'] #localBackupDownloadButton,
 body[data-theme='dark'] #localBackupDownloadButton {
   background: rgba(10, 23, 34, 0.82) !important;
 }
-
-
-/* ---------- 33. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .cloud-backup-card,
   .local-backup-card {
@@ -1980,8 +1862,6 @@ body[data-theme='dark'] #localBackupDownloadButton {
   }
 }
 
-
-/* ---------- 34. Sayfa kökü ---------- */
 html.auth-logged-out,
 body.auth-logged-out {
   width: 100% !important;
@@ -2023,18 +1903,13 @@ html.auth-logged-out .modal-backdrop,
 html.auth-logged-out .pdf-preview-overlay {
   display: none !important;
 }
-
 .local-backup-import-card {
   margin-top: 12px !important;
 }
-
 #localBackupImportButton {
   min-width: 138px !important;
   border-color: rgba(20, 184, 166, 0.32) !important;
 }
-
-
-/* ---------- 35. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   #localBackupImportButton {
     width: 100% !important;
@@ -2055,15 +1930,11 @@ body {
   -webkit-text-size-adjust: 100% !important;
   text-size-adjust: 100% !important;
 }
-
 #paymentAccountRecordsModal #paymentAccountRecordsPeriodFilter {
   -webkit-appearance: menulist !important;
   appearance: auto !important;
   touch-action: manipulation;
 }
-
-
-/* ---------- 36. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView,
   #cardsView .view-shell,
@@ -2145,9 +2016,6 @@ body {
     text-size-adjust: 100% !important;
   }
 }
-
-
-/* ---------- 37. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   #cardsView .payment-card,
   #cardsView .payment-card.bank_account,
@@ -2160,9 +2028,6 @@ body {
     padding: 15px 104px 15px 15px !important;
   }
 }
-
-
-/* ---------- 38. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   #cardsView .payment-card,
   #cardsView .payment-card.bank_account,
@@ -2203,14 +2068,10 @@ body {
     max-height: 28px !important;
   }
 }
-
-
-/* ---------- 39. Varlık grafik panel  (.wealth-chart-panel .wealth-chart) ---------- */
 .wealth-chart-panel .wealth-chart {
   width: min(300px, 100%) !important;
   height: auto !important;
 }
-
 .wealth-chart-panel .wealth-chart > div {
   width: 66% !important;
   height: 66% !important;
@@ -2219,12 +2080,10 @@ body {
   box-sizing: border-box !important;
   overflow: hidden !important;
 }
-
 .wealth-chart-panel .wealth-chart span {
   font-size: 0.78rem !important;
   line-height: 1.05 !important;
 }
-
 .wealth-chart-panel .wealth-chart strong {
   display: block !important;
   max-width: 100% !important;
@@ -2233,9 +2092,6 @@ body {
   overflow: hidden !important;
   text-align: center !important;
 }
-
-
-/* ---------- 40. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .wealth-chart-panel .wealth-chart-layout {
     gap: 18px !important;
@@ -2258,9 +2114,6 @@ body {
     font-size: clamp(1.02rem, 4.55vw, 1.34rem) !important;
   }
 }
-
-
-/* ---------- 41. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .wealth-chart-panel .wealth-chart {
     width: min(330px, calc(100vw - 34px)) !important;
@@ -2276,14 +2129,12 @@ body {
     line-height: 1.01 !important;
   }
 }
-
 .wealth-chart-panel .wealth-chart > div {
   width: 70% !important;
   height: 70% !important;
   padding: 10px !important;
   overflow: visible !important;
 }
-
 .wealth-chart-panel .wealth-chart strong {
   max-width: none !important;
   width: max-content !important;
@@ -2297,9 +2148,6 @@ body {
   transform: scaleX(0.96) !important;
   transform-origin: center center !important;
 }
-
-
-/* ---------- 42. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .wealth-chart-panel .wealth-chart > div {
     width: 60% !important;
@@ -2312,9 +2160,6 @@ body {
     transform: scaleX(0.96) !important;
   }
 }
-
-
-/* ---------- 43. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .wealth-chart-panel .wealth-chart > div {
     width: 61% !important;
@@ -2324,9 +2169,6 @@ body {
     font-size: clamp(0.92rem, 4.6vw, 1.16rem) !important;
   }
 }
-
-
-/* ---------- 44. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .payment-account-list,
   .payment-account-list {
@@ -2490,9 +2332,6 @@ body {
     -webkit-text-fill-color: #991b1b !important;
   }
 }
-
-
-/* ---------- 45. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   #cardsView .payment-card,
   #cardsView .payment-card.bank_account,
@@ -2536,9 +2375,6 @@ body {
     max-width: 104px !important;
   }
 }
-
-
-/* ---------- 46. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .payment-card,
   #cardsView .payment-card.bank_account,
@@ -2734,9 +2570,6 @@ body {
     font-weight: 900 !important;
   }
 }
-
-
-/* ---------- 47. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   #cardsView .payment-card,
   #cardsView .payment-card.bank_account,
@@ -2806,14 +2639,10 @@ body {
     font-size: 0.59rem !important;
   }
 }
-
-
-/* ---------- 48. Ödeme kart  (.payment-card.credit_card .payment-card-) ---------- */
 .payment-card.credit_card .payment-card-details.credit-card-details {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 8px 10px !important;
 }
-
 .payment-card.credit_card .payment-card-details.credit-card-details > div {
   min-width: 0 !important;
 }
@@ -2822,9 +2651,6 @@ body {
 .payment-card.credit_card .payment-card-details.credit-card-details strong {
   overflow-wrap: break-word !important;
 }
-
-
-/* ---------- 49. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .payment-card.credit_card .payment-card-details.credit-card-details,
   .payment-card.credit_card .payment-card-details.credit-card-details {
@@ -2845,9 +2671,6 @@ body {
     max-height: 2.1em !important;
   }
 }
-
-
-/* ---------- 50. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   #cardsView .payment-card.credit_card .payment-card-details.credit-card-details,
   .payment-card.credit_card .payment-card-details.credit-card-details {
@@ -2864,7 +2687,6 @@ body {
     font-size: 0.52rem !important;
   }
 }
-
 .payment-card.credit_card .payment-card-details span {
   white-space: pre-line !important;
 }
@@ -2873,9 +2695,6 @@ body {
 #cardsView .payment-card.credit_card .payment-card-note {
   visibility: hidden !important;
 }
-
-
-/* ---------- 51. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .payment-card.credit_card .payment-card-details span,
   .payment-card.credit_card .payment-card-details span {
@@ -2889,9 +2708,6 @@ body {
     visibility: hidden !important;
   }
 }
-
-
-/* ---------- 52. Ödeme kart  (.payment-card.credit_card .payment-card-) ---------- */
 .payment-card.credit_card .payment-card-details.credit-card-details {
   grid-template-columns: 0.9fr 0.9fr 0.9fr 1.3fr !important;
 }
@@ -2913,9 +2729,6 @@ body {
 #cardsView .payment-card.credit_card .payment-card-note {
   display: none !important;
 }
-
-
-/* ---------- 53. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .payment-card.credit_card .payment-card-details.credit-card-details,
   .payment-card.credit_card .payment-card-details.credit-card-details {
@@ -2938,9 +2751,6 @@ body {
     white-space: nowrap !important;
   }
 }
-
-
-/* ---------- 54. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   #cardsView .payment-card.credit_card .payment-card-details.credit-card-details,
   .payment-card.credit_card .payment-card-details.credit-card-details {
@@ -2957,9 +2767,6 @@ body {
     font-size: 0.5rem !important;
   }
 }
-
-
-/* ---------- 55. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   html[data-theme='light'] #cardsView .payment-card .payment-card-actions .ghost-btn,
   html[data-theme='light'] .payment-card .payment-card-actions .ghost-btn,
@@ -3026,7 +2833,6 @@ body {
     border-color: rgba(4, 120, 87, 0.4) !important;
   }
 }
-
 @media (max-width: 768px) {
   #cardsView,
   .cards-view,
@@ -3112,9 +2918,6 @@ body {
     font-size: 0.67rem !important;
   }
 }
-
-
-/* ---------- 56. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     #cardsView .payment-account-list,
@@ -3144,9 +2947,6 @@ body {
     }
   }
 }
-
-
-/* ---------- 57. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   #transactionList .transaction-item,
   #recentTransactionsList .transaction-item,
@@ -3195,9 +2995,6 @@ body {
     max-width: 100% !important;
   }
 }
-
-
-/* ---------- 58. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView,
   #cardsView .view-section,
@@ -3459,9 +3256,6 @@ body {
     justify-content: center !important;
   }
 }
-
-
-/* ---------- 59. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   #cardsView .payment-account-list,
   .payment-account-list {
@@ -3560,9 +3354,6 @@ body {
     padding-inline: 5px !important;
   }
 }
-
-
-/* ---------- 60. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     #cardsView .payment-card h3,
@@ -3592,9 +3383,6 @@ body {
     }
   }
 }
-
-
-/* ---------- 61. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #cardsView .panel,
   #cardsView .panel-body,
@@ -3867,9 +3655,6 @@ body {
     justify-content: center !important;
   }
 }
-
-
-/* ---------- 62. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   #cardsView .payment-account-list,
   .payment-account-list {
@@ -3957,9 +3742,6 @@ body {
     font-size: 0.66rem !important;
   }
 }
-
-
-/* ---------- 63. Tarayıcı desteğine göre: (-webkit-touch-callout: none) ---------- */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     #cardsView .payment-account-list,
@@ -3981,12 +3763,10 @@ body {
     }
   }
 }
-
 html {
   background:
     radial-gradient(circle at top left, rgba(20, 184, 166, 0.1), transparent 34%), #eef7f4 !important;
 }
-
 body {
   background:
     linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
@@ -3994,11 +3774,9 @@ body {
     radial-gradient(circle at top left, rgba(20, 184, 166, 0.1), transparent 36%),
     var(--bg) !important;
 }
-
 body:has(#appShell:not([hidden])) {
   overflow: hidden !important;
 }
-
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 768px) {
     html,
@@ -4141,9 +3919,6 @@ body:has(#appShell:not([hidden])) {
     }
   }
 }
-
-
-/* ---------- 64. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   @supports (-webkit-touch-callout: none) {
     .topbar {
@@ -4173,7 +3948,6 @@ body {
   max-width: 100%;
   overflow-x: hidden !important;
 }
-
 body {
   min-width: 0;
 }
@@ -4208,9 +3982,6 @@ body {
 .modal-card {
   overflow-wrap: anywhere;
 }
-
-
-/* ---------- 65. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   #appShell.app-shell:not([hidden]),
   .app-shell:not([hidden]),
@@ -4354,9 +4125,6 @@ body {
     grid-column: span 2 !important;
   }
 }
-
-
-/* ---------- 66. Uyarlama: genişliği en fazla 1200px olan ekranlar, genişliği en az 981px olan ekranlar ---------- */
 @media (max-width: 1200px) and (min-width: 981px) {
   #historyView .history-heading {
     grid-template-columns: 1fr !important;
@@ -4367,9 +4135,6 @@ body {
     grid-template-columns: 1fr !important;
   }
 }
-
-
-/* ---------- 67. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #appShell.app-shell:not([hidden]),
   .app-shell:not([hidden]),
@@ -4393,9 +4158,6 @@ body {
     pointer-events: none;
   }
 }
-
-
-/* ---------- 68. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .login-screen {
     align-items: start !important;

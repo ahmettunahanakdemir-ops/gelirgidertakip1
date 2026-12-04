@@ -1,15 +1,3 @@
-/* ============================================================================
-   Akış Bütçe — Mobil görüntü alanı
-   ----------------------------------------------------------------------------
-   Bu dosya mobil görüntü alanı ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Sayfa kökü
-     2. Uyarlama: genişliği en fazla 980px olan ekranlar
-   ============================================================================ */
-
-/* ---------- 1. Sayfa kökü ---------- */
 /* Keep the installed iPhone viewport edge-to-edge and controls inside safe areas. */
 html.startup-splash-active,
 html.startup-splash-active body {
@@ -21,8 +9,6 @@ html.startup-splash-active[data-theme='dark'] body {
   background-color: #091118 !important;
 }
 
-
-/* ---------- 2. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px), (display-mode: standalone) {
   .app-splash-screen {
     inset: 0;

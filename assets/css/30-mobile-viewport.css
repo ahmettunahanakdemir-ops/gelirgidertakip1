@@ -1,30 +1,14 @@
-/* ============================================================================
-   Akış Bütçe — Mobil görüntü alanı
-   ----------------------------------------------------------------------------
-   Bu dosya mobil görüntü alanı ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Sayfa kökü
-     2. Tarayıcı desteğine göre: (appearance: base-select) and selector(::picker(select))
-     3. Uyarlama: genişliği en fazla 980px olan ekranlar
-   ============================================================================ */
-
-/* ---------- 1. Sayfa kökü ---------- */
 /* Menus keep stable rows and their own touch/wheel scroll. */
 html.modern-budget body #historySearchModal .custom-filter-select {
   display: block !important;
   min-width: 0;
 }
-
 html.modern-budget body #historySearchModal select.native-filter-source {
   display: none !important;
 }
-
 html.modern-budget .custom-filter-menu[popover] {
   margin: 0 !important;
 }
-
 html.modern-budget .custom-filter-select.is-open .custom-filter-menu {
   grid-auto-rows: max-content;
   align-content: start;
@@ -39,7 +23,6 @@ html.modern-budget .custom-filter-select.is-open .custom-filter-menu {
   color: var(--text);
   border-color: var(--stroke);
 }
-
 html.modern-budget .custom-filter-menu .custom-filter-option {
   flex-shrink: 0;
   min-height: 44px;
@@ -49,14 +32,10 @@ html.modern-budget .custom-filter-menu .custom-filter-option {
   color: var(--text);
   border-radius: 8px;
 }
-
 html.modern-budget .custom-filter-option:is(:hover, :focus-visible, .is-active) {
   background: var(--accent-soft);
   color: var(--accent);
 }
-
-
-/* ---------- 2. Tarayıcı desteğine göre: (appearance: base-select) and selector(::picker(select)) ---------- */
 @supports (appearance: base-select) and selector(::picker(select)) {
   html.modern-budget :is(#appShell, #settingsView, .modal-backdrop) select::picker(select) {
     max-block-size: min(20rem, calc(var(--mobile-visual-height, 100dvh) - 80px));
@@ -64,9 +43,6 @@ html.modern-budget .custom-filter-option:is(:hover, :focus-visible, .is-active) 
     touch-action: pan-y;
   }
 }
-
-
-/* ---------- 3. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget body .modal-backdrop:not([hidden]):not(.assistant-inline-import) {
     position: fixed !important;
@@ -178,4 +154,15 @@ html.modern-budget .custom-filter-option:is(:hover, :focus-visible, .is-active) 
     flex: 0 0 auto;
     margin: 4px 12px !important;
   }
+}
+#entryDebtPaymentOptions > label[hidden] { display: none !important; }
+#entryDebtPaymentOptions summary { cursor: pointer; padding: 10px; }
+#entryDebtPaymentAdditional { max-height: min(240px, 36dvh); overflow-y: auto; overscroll-behavior: contain; }
+#entryDebtPaymentAdditional > label {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 8px; overflow-wrap: anywhere; border-bottom: 1px solid var(--stroke);
+}
+#entryDebtPaymentAdditional > label > input[type='checkbox'] {
+  flex: 0 0 20px; width: 20px; min-width: 20px; height: 20px;
+  min-height: 20px; margin: 0; accent-color: var(--accent);
 }

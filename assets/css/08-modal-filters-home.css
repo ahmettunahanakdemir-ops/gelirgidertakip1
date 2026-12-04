@@ -1,15 +1,3 @@
-/* ============================================================================
-   Akış Bütçe — Pencere süzgeçler ana sayfa
-   ----------------------------------------------------------------------------
-   Bu dosya pencere süzgeçler ana sayfa ile ilgili görünüm (stil) kurallarını
-   içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bu dosyada 43 bölüm vardır; her bölüm
-   "---------- N. Bölüm adı ----------" satırıyla başlar.
-   ============================================================================ */
-
-/* ---------- 1. Renkler ve temel değişkenler ---------- */
 :root {
   --modal-standard-footer-bg: linear-gradient(
     180deg,
@@ -20,7 +8,6 @@
   --modal-standard-footer-border: rgba(31, 53, 45, 0.1);
   --modal-standard-scrollbar: rgba(23, 128, 95, 0.36);
 }
-
 html[data-theme='dark'] {
   --modal-standard-footer-bg: linear-gradient(
     180deg,
@@ -31,9 +18,6 @@ html[data-theme='dark'] {
   --modal-standard-footer-border: rgba(150, 181, 196, 0.14);
   --modal-standard-scrollbar: rgba(74, 222, 207, 0.34);
 }
-
-
-/* ---------- 2. Pencere backdrop  (.modal-backdrop) ---------- */
 .modal-backdrop {
   display: flex !important;
   align-items: center !important;
@@ -56,23 +40,19 @@ html[data-theme='dark'] {
   overflow: hidden !important;
   box-sizing: border-box !important;
 }
-
 .modal-card.modal-layout-standard.wide-modal {
   width: min(860px, calc(100vw - 36px)) !important;
   max-width: min(860px, calc(100vw - 36px)) !important;
 }
-
 .modal-card.modal-layout-standard:not(.wide-modal) {
   width: min(620px, calc(100vw - 36px)) !important;
   max-width: min(620px, calc(100vw - 36px)) !important;
 }
-
 .modal-card.modal-layout-standard > .modal-fixed-heading {
   flex: 0 0 auto !important;
   width: 100% !important;
   margin: 0 0 12px !important;
 }
-
 .modal-card.modal-layout-standard > .modal-body-scroll {
   flex: 1 1 auto !important;
   min-height: 0 !important;
@@ -85,11 +65,9 @@ html[data-theme='dark'] {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
-
 .modal-card.modal-layout-standard > .modal-body-scroll::-webkit-scrollbar {
   width: 8px;
 }
-
 .modal-card.modal-layout-standard > .modal-body-scroll::-webkit-scrollbar-thumb {
   background: var(--modal-standard-scrollbar);
   border-radius: 999px;
@@ -120,8 +98,6 @@ html[data-theme='dark'] {
   box-sizing: border-box !important;
 }
 
-
-/* ---------- 3. Genericconfirmmodal  (#genericConfirmModal .modal-card > .moda) ---------- */
 #genericConfirmModal .modal-card > .modal-footer-actions,
 #deleteAccountModal .modal-card > .modal-footer-actions,
 #confirmDeleteAccountModal .modal-card > .modal-footer-actions,
@@ -219,9 +195,6 @@ html[data-theme='dark'] {
 .modal-card.modal-layout-standard > .modal-footer-actions > button + button {
   margin-top: 0 !important;
 }
-
-
-/* ---------- 4. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .modal-backdrop {
     padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
@@ -284,16 +257,12 @@ html[data-theme='dark'] {
     min-height: 52px !important;
   }
 }
-
-
-/* ---------- 5. Giriş ekran  (html[data-theme='dark'] .login-screen) ---------- */
 html[data-theme='dark'] .login-screen {
   background:
     radial-gradient(circle at 12% 12%, rgba(20, 184, 166, 0.16), transparent 28%),
     radial-gradient(circle at 88% 6%, rgba(70, 125, 210, 0.12), transparent 26%),
     linear-gradient(180deg, #0b121a 0%, #101922 100%) !important;
 }
-
 html[data-theme='dark'] .login-card {
   background: linear-gradient(180deg, rgba(18, 27, 36, 0.92), rgba(12, 19, 28, 0.88)) !important;
   border-color: rgba(137, 173, 190, 0.18) !important;
@@ -301,7 +270,6 @@ html[data-theme='dark'] .login-card {
     0 24px 64px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
-
 html[data-theme='dark'] .login-copy {
   background:
     radial-gradient(circle at 35% 24%, rgba(42, 210, 189, 0.18), transparent 36%),
@@ -311,25 +279,20 @@ html[data-theme='dark'] .login-copy {
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 18px 40px rgba(0, 0, 0, 0.28) !important;
 }
-
 html[data-theme='dark'] .login-copy::before {
   box-shadow:
     0 24px 58px rgba(0, 0, 0, 0.46),
     0 0 0 1px rgba(123, 224, 207, 0.16) !important;
 }
-
 html[data-theme='dark'] .login-copy::after {
   opacity: 0.18 !important;
 }
 
-
-/* ---------- 6. Oturum panel stack  (html[data-theme='dark'] .auth-panel-stac) ---------- */
 html[data-theme='dark'] .auth-panel-stack,
 html[data-theme='dark'] .auth-panel-heading,
 html[data-theme='dark'] .auth-form {
   color: #eaf7fb !important;
 }
-
 html[data-theme='dark'] .auth-panel-heading h2 {
   color: #f2fbff !important;
 }
@@ -340,8 +303,6 @@ html[data-theme='dark'] .helper-text {
   color: #a9bec8 !important;
 }
 
-
-/* ---------- 7. Yan menü anahtar  (html[data-theme='light'] .sidebar-toggle) ---------- */
 html[data-theme='light'] .sidebar-toggle,
 html[data-theme='light'] .topbar-menu {
   background: linear-gradient(
@@ -370,16 +331,12 @@ html[data-theme='light'] .topbar-menu:hover {
     rgba(223, 241, 237, 0.96)
   ) !important;
 }
-
-
-/* ---------- 8. Giriş ekran  (.login-screen .auth-actions) ---------- */
 .login-screen .auth-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   width: 100%;
 }
-
 .login-screen .auth-actions > button {
   width: 100%;
   min-height: 50px;
@@ -387,7 +344,6 @@ html[data-theme='light'] .topbar-menu:hover {
   border-radius: 14px;
   font-size: 1rem;
 }
-
 .login-screen #forgotPasswordButton {
   display: inline-flex;
   align-items: center;
@@ -401,15 +357,11 @@ html[data-theme='light'] .topbar-menu:hover {
   border: 1px solid rgba(124, 171, 162, 0.28);
   color: #185f5a;
 }
-
 html[data-theme='dark'] .login-screen #forgotPasswordButton {
   background: linear-gradient(180deg, rgba(28, 39, 50, 0.84), rgba(20, 29, 38, 0.78)) !important;
   border: 1px solid rgba(154, 182, 197, 0.14) !important;
   color: #ecf8fb !important;
 }
-
-
-/* ---------- 9. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .login-screen .auth-actions {
     grid-template-columns: 1fr;
@@ -419,16 +371,12 @@ html[data-theme='dark'] .login-screen #forgotPasswordButton {
     min-width: 0;
   }
 }
-
-
-/* ---------- 10. Ödeme hesap süzgeçler  (.payment-account-filters) ---------- */
 .payment-account-filters {
   display: flex;
   align-items: end;
   justify-content: flex-start;
   margin: 0 0 16px;
 }
-
 .payment-account-filter-control {
   display: grid;
   gap: 8px;
@@ -436,17 +384,12 @@ html[data-theme='dark'] .login-screen #forgotPasswordButton {
   color: var(--muted);
   font-weight: 800;
 }
-
 .payment-account-filter-control select {
   width: 100%;
 }
-
 html[data-theme='dark'] .payment-account-filter-control {
   color: #9fb0b7 !important;
 }
-
-
-/* ---------- 11. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .payment-account-filters,
   .payment-account-filter-control {
@@ -454,26 +397,24 @@ html[data-theme='dark'] .payment-account-filter-control {
   }
 }
 
-
-/* ---------- 12. Ödeme kart  (html[data-theme='light'] .payment-card) ---------- */
 html[data-theme='light'] .payment-card,
 html[data-theme='light'] .payment-card.bank_account,
 html[data-theme='light'] .payment-card.cash {
-  --payment-card-text-primary:   #ffffff;
+  --payment-card-text-primary: #ffffff;
   --payment-card-text-secondary: rgba(255, 255, 255, 0.88);
-  --payment-card-text-note:      rgba(255, 255, 255, 0.82);
-  --payment-card-text-income:    #d5fff2;
-  --payment-card-text-expense:   #ffe2da;
+  --payment-card-text-note: rgba(255, 255, 255, 0.82);
+  --payment-card-text-income: #d5fff2;
+  --payment-card-text-expense: #ffe2da;
 }
 
 html[data-theme='dark'] .payment-card,
 html[data-theme='dark'] .payment-card.bank_account,
 html[data-theme='dark'] .payment-card.cash {
-  --payment-card-text-primary:   #f7fbff;
+  --payment-card-text-primary: #f7fbff;
   --payment-card-text-secondary: rgba(244, 249, 255, 0.88);
-  --payment-card-text-note:      rgba(233, 243, 248, 0.82);
-  --payment-card-text-income:    #8ff7d0;
-  --payment-card-text-expense:   #ffb3a3;
+  --payment-card-text-note: rgba(233, 243, 248, 0.82);
+  --payment-card-text-income: #8ff7d0;
+  --payment-card-text-expense: #ffb3a3;
 }
 
 html[data-theme='light'] .payment-card .payment-card-bank,
@@ -531,7 +472,6 @@ html[data-theme='light'] .payment-card .payment-card-actions .success-btn,
 html[data-theme='dark'] .payment-card .payment-card-actions .success-btn {
   color: #f9fffd !important;
 }
-
 html[data-theme='light'] .app-splash-screen {
   background:
     radial-gradient(circle at 14% 12%, rgba(64, 209, 194, 0.2), transparent 22%),
@@ -539,13 +479,9 @@ html[data-theme='light'] .app-splash-screen {
     radial-gradient(circle at 82% 18%, rgba(255, 214, 128, 0.16), transparent 20%),
     linear-gradient(135deg, #f6fcfb 0%, #eef7f5 48%, #edf8f7 100%) !important;
 }
-
-
-/* ---------- 13. Açılış ekranı içerik  (html[data-theme='light'] .splash-content) ---------- */
 html[data-theme='light'] .splash-content {
   color: #102722;
 }
-
 html[data-theme='light'] .splash-logo {
   border: 1px solid rgba(255, 255, 255, 0.62);
   background: linear-gradient(
@@ -561,7 +497,6 @@ html[data-theme='light'] .splash-logo {
   backdrop-filter: blur(10px) saturate(130%);
   -webkit-backdrop-filter: blur(10px) saturate(130%);
 }
-
 html[data-theme='light'] .splash-logo::before {
   content: '';
   position: absolute;
@@ -570,31 +505,26 @@ html[data-theme='light'] .splash-logo::before {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
   pointer-events: none;
 }
-
 html[data-theme='light'] .splash-card-back {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
   border: 1px solid rgba(255, 255, 255, 0.18);
   opacity: 0.82;
 }
-
 html[data-theme='light'] .splash-wallet {
   background: rgba(255, 255, 255, 0.82);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.24),
     0 8px 24px rgba(0, 0, 0, 0.08);
 }
-
 html[data-theme='light'] .splash-wallet-button {
   background: linear-gradient(135deg, rgba(22, 189, 171, 0.96), rgba(10, 156, 144, 0.76));
   box-shadow: 0 10px 22px rgba(10, 104, 97, 0.22);
 }
-
 html[data-theme='light'] .splash-coin {
   box-shadow:
     0 16px 28px rgba(166, 122, 26, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
-
 html[data-theme='light'] .splash-content h1 {
   text-shadow: 0 10px 30px rgba(69, 111, 106, 0.1);
 }
@@ -603,13 +533,9 @@ html[data-theme='light'] .splash-content p,
 html[data-theme='light'] .splash-content small {
   color: #708683;
 }
-
 html[data-theme='light'] .splash-loader {
   background: rgba(30, 80, 74, 0.1);
 }
-
-
-/* ---------- 14. Giriş ekran  (html[data-theme='light'] .login-screen) ---------- */
 html[data-theme='light'] .login-screen {
   background:
     radial-gradient(circle at 10% 12%, rgba(61, 211, 194, 0.16), transparent 24%),
@@ -617,7 +543,6 @@ html[data-theme='light'] .login-screen {
     radial-gradient(circle at 82% 84%, rgba(107, 225, 201, 0.15), transparent 28%),
     linear-gradient(135deg, rgba(252, 255, 255, 0.92), rgba(241, 249, 247, 0.92)) !important;
 }
-
 html[data-theme='light'] .login-card {
   background: linear-gradient(
     145deg,
@@ -629,7 +554,6 @@ html[data-theme='light'] .login-card {
     0 30px 70px rgba(17, 58, 55, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.62) !important;
 }
-
 html[data-theme='light'] .login-copy {
   background:
     radial-gradient(circle at 20% 18%, rgba(95, 225, 205, 0.2), transparent 25%),
@@ -639,7 +563,6 @@ html[data-theme='light'] .login-copy {
     inset 0 1px 0 rgba(255, 255, 255, 0.76),
     0 20px 44px rgba(18, 52, 47, 0.1) !important;
 }
-
 html[data-theme='light'] .login-copy::before {
   opacity: 0.92;
   border-radius: 42px;
@@ -647,12 +570,10 @@ html[data-theme='light'] .login-copy::before {
     0 22px 44px rgba(14, 74, 69, 0.14),
     0 0 0 10px rgba(255, 255, 255, 0.12);
 }
-
 html[data-theme='light'] .login-copy::after {
   opacity: 0.18 !important;
   filter: saturate(0.85) hue-rotate(-6deg);
 }
-
 html[data-theme='dark'] .app-splash-screen {
   background:
     radial-gradient(circle at 14% 12%, rgba(26, 214, 189, 0.18), transparent 24%),
@@ -660,21 +581,15 @@ html[data-theme='dark'] .app-splash-screen {
     radial-gradient(circle at 78% 18%, rgba(242, 193, 89, 0.1), transparent 18%),
     linear-gradient(135deg, #091118 0%, #0d1721 44%, #12202a 100%) !important;
 }
-
 html[data-theme='dark'] .splash-finance-mark {
   color: rgba(120, 222, 208, 0.18) !important;
 }
-
 html[data-theme='dark'] .wallet-mark {
   background: rgba(65, 194, 182, 0.08);
 }
-
-
-/* ---------- 15. Açılış ekranı içerik  (html[data-theme='dark'] .splash-content) ---------- */
 html[data-theme='dark'] .splash-content {
   color: #edf9fb;
 }
-
 html[data-theme='dark'] .splash-logo {
   border: 1px solid rgba(136, 208, 197, 0.16);
   background: linear-gradient(
@@ -691,7 +606,6 @@ html[data-theme='dark'] .splash-logo {
   backdrop-filter: blur(16px) saturate(125%);
   -webkit-backdrop-filter: blur(16px) saturate(125%);
 }
-
 html[data-theme='dark'] .splash-logo::before {
   content: '';
   position: absolute;
@@ -700,29 +614,24 @@ html[data-theme='dark'] .splash-logo::before {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
   pointer-events: none;
 }
-
 html[data-theme='dark'] .splash-card-back {
   background: linear-gradient(135deg, rgba(161, 237, 230, 0.16), rgba(255, 255, 255, 0.06));
   border: 1px solid rgba(255, 255, 255, 0.08);
   opacity: 0.82;
 }
-
 html[data-theme='dark'] .splash-wallet {
   background: rgba(231, 248, 246, 0.84);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.18),
     0 10px 28px rgba(0, 0, 0, 0.18);
 }
-
 html[data-theme='dark'] .splash-wallet-button {
   background: linear-gradient(135deg, rgba(18, 177, 163, 0.9), rgba(18, 177, 163, 0.58));
 }
-
 html[data-theme='dark'] .splash-content h1 {
   color: #eefafd;
   text-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
 }
-
 html[data-theme='dark'] .splash-content h1 span {
   color: #5fe4d0;
 }
@@ -731,13 +640,9 @@ html[data-theme='dark'] .splash-content p,
 html[data-theme='dark'] .splash-content small {
   color: #93a8b0;
 }
-
 html[data-theme='dark'] .splash-loader {
   background: rgba(255, 255, 255, 0.1);
 }
-
-
-/* ---------- 16. Giriş ekran  (html[data-theme='dark'] .login-screen) ---------- */
 html[data-theme='dark'] .login-screen {
   background:
     radial-gradient(circle at 14% 14%, rgba(29, 181, 162, 0.16), transparent 26%),
@@ -745,7 +650,6 @@ html[data-theme='dark'] .login-screen {
     radial-gradient(circle at 82% 88%, rgba(24, 153, 181, 0.1), transparent 22%),
     linear-gradient(135deg, #081018 0%, #0d1620 46%, #121d28 100%) !important;
 }
-
 html[data-theme='dark'] .login-card {
   background: linear-gradient(145deg, rgba(13, 21, 30, 0.72), rgba(13, 20, 30, 0.58)) !important;
   border: 1px solid rgba(140, 176, 194, 0.16) !important;
@@ -753,7 +657,6 @@ html[data-theme='dark'] .login-card {
     0 34px 78px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
-
 html[data-theme='dark'] .login-copy {
   background:
     radial-gradient(circle at 22% 18%, rgba(42, 210, 189, 0.16), transparent 28%),
@@ -762,7 +665,6 @@ html[data-theme='dark'] .login-copy {
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 20px 48px rgba(0, 0, 0, 0.26) !important;
 }
-
 html[data-theme='dark'] .login-copy::before {
   opacity: 0.88;
   border-radius: 42px;
@@ -770,14 +672,10 @@ html[data-theme='dark'] .login-copy::before {
     0 26px 56px rgba(0, 0, 0, 0.42),
     0 0 0 8px rgba(95, 228, 208, 0.05) !important;
 }
-
 html[data-theme='dark'] .login-copy::after {
   opacity: 0.12 !important;
   filter: invert(1) hue-rotate(160deg) saturate(0.75);
 }
-
-
-/* ---------- 17. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .splash-content {
     width: min(94vw, 420px);
@@ -821,14 +719,10 @@ html[data-theme='dark'] .login-copy::after {
     opacity: 0.86;
   }
 }
-
-
-/* ---------- 18. Ödeme kart  (.payment-card .payment-card-amount.incom) ---------- */
 .payment-card .payment-card-amount.income {
   color: #6ef2c8 !important;
   text-shadow: 0 1px 12px rgba(9, 88, 72, 0.2);
 }
-
 .payment-card .payment-card-amount.expense {
   color: #ff9a86 !important;
   text-shadow: 0 1px 12px rgba(111, 36, 23, 0.18);
@@ -855,15 +749,11 @@ html[data-theme='dark'] .payment-card .payment-card-amount.expense,
 body[data-theme='dark'] .payment-card .payment-card-amount.expense {
   color: #ffb3a3 !important;
 }
-
-
-/* ---------- 19. Varlık grafik  (html[data-theme='dark'] .wealth-chart) ---------- */
 html[data-theme='dark'] .wealth-chart {
   box-shadow:
     inset 0 0 0 1px rgba(171, 203, 216, 0.14),
     0 18px 40px rgba(0, 0, 0, 0.24) !important;
 }
-
 html[data-theme='dark'] .wealth-chart > div {
   background: linear-gradient(180deg, rgba(20, 31, 40, 0.96), rgba(15, 24, 32, 0.96)) !important;
   border: 1px solid rgba(149, 185, 200, 0.14);
@@ -871,16 +761,13 @@ html[data-theme='dark'] .wealth-chart > div {
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 8px 22px rgba(0, 0, 0, 0.18);
 }
-
 html[data-theme='dark'] .wealth-chart span {
   color: #9fb0b7 !important;
 }
-
 html[data-theme='dark'] .wealth-chart strong {
   color: #eefafd !important;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
 }
-
 html[data-theme='dark'] .wealth-legend-row {
   background: linear-gradient(180deg, rgba(24, 35, 46, 0.92), rgba(18, 28, 37, 0.88)) !important;
   border: 1px solid rgba(151, 182, 197, 0.16) !important;
@@ -891,7 +778,6 @@ html[data-theme='dark'] .wealth-legend-row strong,
 html[data-theme='dark'] .wealth-legend-row span {
   color: #eef7fb !important;
 }
-
 html[data-theme='dark'] #homeWealthLegend .empty-state {
   background: linear-gradient(180deg, rgba(24, 35, 46, 0.92), rgba(18, 28, 37, 0.88)) !important;
   border: 1px solid rgba(151, 182, 197, 0.16) !important;
@@ -917,8 +803,6 @@ body[data-theme='dark'] .payment-card .payment-card-amount.expense {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.18) !important;
 }
 
-
-/* ---------- 20. Süzgeçler  (.filters select) ---------- */
 .filters select,
 .payment-account-filter-control select,
 .date-filter select,
@@ -1036,8 +920,6 @@ html[data-theme='dark'] .history-heading > .history-filters > select option {
   color: #edf9fb;
 }
 
-
-/* ---------- 21. İşlem tutar  (.transaction-amount.income) ---------- */
 .transaction-amount.income,
 html[data-theme='light'] .transaction-amount.income,
 body[data-theme='light'] .transaction-amount.income,
@@ -1068,8 +950,6 @@ body[data-theme='dark'] .transaction-amount.expense {
   color: #ff9a86 !important;
 }
 
-
-/* ---------- 22. Süzgeçler  (.filters select) ---------- */
 .filters select,
 .payment-account-filter-control select,
 .date-filter select,
@@ -1226,7 +1106,6 @@ body[data-theme='dark'] .history-heading > .history-filters > select option {
   background: #15212b;
   color: #eef9fb;
 }
-
 .history-filters .native-filter-source {
   position: absolute !important;
   width: 1px !important;
@@ -1240,15 +1119,11 @@ body[data-theme='dark'] .history-heading > .history-filters > select option {
   opacity: 0 !important;
   pointer-events: none !important;
 }
-
-
-/* ---------- 23. Özel süzgeç seçim  (.custom-filter-select) ---------- */
 .custom-filter-select {
   position: relative;
   width: 100%;
   min-width: 0;
 }
-
 .custom-filter-trigger {
   width: 100%;
   min-height: 44px;
@@ -1265,7 +1140,6 @@ body[data-theme='dark'] .history-heading > .history-filters > select option {
   position: relative;
   cursor: pointer;
 }
-
 .custom-filter-trigger::after {
   content: '';
   position: absolute;
@@ -1279,18 +1153,15 @@ body[data-theme='dark'] .history-heading > .history-filters > select option {
   opacity: 0.72;
   transition: transform 160ms ease;
 }
-
 .custom-filter-select.is-open .custom-filter-trigger::after {
   transform: translateY(-30%) rotate(-135deg);
 }
-
 .custom-filter-trigger:hover {
   border-color: rgba(45, 184, 169, 0.42);
   box-shadow:
     0 12px 28px rgba(16, 57, 54, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
-
 .custom-filter-trigger:focus-visible {
   outline: none;
   border-color: rgba(33, 188, 171, 0.72);
@@ -1298,7 +1169,6 @@ body[data-theme='dark'] .history-heading > .history-filters > select option {
     0 0 0 4px rgba(26, 199, 180, 0.14),
     0 12px 28px rgba(16, 57, 54, 0.12);
 }
-
 .custom-filter-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -1317,21 +1187,17 @@ body[data-theme='dark'] .history-heading > .history-filters > select option {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-
 .custom-filter-select.is-open .custom-filter-menu {
   display: grid;
   gap: 4px;
 }
-
 .custom-filter-menu::-webkit-scrollbar {
   width: 8px;
 }
-
 .custom-filter-menu::-webkit-scrollbar-thumb {
   background: rgba(39, 155, 144, 0.34);
   border-radius: 999px;
 }
-
 .custom-filter-option {
   width: 100%;
   min-height: 40px;
@@ -1344,11 +1210,9 @@ body[data-theme='dark'] .history-heading > .history-filters > select option {
   font-weight: 700;
   cursor: pointer;
 }
-
 .custom-filter-option:hover {
   background: rgba(34, 196, 177, 0.1);
 }
-
 .custom-filter-option.is-active {
   background: linear-gradient(135deg, rgba(27, 196, 176, 0.16), rgba(20, 184, 166, 0.1));
   color: #0f5e54;
@@ -1405,9 +1269,6 @@ body[data-theme='dark'] .custom-filter-option.is-active {
   background: linear-gradient(135deg, rgba(58, 210, 190, 0.16), rgba(56, 180, 168, 0.08));
   color: #7ef0db;
 }
-
-
-/* ---------- 24. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .history-heading > .history-filters {
     display: grid !important;
@@ -1443,9 +1304,6 @@ body[data-theme='dark'] .custom-filter-option.is-active {
     gap: 6px;
   }
 }
-
-
-/* ---------- 25. Uyarlama: genişliği en fazla 560px olan ekranlar ---------- */
 @media (max-width: 560px) {
   .history-heading > .history-filters .history-search-group {
     grid-template-columns: 1fr !important;
@@ -1476,9 +1334,6 @@ body[data-theme='dark'] .custom-filter-option.is-active {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-
-
-/* ---------- 26. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .modal-card .auth-actions,
   .modal-card .modal-actions,
@@ -1537,7 +1392,6 @@ body:not([data-theme='dark']) #entryModal #entryFormMount,
 body:not([data-theme='dark']) #besModal #besFormMount {
   padding-bottom: 4px !important;
 }
-
 @media (max-width: 768px) {
   html:not([data-theme='dark']) .modal-card .auth-actions,
   html:not([data-theme='dark']) .modal-card .modal-actions,
@@ -1559,13 +1413,11 @@ body:not([data-theme='dark']) #besModal #besFormMount {
     margin-top: 8px !important;
   }
 }
-
 .wealth-chart > div {
   width: 60% !important;
   padding: 14px !important;
   gap: 4px !important;
 }
-
 .wealth-chart strong {
   max-width: 100%;
   white-space: nowrap !important;
@@ -1575,9 +1427,6 @@ body:not([data-theme='dark']) #besModal #besFormMount {
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
-
-
-/* ---------- 27. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .wealth-chart {
     width: min(260px, 100%) !important;
@@ -1591,7 +1440,6 @@ body:not([data-theme='dark']) #besModal #besFormMount {
     font-size: 0.72rem !important;
   }
 }
-
 @media (max-width: 720px) {
   .wealth-chart-layout {
     grid-template-columns: 1fr !important;
@@ -1609,35 +1457,25 @@ body:not([data-theme='dark']) #besModal #besFormMount {
     max-width: 100% !important;
   }
 }
-
-
-/* ---------- 28. Geçmiş panel  (.history-panel) ---------- */
 .history-panel {
   overflow: visible !important;
 }
-
 .history-heading {
   position: relative;
   z-index: 30;
   overflow: visible !important;
 }
-
 .history-heading > .history-filters {
   position: relative;
   z-index: 35;
   overflow: visible !important;
 }
-
-
-/* ---------- 29. Özel süzgeç seçim  (.custom-filter-select) ---------- */
 .custom-filter-select {
   z-index: 36;
 }
-
 .custom-filter-select.is-open {
   z-index: 80;
 }
-
 .custom-filter-menu {
   z-index: 120 !important;
 }
@@ -1648,9 +1486,6 @@ body:not([data-theme='dark']) #besModal #besFormMount {
   position: relative;
   z-index: 1;
 }
-
-
-/* ---------- 30. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   .history-heading > .history-filters {
     overflow-x: auto !important;
@@ -1665,11 +1500,9 @@ body:not([data-theme='dark']) #besModal #besFormMount {
   overflow-y: visible !important;
   scrollbar-width: none !important;
 }
-
 .history-heading > .history-filters::-webkit-scrollbar {
   display: none !important;
 }
-
 @media (min-width: 981px) {
   .history-heading > .history-filters {
     overflow: visible !important;
@@ -1678,31 +1511,23 @@ body:not([data-theme='dark']) #besModal #besFormMount {
     padding-bottom: 0 !important;
   }
 }
-
-
-/* ---------- 31. Özel süzgeç menü  (.custom-filter-menu) ---------- */
 .custom-filter-menu {
   max-height: 240px !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   z-index: 999 !important;
 }
-
 .custom-filter-select[data-for='filterPaymentAccount'] .custom-filter-menu {
   left: 0 !important;
   right: auto !important;
   width: min(420px, calc(100vw - 32px)) !important;
   max-width: min(420px, calc(100vw - 32px)) !important;
 }
-
 .custom-filter-select[data-for='filterPaymentAccount'] .custom-filter-option {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-
-/* ---------- 32. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   .wealth-chart-layout {
     grid-template-columns: 1fr !important;
@@ -1724,9 +1549,6 @@ body:not([data-theme='dark']) #besModal #besFormMount {
     max-width: 100% !important;
   }
 }
-
-
-/* ---------- 33. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   .custom-filter-select[data-for='filterPaymentAccount'] .custom-filter-menu {
     width: min(380px, calc(100vw - 24px)) !important;
@@ -1737,9 +1559,6 @@ body:not([data-theme='dark']) #besModal #besFormMount {
     padding: 10px 12px;
   }
 }
-
-
-/* ---------- 34. Ana sayfa mini sayfalama  (.home-mini-pagination) ---------- */
 .home-mini-pagination {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1748,7 +1567,6 @@ body:not([data-theme='dark']) #besModal #besFormMount {
   margin-top: 8px;
   width: 100%;
 }
-
 .home-mini-pagination > span {
   min-width: 52px;
   text-align: center;
@@ -1756,14 +1574,12 @@ body:not([data-theme='dark']) #besModal #besFormMount {
   font-weight: 900;
   font-family: 'Space Grotesk', sans-serif;
 }
-
 .home-mini-pagination > button {
   width: 100%;
   min-height: 40px !important;
   padding: 9px 12px !important;
   border-radius: 14px !important;
 }
-
 .home-mini-pagination > button:disabled {
   opacity: 0.46;
   cursor: not-allowed;
@@ -1774,9 +1590,6 @@ html[data-theme='dark'] .home-mini-pagination > span,
 body[data-theme='dark'] .home-mini-pagination > span {
   color: #a9bac2 !important;
 }
-
-
-/* ---------- 35. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   .home-mini-pagination {
     grid-template-columns: 1fr;
@@ -1785,17 +1598,12 @@ body[data-theme='dark'] .home-mini-pagination > span {
     order: -1;
   }
 }
-
 .wealth-legend {
   max-height: none;
 }
-
 .wealth-legend-row span {
   min-width: 0;
 }
-
-
-/* ---------- 36. Uyarlama: genişliği en fazla 430px olan ekranlar ---------- */
 @media (max-width: 430px) {
   .payment-account-list {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1885,21 +1693,16 @@ body[data-theme='dark'] .home-mini-pagination > span {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-
 .account-record-item {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
   align-items: center !important;
   gap: 12px !important;
 }
-
 .account-record-item .transaction-side {
   justify-self: end;
   min-width: max-content;
 }
-
-
-/* ---------- 37. Uyarlama: genişliği en fazla 560px olan ekranlar ---------- */
 @media (max-width: 560px) {
   .account-record-item {
     grid-template-columns: 1fr !important;
@@ -1915,9 +1718,6 @@ body[data-theme='dark'] .home-mini-pagination > span {
     margin-left: auto;
   }
 }
-
-
-/* ---------- 38. Ana sayfa özet süzgeç panel  (.home-summary-filter-panel) ---------- */
 .home-summary-filter-panel {
   grid-column: 1 / -1;
   display: grid;
@@ -1929,32 +1729,27 @@ body[data-theme='dark'] .home-mini-pagination > span {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.3));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
-
 .home-summary-filter-panel h3 {
   margin: 0;
   font-size: clamp(1rem, 2vw, 1.2rem);
 }
-
 .home-summary-filter-controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(140px, 1fr)) repeat(2, minmax(130px, auto));
   gap: 10px;
   align-items: end;
 }
-
 .home-summary-filter-controls label {
   display: grid;
   gap: 6px;
   color: var(--muted);
   font-weight: 900;
 }
-
 .home-summary-filter-controls input {
   width: 100%;
   min-height: 44px;
   border-radius: 16px;
 }
-
 .home-summary-filter-controls button {
   min-height: 44px;
   white-space: nowrap;
@@ -1965,17 +1760,11 @@ body[data-theme='dark'] .home-summary-filter-panel {
   border-color: rgba(151, 183, 199, 0.14);
   background: linear-gradient(180deg, rgba(16, 26, 35, 0.56), rgba(13, 22, 31, 0.4));
 }
-
-
-/* ---------- 39. Uyarlama: genişliği en fazla 860px olan ekranlar ---------- */
 @media (max-width: 860px) {
   .home-summary-filter-controls {
     grid-template-columns: 1fr 1fr;
   }
 }
-
-
-/* ---------- 40. Uyarlama: genişliği en fazla 560px olan ekranlar ---------- */
 @media (max-width: 560px) {
   .home-summary-filter-controls {
     grid-template-columns: 1fr;
@@ -1984,25 +1773,17 @@ body[data-theme='dark'] .home-summary-filter-panel {
     padding: 14px;
   }
 }
-
-
-/* ---------- 41. Ana sayfa özet süzgeç bağımsız  (.home-summary-filter-standalone) ---------- */
 .home-summary-filter-standalone {
   display: grid;
   gap: 16px;
   margin-top: 18px;
 }
-
 .home-summary-filter-standalone .compact-heading {
   margin-bottom: 0;
 }
-
 .home-summary-filter-standalone .home-summary-filter-panel {
   margin-top: 0;
 }
-
-
-/* ---------- 42. Uyarlama: genişliği en az 861px olan ekranlar ---------- */
 @media (min-width: 861px) {
   .home-summary-filter-standalone .home-summary-filter-panel {
     padding: 18px;
@@ -2015,22 +1796,16 @@ body[data-theme='dark'] .home-summary-filter-panel {
 #entryView > .content-grid + .content-grid {
   margin-top: 18px;
 }
-
 .home-summary-filter-standalone {
   margin-top: 20px !important;
   margin-bottom: 22px !important;
 }
-
 .home-summary-filter-standalone + .bank-import-panel {
   margin-top: 0 !important;
 }
-
 #entryView .action-panel {
   margin-bottom: 0;
 }
-
-
-/* ---------- 43. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   #entryView > .panel + .panel,
   #entryView > .panel + .content-grid,

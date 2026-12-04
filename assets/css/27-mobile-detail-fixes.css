@@ -1,24 +1,6 @@
-/* ============================================================================
-   Akış Bütçe — Mobil ayrıntı düzeltmeler
-   ----------------------------------------------------------------------------
-   Bu dosya mobil ayrıntı düzeltmeler ile ilgili görünüm (stil) kurallarını
-   içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Kabuk geçmiş daha fazla  (.shell-history-more)
-     2. Uyarlama: genişliği en fazla 980px olan ekranlar
-     3. Uyarlama: genişliği en fazla 600px olan ekranlar
-     4. Uyarlama: genişliği en fazla 340px olan ekranlar
-   ============================================================================ */
-
-/* ---------- 1. Kabuk geçmiş daha fazla  (.shell-history-more) ---------- */
 .shell-history-more {
   display: none;
 }
-
-
-/* ---------- 2. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget #appShell .shell-toolbar .shell-history-more:not([hidden]) {
     display: block;
@@ -140,9 +122,6 @@
     margin: 0 !important;
   }
 }
-
-
-/* ---------- 3. Uyarlama: genişliği en fazla 600px olan ekranlar ---------- */
 @media (max-width: 600px) {
   .assistant-log-tools {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
@@ -226,9 +205,6 @@
     text-align: right;
   }
 }
-
-
-/* ---------- 4. Uyarlama: genişliği en fazla 340px olan ekranlar ---------- */
 @media (max-width: 340px) {
   html.modern-budget[data-active-view='homeView'] #appShell .shell-toolbar {
     grid-template-columns: 92px minmax(0, 1fr) 44px !important;

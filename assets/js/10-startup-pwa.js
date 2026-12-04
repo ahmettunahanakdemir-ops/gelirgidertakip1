@@ -1,18 +1,4 @@
-// ============================================================================
-//  Akış Bütçe — Açılış PWA
-// ----------------------------------------------------------------------------
-//  Bu dosya açılış pwa ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: hideStartupSplash, registerServiceWorker.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  hideStartupSplash()
-//  Açılış açılış ekranı bölümünü gizler.
-// ----------------------------------------------------------------------------
 function hideStartupSplash() {
-
-  // Açılış işlemini tamamlar.
   const finishStartup = () => {
     startupSplashFinished = true;
     document.documentElement.classList.remove('startup-splash-active');
@@ -47,18 +33,12 @@ function hideStartupSplash() {
   }, 2100);
 }
 
-
-// ----------------------------------------------------------------------------
-//  registerServiceWorker()
-//  Hizmet işçi kaydını yapar.
-// ----------------------------------------------------------------------------
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) {
     return;
   }
 
   const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-
   if (!isHttp) {
     return;
   }

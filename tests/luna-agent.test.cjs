@@ -1,74 +1,17 @@
-// ============================================================================
-//  Akış Bütçe — Luna agent.test
-// ----------------------------------------------------------------------------
-//  Bu dosya luna agent.test ile ilgili kodları içerir.
-//  Bu bir test/denetim betiğidir; uygulamanın kendisi değildir.
-//  Başlıca fonksiyonlar: source, test, Element, open, query, remoteTests,
-//  serverTests.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/tests/
-//
-//  Bölümler:
-//    1. İçe aktarmalar
-//    2. Ayarlar, sabitler ve durum
-//    3. Sınıflar ve fonksiyonlar
-//    4. Ayarlar, sabitler ve durum (devam)
-//    5. Fonksiyonlar
-//    6. Başlangıç ve olay bağlantıları
-//    7. Ayarlar, sabitler ve durum (devam)
-//    8. Fonksiyonlar (devam)
-//    9. Başlangıç ve olay bağlantıları (devam)
-//    10. Fonksiyonlar (devam)
-//    11. Başlangıç ve olay bağlantıları (devam)
-// ============================================================================
-
-// ============================================================================
-//  1) İÇE AKTARMALAR
-// ============================================================================
-
 const assert = require('node:assert/strict');
-const fs     = require('node:fs');
-const path   = require('node:path');
-const vm     = require('node:vm');
-
-
-
-// ============================================================================
-//  2) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
-const root   = path.resolve(__dirname, '..');
-
-
-
-// ============================================================================
-//  3) SINIFLAR VE FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  source(name)
-//  Kaynak işlemini yapar.
-// ----------------------------------------------------------------------------
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
 const source = name => fs.readFileSync(path.join(root, name), 'utf8');
 let checks = 0;
-
-
-// ----------------------------------------------------------------------------
-//  test(name, body)
-//  İlgili testini yapar.
-// ----------------------------------------------------------------------------
 function test(name, body) {
   body();
   checks++;
   console.log('PASS', name);
 }
 
-
-// ----------------------------------------------------------------------------
-//  Element (sınıf)
-//  Öğe sınıfı.
-// ----------------------------------------------------------------------------
 class Element {
-  // Sınıfın kurucusu: başlangıç değerlerini ayarlar.
   constructor(id = '') {
     this.id = id;
     this.value = '';
@@ -81,65 +24,32 @@ class Element {
     this.events = {};
     this.classList = { add() {}, remove() {} };
   }
-
-  // Before işlemini yapar.
   before() {}
-
-  // İlgili öğesini sona ekler.
   append(...items) {
     this.children.push(...items);
   }
-
-  // İlgili öğesini başa ekler.
   prepend() {}
-
-  // With değiştirir.
   replaceWith() {}
-
-  // Selector sorgusunu çalıştırır.
   querySelector() {
     return null;
   }
-
-  // Attribute değerini ayarlar.
   setAttribute() {}
-
-  // İlgili öğesini kaldırır.
   remove() {}
-
-  // Etkinlik dinleyici ekler.
   addEventListener(name, fn) {
     this.events[name] = fn;
   }
-
-  // Etkinlik dinleyici öğesini kaldırır.
   removeEventListener(name) {
     delete this.events[name];
   }
-
-  // Etkinlik olayını yayar.
   dispatchEvent() {}
-
-  // Closest işlemini yapar.
   closest() {
     return null;
   }
-
-  // Dataset işlemini yapar.
   get dataset() {
     return {};
   }
 }
-
-
-
-// ============================================================================
-//  4) AYARLAR, SABİTLER VE DURUM (DEVAM)
-// ============================================================================
-
 const nodes = new Map();
-
-// Belge.
 const doc = {
   getElementById(id) {
     if (!nodes.has(id)) nodes.set(id, new Element(id));
@@ -156,8 +66,6 @@ const doc = {
   },
 };
 const panel = new Element('panel');
-
-// Durum.
 const state = {
   records: Array.from({ length: 85 }, (_, i) => ({
     id: 'r' + i,
@@ -183,13 +91,9 @@ const state = {
   bes: [{ id: 'b1', provider: 'Emeklilik', total: 1000, contribution: 800, gain: 200 }],
   categories: { expense: ['Market'], income: ['Maas'] },
 };
-
-// Kullanıcı.
 let user = { uid: 'u1', getIdToken: async () => 'test-token' },
   writes = 0,
   opened = [];
-
-// Ctx.
 const ctx = vm.createContext({
   console,
   document: doc,
@@ -205,30 +109,12 @@ const ctx = vm.createContext({
   confirmPaymentAccountDeleteModal: doc.getElementById('confirmPaymentAccountDeleteModal'),
   getTransactionDeletionCascadeIds: () => new Set(['r0']),
 });
-
-
-
-// ============================================================================
-//  5) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  open(name, modal)
-//  İlgili bölümünü açar.
-// ----------------------------------------------------------------------------
 function open(name, modal) {
   ctx[name] = () => {
     opened.push(name);
     doc.getElementById(modal).hidden = false;
   };
 }
-
-
-
-// ============================================================================
-//  6) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-// ============================================================================
-
 for (const [name, modal] of Object.entries({
   openEntryModal: 'entryModal',
   editTransaction: 'transactionEditModal',
@@ -241,7 +127,6 @@ for (const [name, modal] of Object.entries({
   openPaymentAccountDeleteModal: 'confirmPaymentAccountDeleteModal',
 }))
   open(name, modal);
-
 for (const name of [
   'requestTransactionDelete',
   'requestAssetDelete',
@@ -250,32 +135,12 @@ for (const name of [
 ])
   ctx[name] = () => {
     ctx.genericConfirmModal.hidden = false;
-
     ctx.pendingGenericConfirmAction = () => {
       writes++;
     };
   };
-
 vm.runInContext(source('assets/js/22-luna-tools.js'), ctx);
-
-
-
-// ============================================================================
-//  7) AYARLAR, SABİTLER VE DURUM (DEVAM)
-// ============================================================================
-
 const tools = ctx.createLunaTools({ getUser: () => user, getState: () => state, document: doc });
-
-
-
-// ============================================================================
-//  8) FONKSİYONLAR (DEVAM)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  query(collection, extra = {})
-//  İlgili sorgusunu çalıştırır.
-// ----------------------------------------------------------------------------
 const query = (collection, extra = {}) => ({
   collection,
   filters: [],
@@ -286,27 +151,17 @@ const query = (collection, extra = {}) => ({
   groupBy: '',
   ...extra,
 });
-
-
-
-// ============================================================================
-//  9) BAŞLANGIÇ VE OLAY BAĞLANTILARI (DEVAM)
-// ============================================================================
-
 test('all five collections are discoverable', () => {
   assert.equal(Object.keys(tools.catalog().collections).length, 5);
   assert.equal(tools.catalog().collections.records.count, 85);
 });
-
 test('pagination does not hide older records', () => {
   assert.equal(tools.read(query('records')).nextOffset, 40);
   assert.equal(tools.read(query('records', { offset: 80 })).rows.length, 5);
 });
-
 test('totals use ALL matching rows, not only one page', () => {
   assert.equal(tools.read(query('records', { sumFields: ['amount'] })).sums.amount, 3655);
 });
-
 test('structured filters and grouping preserve income/expense', () => {
   const r = tools.read(
     query('records', {
@@ -319,17 +174,13 @@ test('structured filters and grouping preserve income/expense', () => {
   assert.equal(r.sums.amount, 1849);
   assert.equal(r.groups[0].count, 43);
 });
-
 test('unknown/private fields and prototype names are rejected', () => {
   assert.throws(() => tools.read(query('__proto__')));
-
   assert.throws(() =>
     tools.read(query('records', { filters: [{ field: 'privateSecret', op: 'eq', value: 'x' }] }))
   );
-
   assert.equal(tools.read(query('records')).rows[0].privateSecret, undefined);
 });
-
 test('receivables are distinct from own debts', () => {
   assert.equal(
     tools.read(query('debts', { filters: [{ field: 'kind', op: 'eq', value: 'receivable' }] }))
@@ -341,22 +192,18 @@ test('receivables are distinct from own debts', () => {
     0
   );
 });
-
 test('wealth tools expose assets and BES separately from bank balances', () => {
   assert.equal(tools.read(query('assets', { sumFields: ['value'] })).sums.value, 50000);
   assert.equal(tools.read(query('bes', { sumFields: ['total'] })).sums.total, 1000);
 });
-
 test('create cannot smuggle an existing ID', () =>
   assert.throws(() =>
     tools.stage({ collection: 'debts', action: 'create', id: 'd1', fields: [] })
   ));
-
 test('unread update and guessed ID fail closed', () =>
   assert.throws(() =>
     tools.stage({ collection: 'accounts', action: 'update', id: 'other-account', fields: [] })
   ));
-
 test('unknown mutation fields never reach application forms', () =>
   assert.throws(() =>
     tools.stage({
@@ -366,28 +213,22 @@ test('unknown mutation fields never reach application forms', () =>
       fields: [{ key: '__proto__', value: 'evil' }],
     })
   ));
-
 test('all module creates only open drafts, never save', () => {
   for (const collection of ['records', 'accounts', 'assets', 'bes', 'debts']) {
     tools.stage({ collection, action: 'create', id: '', fields: [] });
     assert.equal(writes, 0);
     tools.reset();
   }
-
   assert.equal(opened.length, 5);
 });
-
 test('stale previously read record cannot be edited', () => {
   tools.read(query('records'));
   state.records[0].amount++;
-
   assert.throws(() =>
     tools.stage({ collection: 'records', action: 'update', id: 'r0', fields: [] })
   );
-
   state.records[0].amount--;
 });
-
 test('update prefills only approved fields and does not write', () => {
   tools.read(query('assets'));
   tools.stage({
@@ -400,7 +241,6 @@ test('update prefills only approved fields and does not write', () => {
   assert.equal(state.assets[0].amount, 10);
   tools.reset();
 });
-
 test('stale form submit is blocked after another device changes data', () => {
   tools.stage({ collection: 'bes', action: 'create', id: '', fields: [] });
   state.bes[0].gain++;
@@ -414,7 +254,6 @@ test('stale form submit is blocked after another device changes data', () => {
   assert.ok(blocked);
   tools.reset();
 });
-
 test('delete requires explicit confirmation and stale deletion is blocked', () => {
   tools.read(query('assets'));
   tools.stage({ collection: 'assets', action: 'delete', id: 'a1', fields: [] });
@@ -429,7 +268,6 @@ test('delete requires explicit confirmation and stale deletion is blocked', () =
   assert.equal(writes, 1);
   tools.reset();
 });
-
 test('debt payment/tahsilat uses separate confirmation form', () => {
   tools.read(query('debts'));
   tools.stage({
@@ -442,35 +280,20 @@ test('debt payment/tahsilat uses separate confirmation form', () => {
   assert.equal(writes, 1);
   tools.reset();
 });
-
 test('switching user clears observed IDs', () => {
   tools.read(query('assets'));
   user = { uid: 'u2' };
-
   assert.throws(() =>
     tools.stage({ collection: 'assets', action: 'update', id: 'a1', fields: [] })
   );
 });
-
 test('logged out user cannot access catalog or data', () => {
   user = null;
   assert.throws(() => tools.catalog());
   assert.throws(() => tools.read(query('records')));
 });
 
-
-
-// ============================================================================
-//  10) FONKSİYONLAR (DEVAM)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  remoteTests()
-//  Uzak testler işlemini yapar. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function remoteTests() {
-
   const calls = [],
     replies = [],
     errors = [];
@@ -488,7 +311,6 @@ async function remoteTests() {
     },
   });
   vm.runInContext(source('assets/js/19-assistant-ai.js').split('(() => {')[0], remoteCtx);
-
   const remote = remoteCtx.createBudgetAssistantRemote({
     getUser: () => current,
     tools: {
@@ -537,13 +359,11 @@ async function remoteTests() {
   assert.equal(calls.at(-1).images.length, 1);
   checks++;
   console.log('PASS images use the same AI and safe tool path');
-
   sequence = Array.from({ length: 9 }, () => ({
     kind: 'read',
     text: '',
     reads: [query('records')],
   }));
-
   await remote.request('Tum ayrintilar');
   assert.equal(errors.length, 2);
   checks++;
@@ -551,14 +371,7 @@ async function remoteTests() {
   remote.reset();
 }
 
-
-// ----------------------------------------------------------------------------
-//  serverTests()
-//  Sunucu testler işlemini yapar. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function serverTests() {
-
   let authorized = true,
     apiRequest,
     responseStatus = 200;
@@ -601,7 +414,6 @@ async function serverTests() {
     },
   });
   vm.runInContext(source('netlify/functions/assistant-chat.js'), sandbox);
-
   const event = {
     httpMethod: 'POST',
     body: JSON.stringify({ mode: 'agent', message: 'Selam', catalog: {}, results: [], images: [] }),
@@ -631,13 +443,6 @@ async function serverTests() {
   checks++;
   console.log('PASS quota/rate errors preserved without secret exposure');
 }
-
-
-
-// ============================================================================
-//  11) BAŞLANGIÇ VE OLAY BAĞLANTILARI (DEVAM)
-// ============================================================================
-
 (async () => {
   await remoteTests();
   await serverTests();

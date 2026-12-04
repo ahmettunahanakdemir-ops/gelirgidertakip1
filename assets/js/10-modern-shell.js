@@ -1,69 +1,27 @@
-// ============================================================================
-//  Akış Bütçe — Modern kabuk
-// ----------------------------------------------------------------------------
-//  Bu dosya modern kabuk ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: getShellToolbarPlaceholder,
-//  rememberDesktopShellToolbarNaturalTop, releaseDesktopShellToolbarPin,
-//  syncDesktopShellToolbarPin, requestDesktopShellToolbarPinSync,
-//  setupDesktopShellToolbarPinning, shellIcon, getShellAddContext ve 6 tane
-//  daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Fonksiyonlar
-// ============================================================================
-
-// ============================================================================
-//  1) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
 let shellMonth = '';
 let shellAmountsHidden = false;
 
-let shellToolbarPinRaf          = 0;
-let shellToolbarNaturalTop      = null;
+let shellToolbarPinRaf = 0;
+let shellToolbarNaturalTop = null;
 let shellToolbarSidebarObserver = null;
 
-
-
-// ============================================================================
-//  2) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  getShellToolbarPlaceholder(toolbar)
-//  Kabuk araç çubuğu yer tutucu değerini döndürür.
-// ----------------------------------------------------------------------------
 function getShellToolbarPlaceholder(toolbar) {
   if (!toolbar) return null;
   let placeholder = toolbar.nextElementSibling;
-
   if (!placeholder || !placeholder.classList.contains('shell-toolbar-placeholder')) {
     placeholder = document.createElement('div');
     placeholder.className = 'shell-toolbar-placeholder';
     placeholder.hidden = true;
     toolbar.after(placeholder);
   }
-
   return placeholder;
 }
 
-
-// ----------------------------------------------------------------------------
-//  rememberDesktopShellToolbarNaturalTop(toolbar = document.querySelector('.shell-toolbar'))
-//  Hatırlama masaüstü kabuk araç çubuğu natural üst işlemini yapar.
-// ----------------------------------------------------------------------------
 function rememberDesktopShellToolbarNaturalTop(toolbar = document.querySelector('.shell-toolbar')) {
   if (!toolbar || toolbar.classList.contains('is-desktop-fixed')) return;
   shellToolbarNaturalTop = toolbar.getBoundingClientRect().top + window.scrollY;
 }
 
-
-// ----------------------------------------------------------------------------
-//  releaseDesktopShellToolbarPin(toolbar = document.querySelector('.shell-toolbar'))
-//  Sürüm paketi masaüstü kabuk araç çubuğu PIN işlemini yapar.
-// ----------------------------------------------------------------------------
 function releaseDesktopShellToolbarPin(toolbar = document.querySelector('.shell-toolbar')) {
   if (!toolbar) return;
   const placeholder = getShellToolbarPlaceholder(toolbar);
@@ -71,27 +29,18 @@ function releaseDesktopShellToolbarPin(toolbar = document.querySelector('.shell-
   toolbar.style.removeProperty('--shell-toolbar-fixed-left');
   toolbar.style.removeProperty('--shell-toolbar-fixed-width');
   toolbar.style.removeProperty('--shell-toolbar-fixed-top');
-
   if (placeholder) {
     placeholder.hidden = true;
     placeholder.style.height = '0px';
   }
-
   window.requestAnimationFrame(() => rememberDesktopShellToolbarNaturalTop(toolbar));
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncDesktopShellToolbarPin()
-//  Masaüstü kabuk araç çubuğu PIN verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncDesktopShellToolbarPin() {
-
   const toolbar = document.querySelector('.shell-toolbar');
   if (!toolbar) return;
 
   const isDesktop = window.matchMedia('(min-width: 981px)').matches;
-
   if (!isDesktop) {
     releaseDesktopShellToolbarPin(toolbar);
     shellToolbarNaturalTop = null;
@@ -99,7 +48,6 @@ function syncDesktopShellToolbarPin() {
   }
 
   const placeholder = getShellToolbarPlaceholder(toolbar);
-
   if (!toolbar.classList.contains('is-desktop-fixed')) {
     if (shellToolbarNaturalTop === null || window.scrollY <= 2) {
       rememberDesktopShellToolbarNaturalTop(toolbar);
@@ -113,7 +61,6 @@ function syncDesktopShellToolbarPin() {
     if (toolbar.classList.contains('is-desktop-fixed')) {
       releaseDesktopShellToolbarPin(toolbar);
     }
-
     return;
   }
 
@@ -132,32 +79,19 @@ function syncDesktopShellToolbarPin() {
   toolbar.classList.add('is-desktop-fixed');
 }
 
-
-// ----------------------------------------------------------------------------
-//  requestDesktopShellToolbarPinSync()
-//  Masaüstü kabuk araç çubuğu PIN eşitleme için istek gönderir.
-// ----------------------------------------------------------------------------
 function requestDesktopShellToolbarPinSync() {
   if (shellToolbarPinRaf) return;
-
   shellToolbarPinRaf = window.requestAnimationFrame(() => {
     shellToolbarPinRaf = 0;
     syncDesktopShellToolbarPin();
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  setupDesktopShellToolbarPinning()
-//  Masaüstü kabuk araç çubuğu pinning kurulumunu yapar.
-// ----------------------------------------------------------------------------
 function setupDesktopShellToolbarPinning() {
-
   if (window.__desktopShellToolbarPinningBound) return;
   window.__desktopShellToolbarPinningBound = true;
 
   window.addEventListener('scroll', requestDesktopShellToolbarPinSync, { passive: true });
-
   window.addEventListener(
     'resize',
     () => {
@@ -172,7 +106,6 @@ function setupDesktopShellToolbarPinning() {
       requestDesktopShellToolbarPinSync();
       window.setTimeout(requestDesktopShellToolbarPinSync, 240);
     });
-
     shellToolbarSidebarObserver.observe(appShell, { attributes: true, attributeFilter: ['class'] });
   }
 
@@ -184,49 +117,29 @@ function setupDesktopShellToolbarPinning() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  shellIcon(name)
-//  Kabuk simge işlemini yapar.
-// ----------------------------------------------------------------------------
 function shellIcon(name) {
   return `<i data-lucide="${name}" aria-hidden="true"></i>`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getShellAddContext(view = activeView)
-//  Kabuk ekleme bağlam değerini döndürür.
-// ----------------------------------------------------------------------------
 function getShellAddContext(view = activeView) {
   if (['homeView', 'entryView', 'summaryView', 'historyView'].includes(view)) {
     return { mode: 'menu', menu: 'transactions', label: 'Yeni işlem' };
   }
-
   if (view === 'assetsView') {
     return { mode: 'direct', action: 'asset', label: 'Varlık ekle' };
   }
-
   if (view === 'cardsView') {
     return { mode: 'direct', action: 'account', label: 'Kart / hesap ekle' };
   }
-
   if (view === 'besView') {
     return { mode: 'direct', action: 'bes', label: 'BES ekle' };
   }
-
   if (view === 'debtsView') {
     return { mode: 'menu', menu: 'debts', label: 'Borç / alacak ekle' };
   }
-
   return { mode: 'hidden', label: 'Yeni kayıt' };
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateShellAddContext()
-//  Kabuk ekleme bağlam bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateShellAddContext() {
   const button = document.querySelector('[data-shell-add]');
   const menu = document.querySelector('[data-shell-quick-actions]');
@@ -247,40 +160,26 @@ function updateShellAddContext() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  runShellDirectAddAction(action)
-//  Kabuk doğrudan ekleme eylem işlemini çalıştırır.
-// ----------------------------------------------------------------------------
 function runShellDirectAddAction(action) {
   if (action === 'asset') {
     openAssetAddModal();
     return;
   }
-
   if (action === 'account') {
     openPaymentAccountModal();
     return;
   }
-
   if (action === 'bes') {
     openBesModal();
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  setupModernShell()
-//  Modern kabuk kurulumunu yapar.
-// ----------------------------------------------------------------------------
 function setupModernShell() {
-
   shellMonth = getTurkeyTodayISO().slice(0, 7);
   document.documentElement.classList.add('modern-budget');
   const nav = document.createElement('nav');
   nav.className = 'mobile-dock';
   nav.setAttribute('aria-label', 'Hızlı gezinme');
-
   const destinations = [
     ['homeView', 'house', 'Ana Sayfa'],
     ['debtsView', 'users', 'Borçlar'],
@@ -290,7 +189,6 @@ function setupModernShell() {
     ['summaryView', 'chart-pie', 'Özet'],
     ['historyView', 'history', 'Kayıtlar'],
   ];
-
   destinations.forEach(([view, icon, label]) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -298,23 +196,18 @@ function setupModernShell() {
     button.title = label;
     button.setAttribute('aria-label', label);
     button.innerHTML = shellIcon(icon) + `<span>${label}</span>`;
-
     button.addEventListener('click', () => {
       if (view === 'menu') {
         toggleSidebar();
         return;
       }
-
       setMobileSidebarOpen(false);
       switchView(view);
       window.scrollTo({ top: 0, behavior: 'instant' });
     });
-
     nav.append(button);
   });
-
   appShell.append(nav);
-
   const icons = {
     homeView: 'house',
     entryView: 'circle-plus',
@@ -326,13 +219,11 @@ function setupModernShell() {
     historyView: 'history',
     settingsView: 'settings',
   };
-
   document.querySelectorAll('.side-nav .nav-item').forEach(button => {
     button.querySelector('.nav-icon').innerHTML = shellIcon(
       icons[button.dataset.viewTarget] || 'circle'
     );
   });
-
   const toolbar = document.createElement('div');
   toolbar.className = 'shell-toolbar';
   toolbar.innerHTML = `<div class="shell-account-actions" role="group" aria-label="Hesap işlemleri">
@@ -368,7 +259,6 @@ function setupModernShell() {
     </div>`;
   document.querySelector('.workspace').prepend(toolbar);
   toolbar.querySelector('[data-shell-logout]').addEventListener('click', signOutUser);
-
   toolbar
     .querySelector('[data-shell-settings]')
     .addEventListener('click', () => switchView('settingsView'));
@@ -384,19 +274,15 @@ function setupModernShell() {
   const more = toolbar.querySelector('[data-history-more]');
   const moreToggle = toolbar.querySelector('[data-history-more-toggle]');
   const moreMenu = more.querySelector('[role="menu"]');
-
-  // Daha fazla bölümünü kapatır.
   const closeMore = () => {
     moreMenu.hidden = true;
     moreToggle.setAttribute('aria-expanded', 'false');
   };
-
   moreToggle.addEventListener('click', () => {
     const opening = moreMenu.hidden;
     moreMenu.hidden = !opening;
     moreToggle.setAttribute('aria-expanded', String(opening));
   });
-
   moreMenu.addEventListener('click', event => {
     const button = event.target.closest('[data-history-proxy]');
     if (!button) return;
@@ -406,11 +292,9 @@ function setupModernShell() {
       : toolbar.querySelector('#' + button.dataset.historyProxy)
     )?.click();
   });
-
   document.addEventListener('click', event => {
     if (!more.contains(event.target)) closeMore();
   });
-
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !moreMenu.hidden) {
       closeMore();
@@ -422,7 +306,6 @@ function setupModernShell() {
     if (activeView !== 'assetsView') return;
     shellRefreshButton.disabled = true;
     shellRefreshButton.classList.add('is-refreshing');
-
     try {
       await refreshMarketPrices();
     } finally {
@@ -431,41 +314,32 @@ function setupModernShell() {
       window.lucide?.createIcons();
     }
   });
-
   historySearchActionButton?.addEventListener('click', () => {
     if (activeView !== 'historyView') return;
     openHistorySearchModal();
   });
-
   historyRecentActionButton?.addEventListener('click', () => {
     if (activeView !== 'historyView') return;
     openRecentTransactionsModal();
   });
-
   historyExcelActionButton?.addEventListener('click', () => {
     if (activeView !== 'historyView') return;
     exportFilteredTransactionsExcel();
   });
-
   historyPdfActionButton?.addEventListener('click', () => {
     if (activeView !== 'historyView') return;
     exportFilteredTransactionsPdf();
   });
-
   summaryDateFilterActionButton?.addEventListener('click', () => {
     if (activeView !== 'summaryView') return;
     openSummaryDateFilterModal();
   });
-
-  // Kabuk hızlı eylemler bölümünü kapatır.
   const closeShellQuickActions = ({ restoreFocus = false } = {}) => {
     if (!shellQuickActions || shellQuickActions.hidden) return;
     shellQuickActions.hidden = true;
     shellAddButton?.setAttribute('aria-expanded', 'false');
     if (restoreFocus) shellAddButton?.focus();
   };
-
-  // Kabuk hızlı eylemler bölümünü açar.
   const openShellQuickActions = () => {
     if (!shellQuickActions) return;
     setMobileSidebarOpen(false);
@@ -478,64 +352,51 @@ function setupModernShell() {
   shellAddButton?.addEventListener('click', event => {
     event.stopPropagation();
     const context = getShellAddContext(activeView);
-
     if (context.mode === 'direct') {
       closeShellQuickActions();
       runShellDirectAddAction(context.action);
       return;
     }
-
     if (context.mode !== 'menu') return;
     updateShellAddContext();
-
     if (shellQuickActions?.hidden) openShellQuickActions();
     else closeShellQuickActions();
   });
-
   shellQuickActions?.addEventListener('click', event => event.stopPropagation());
-
   shellQuickActions?.querySelector('[data-shell-action="entry"]')?.addEventListener('click', () => {
     closeShellQuickActions();
     openEntryModal();
   });
-
   shellQuickActions?.querySelector('[data-shell-action="bulk"]')?.addEventListener('click', () => {
     closeShellQuickActions();
     openBulkEntryModal();
   });
-
   shellQuickActions?.querySelector('[data-shell-action="bank"]')?.addEventListener('click', () => {
     closeShellQuickActions();
     openBankImportModal();
   });
-
   shellQuickActions?.querySelector('[data-shell-action="debt"]')?.addEventListener('click', () => {
     closeShellQuickActions();
     borcAlacakPenceresiniAc('', 'debt');
   });
-
   shellQuickActions
     ?.querySelector('[data-shell-action="installment"]')
     ?.addEventListener('click', () => {
       closeShellQuickActions();
       borcAlacakPenceresiniAc('', 'installment');
     });
-
   shellQuickActions
     ?.querySelector('[data-shell-action="receivable"]')
     ?.addEventListener('click', () => {
       closeShellQuickActions();
       borcAlacakPenceresiniAc('', 'receivable');
     });
-
   document.addEventListener('click', () => closeShellQuickActions());
-
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && shellQuickActions && !shellQuickActions.hidden) {
       closeShellQuickActions({ restoreFocus: true });
     }
   });
-
   toolbar.querySelectorAll('[data-month-step]').forEach(button =>
     button.addEventListener('click', () => {
       const [year, month] = shellMonth.split('-').map(Number);
@@ -544,7 +405,6 @@ function setupModernShell() {
       renderModernDashboard();
     })
   );
-
   const overview = document.createElement('div');
   overview.className = 'modern-overview';
   overview.innerHTML = `<section class="month-balance" aria-label="Aylık özet">
@@ -553,17 +413,14 @@ function setupModernShell() {
     <div class="month-balance-totals"><div><span>↑ Gelir</span><strong id="shellIncome"></strong></div><div><span>↓ Gider</span><strong id="shellExpense"></strong></div></div>
     </section><section class="shell-recent"><div class="shell-section-heading"><h2>Son İşlemler</h2><button type="button" class="text-btn" id="shellAllRecords">Tümünü Gör</button></div><div id="shellRecentList"></div></section>`;
   document.getElementById('homeView').prepend(overview);
-
   overview
     .querySelector('#shellAllRecords')
     .addEventListener('click', () => switchView('historyView'));
-
   overview.querySelector('#shellPrivacy').addEventListener('click', () => {
     shellAmountsHidden = !shellAmountsHidden;
     renderModernDashboard();
     renderHome();
   });
-
   const shortTitles = {
     homeView: 'Ana Sayfa',
     entryView: 'Gelir / Gider',
@@ -575,24 +432,16 @@ function setupModernShell() {
     historyView: 'Kayıtlar',
     settingsView: 'Ayarlar',
   };
-
   Object.entries(shortTitles).forEach(([id, title]) => {
     if (viewMeta[id]) viewMeta[id].title = title;
   });
-
   setupDesktopShellToolbarPinning();
   window.lucide?.createIcons();
   renderModernShell();
   requestDesktopShellToolbarPinSync();
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderModernShell()
-//  Modern kabuk görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderModernShell() {
-
   if (!document.querySelector('.shell-toolbar')) return;
   document.documentElement.dataset.activeView = activeView;
   updateShellAddContext();
@@ -606,12 +455,9 @@ function renderModernShell() {
   document.querySelectorAll('.shell-history-action').forEach(button => {
     button.hidden = activeView !== 'historyView';
   });
-
   const more = document.querySelector('[data-history-more]');
-
   if (more) {
     more.hidden = activeView !== 'historyView';
-
     if (more.hidden) {
       more.querySelector('[role="menu"]').hidden = true;
       more.querySelector('button').setAttribute('aria-expanded', 'false');
@@ -619,17 +465,14 @@ function renderModernShell() {
   }
 
   const summaryFilterButton = document.getElementById('summaryDateFilterActionButton');
-
   if (summaryFilterButton) {
     summaryFilterButton.hidden = activeView !== 'summaryView';
-
     summaryFilterButton.classList.toggle(
       'is-active',
       activeView === 'summaryView' &&
         typeof isHomeSummaryFilterActive === 'function' &&
         isHomeSummaryFilterActive()
     );
-
     summaryFilterButton.setAttribute(
       'aria-pressed',
       String(
@@ -643,20 +486,16 @@ function renderModernShell() {
   document.querySelectorAll('[data-shell-view]').forEach(button => {
     const selected = button.dataset.shellView === activeView;
     button.classList.toggle('active', selected);
-
     if (selected) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-
   const mobileDock = document.querySelector('.mobile-dock');
-
   if (mobileDock) {
     const dockButtons = Array.from(mobileDock.querySelectorAll('[data-shell-view]'));
     const activeDockIndex = dockButtons.findIndex(
       button => button.dataset.shellView === activeView
     );
     mobileDock.style.setProperty('--dock-count', String(dockButtons.length || 1));
-
     if (activeDockIndex >= 0) {
       mobileDock.style.setProperty('--dock-index', String(activeDockIndex));
       mobileDock.classList.add('has-active-item');
@@ -664,18 +503,11 @@ function renderModernShell() {
       mobileDock.classList.remove('has-active-item');
     }
   }
-
   if (activeView === 'homeView') renderModernDashboard();
   requestDesktopShellToolbarPinSync();
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderModernDashboard()
-//  Modern dashboard görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderModernDashboard() {
-
   const label = document.getElementById('shellMonthLabel');
   if (!label) return;
   const [year, month] = shellMonth.split('-').map(Number);
@@ -683,15 +515,12 @@ function renderModernDashboard() {
     new Date(year, month - 1, 1)
   );
   const records = transactions.filter(item => String(item.date || '').slice(0, 7) === shellMonth);
-  const totals  = getTransactionTotals(records);
-
-  // Para işlemini yapar.
-  const money   = value => (shellAmountsHidden ? '••••' : currency.format(value));
+  const totals = getTransactionTotals(records);
+  const money = value => (shellAmountsHidden ? '••••' : currency.format(value));
   document.getElementById('shellNetLabel').textContent = `${label.textContent} neti`;
   document.getElementById('shellNet').textContent = money(totals.balance);
   document.getElementById('shellIncome').textContent = money(totals.income);
   document.getElementById('shellExpense').textContent = money(totals.expense);
-
   const rate =
     totals.income > 0 ? Math.round(((totals.income - totals.expense) / totals.income) * 100) : 0;
   const savingLabel = shellAmountsHidden ? '••' : `%${rate}`;
@@ -705,7 +534,6 @@ function renderModernDashboard() {
   privacy.setAttribute('aria-label', shellAmountsHidden ? 'Tutarları göster' : 'Tutarları gizle');
   privacy.setAttribute('aria-pressed', String(shellAmountsHidden));
   privacy.title = privacy.getAttribute('aria-label');
-
   const recentRecords = [...transactions]
     .filter(item => !isTransactionDeleted(item))
     .sort(
@@ -716,7 +544,6 @@ function renderModernDashboard() {
     .slice(0, 5);
   const list = document.getElementById('shellRecentList');
   list.replaceChildren();
-
   if (!recentRecords.length) {
     const empty = document.createElement('div');
     empty.className = 'shell-empty';
@@ -724,7 +551,6 @@ function renderModernDashboard() {
     empty.querySelector('button').addEventListener('click', openEntryModal);
     list.append(empty);
   }
-
   recentRecords.forEach(item => {
     const row = document.createElement('button');
     row.type = 'button';
@@ -763,15 +589,9 @@ function renderModernDashboard() {
     row.addEventListener('click', () => editTransaction(item));
     list.append(row);
   });
-
   window.lucide?.createIcons();
 }
 
-
-// ----------------------------------------------------------------------------
-//  getMobileSavingRateFontSize(label)
-//  Mobil saving oran yazı tipi boyut değerini döndürür.
-// ----------------------------------------------------------------------------
 function getMobileSavingRateFontSize(label) {
   return Math.min(22, Math.max(6, Math.floor(60 / (Math.max(1, label.length) * 0.68))));
 }

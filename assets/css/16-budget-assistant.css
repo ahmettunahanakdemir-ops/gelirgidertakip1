@@ -1,24 +1,3 @@
-/* ============================================================================
-   Akış Bütçe — Bütçe asistan
-   ----------------------------------------------------------------------------
-   Bu dosya bütçe asistan ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Bütçe asistan başlatıcı  (.budget-assistant-launcher)
-     2. Sayfa kökü
-     3. Bütçe asistan mikrofon  (.budget-assistant-mic.is-speaking::befor)
-     4. Animasyon: assistant-mic-ring
-     5. Animasyon: assistant-speaking-glow
-     6. Animasyon: assistant-mic-processing
-     7. Animasyon: assistant-pulse
-     8. Sayfa kökü
-     9. Uyarlama: genişliği en fazla 980px olan ekranlar
-     10. Uyarlama: genişliği en fazla 360px olan ekranlar
-     11. Uyarlama: hareketi azaltmayı seçen kullanıcılar
-   ============================================================================ */
-
-/* ---------- 1. Bütçe asistan başlatıcı  (.budget-assistant-launcher) ---------- */
 .budget-assistant-launcher,
 .budget-assistant-panel {
   font-family: var(--app-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
@@ -413,74 +392,58 @@ html .budget-assistant-composer textarea {
 .budget-assistant-mic.is-listening::after {
   animation-delay: 0.9s;
 }
-
 .budget-assistant-mic.is-speaking {
   box-shadow:
     0 0 0 7px rgba(17, 123, 117, 0.36),
     0 0 28px rgba(17, 123, 117, 0.78);
   animation: assistant-speaking-glow 0.55s ease-in-out infinite alternate;
 }
-
 .budget-assistant-mic.is-speaking::before,
 .budget-assistant-mic.is-speaking::after {
   animation-duration: 0.85s;
   border-width: 3px;
 }
-
 .budget-assistant-mic.is-speaking::after {
   animation-delay: 0.425s;
 }
-
 .budget-assistant-mic[data-voice-state='starting'] {
   opacity: 0.8;
   animation-duration: 1.8s;
 }
-
 .budget-assistant-mic.is-processing {
   background: #b77913;
   border-color: #b77913;
   animation: none;
   box-shadow: 0 0 0 5px rgba(183, 121, 19, 0.24);
 }
-
 .budget-assistant-mic.is-processing::before {
   border-color: #b77913;
   border-right-color: transparent;
   opacity: 1;
   animation: assistant-mic-processing 1s linear infinite;
 }
-
 .budget-assistant-mic.is-processing::after {
   animation: none;
   opacity: 0;
 }
-
-
-/* ---------- 2. Sayfa kökü ---------- */
 html.modern-budget .budget-assistant-mic.is-listening {
   box-shadow:
     0 0 0 5px rgba(17, 123, 117, 0.28),
     0 0 22px rgba(17, 123, 117, 0.55) !important;
 }
-
 html.modern-budget .budget-assistant-mic.is-speaking {
   box-shadow:
     0 0 0 7px rgba(35, 189, 171, 0.35),
     0 0 30px rgba(35, 189, 171, 0.82) !important;
 }
-
 html.modern-budget .budget-assistant-mic.is-processing {
   box-shadow:
     0 0 0 5px rgba(183, 121, 19, 0.28),
     0 0 20px rgba(183, 121, 19, 0.35) !important;
 }
-
-
-/* ---------- 3. Bütçe asistan mikrofon  (.budget-assistant-mic.is-speaking::befor) ---------- */
 .budget-assistant-mic.is-speaking::before {
   box-shadow: 0 0 14px rgba(35, 189, 171, 0.5);
 }
-
 .budget-assistant-voice-preview {
   display: flex;
   flex: 0 0 auto;
@@ -490,11 +453,9 @@ html.modern-budget .budget-assistant-mic.is-processing {
   border-top: 1px solid var(--stroke);
   background: var(--surface-soft);
 }
-
 .budget-assistant-voice-preview[hidden] {
   display: none;
 }
-
 .budget-assistant-voice-preview p {
   flex: 1;
   min-width: 0;
@@ -506,13 +467,9 @@ html.modern-budget .budget-assistant-mic.is-processing {
   font-size: 13px;
   line-height: 1.5;
 }
-
 .budget-assistant-status {
   font-size: 12px;
 }
-
-
-/* ---------- 4. Animasyon: assistant-mic-ring ---------- */
 @keyframes assistant-mic-ring {
   0% {
     opacity: 0.65;
@@ -523,9 +480,6 @@ html.modern-budget .budget-assistant-mic.is-processing {
     transform: scale(1.32);
   }
 }
-
-
-/* ---------- 5. Animasyon: assistant-speaking-glow ---------- */
 @keyframes assistant-speaking-glow {
   to {
     box-shadow:
@@ -533,9 +487,6 @@ html.modern-budget .budget-assistant-mic.is-processing {
       0 0 34px rgba(17, 123, 117, 0.85);
   }
 }
-
-
-/* ---------- 6. Animasyon: assistant-mic-processing ---------- */
 @keyframes assistant-mic-processing {
   to {
     transform: rotate(360deg);
@@ -551,8 +502,6 @@ html.modern-budget .budget-assistant-mic.is-processing {
   line-height: 1.4;
 }
 
-
-/* ---------- 7. Animasyon: assistant-pulse ---------- */
 @keyframes assistant-pulse {
   50% {
     box-shadow:
@@ -561,8 +510,6 @@ html.modern-budget .budget-assistant-mic.is-processing {
   }
 }
 
-
-/* ---------- 8. Sayfa kökü ---------- */
 html.modern-budget[data-theme='dark'] .budget-assistant-launcher {
   border-color: #4b6e78;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
@@ -579,8 +526,6 @@ html.modern-budget[data-theme='dark'] .budget-assistant-send {
   color: #071b1d;
 }
 
-
-/* ---------- 9. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .budget-assistant-launcher {
     right: 16px;
@@ -657,8 +602,6 @@ html.modern-budget[data-theme='dark'] .budget-assistant-send {
   }
 }
 
-
-/* ---------- 10. Uyarlama: genişliği en fazla 360px olan ekranlar ---------- */
 @media (max-width: 360px) {
   .budget-assistant-launcher {
     right: 12px;
@@ -712,8 +655,6 @@ html.modern-budget[data-theme='dark'] .budget-assistant-send {
   }
 }
 
-
-/* ---------- 11. Uyarlama: hareketi azaltmayı seçen kullanıcılar ---------- */
 @media (prefers-reduced-motion: reduce) {
   .budget-assistant-launcher,
   .budget-assistant-mic.is-listening,

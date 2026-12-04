@@ -1,18 +1,4 @@
-// ============================================================================
-//  Akış Bütçe — Asistan öneriler
-// ----------------------------------------------------------------------------
-//  Bu dosya asistan öneriler ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: getBudgetAssistantCount,
-//  getBudgetAssistantPeriodOverride, createBudgetAssistantInsights.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  getBudgetAssistantCount(text, normalize, fallback = 3)
-//  Bütçe asistan sayı değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBudgetAssistantCount(text, normalize, fallback = 3) {
-
   const words = {
     bir: 1,
     iki: 2,
@@ -40,7 +26,6 @@ function getBudgetAssistantCount(text, normalize, fallback = 3) {
     ' '
   );
   if (/\b(hepsi|hepsini|tumunu|tamami)\b/.test(normalized)) return 100;
-
   const match =
     new RegExp(
       `\\b(${number})\\s+(?:(?:adet|tane)\\s+)?(?:kategori|islem|kayit|kayd|hareket|harcama|gider|gelir|transfer|kalem|baslik|hesap|kart|borc|alacak|gun)\\w*\\b`
@@ -49,32 +34,19 @@ function getBudgetAssistantCount(text, normalize, fallback = 3) {
       normalized
     );
   if (!match) return /\b(hepsi|hepsini|tumunu|tamami)\b/.test(normalized) ? 100 : fallback;
-
   const value = /^\d+$/.test(match[1])
     ? Number(match[1])
     : match[1].split(' ').reduce((sum, word) => sum + words[word], 0);
-
   return Math.min(100, Math.max(1, value));
 }
 
-
-// ----------------------------------------------------------------------------
-//  getBudgetAssistantPeriodOverride(text, today, normalize)
-//  Bütçe asistan dönem override değerini döndürür.
-// ----------------------------------------------------------------------------
 function getBudgetAssistantPeriodOverride(text, today, normalize) {
-
   const n = normalize(text);
   const [year, month] = today.split('-').map(Number);
-
   if (/\b(tum zaman\w*|tum kayit\w*|butun kayit\w*|bugune kadar|simdiye kadar)\b/.test(n))
     return { allTime: true, key: '', label: 'Tüm kayıtlar' };
-
-  // ISO işlemini yapar.
   const iso = date => date.toISOString().slice(0, 10);
   const date = new Date(`${today}T12:00:00Z`);
-
-  // Dönem işlemini yapar.
   const period = (startDate, endDate, label) => ({
     allTime: false,
     key: '',
@@ -86,10 +58,8 @@ function getBudgetAssistantPeriodOverride(text, today, normalize) {
     /\b(?:son|gecen)\s+(\d{1,3}|(?:bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|elli|altmis|yetmis|seksen|doksan)(?:\s+(?:bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz))?)\s+(gun|hafta|ay)\w*\b/.exec(
       n
     );
-
   if (recent) {
     const count = Number(recent[1]) || getBudgetAssistantCount(`${recent[1]} kayıt`, normalize, 1);
-
     if (recent[2] === 'ay') {
       const day = date.getUTCDate();
       date.setUTCDate(1);
@@ -101,41 +71,31 @@ function getBudgetAssistantPeriodOverride(text, today, normalize) {
         )
       );
     } else date.setUTCDate(date.getUTCDate() - count * (recent[2] === 'hafta' ? 7 : 1) + 1);
-
     return period(iso(date), today, `Son ${count} ${recent[2] === 'gun' ? 'gün' : recent[2]}`);
   }
-
   if (/\bbugun(?:ku|ki)?\b/.test(n)) return period(today, today, 'Bugün');
-
   if (/\bdun(?:ku|ki)?\b/.test(n)) {
     date.setUTCDate(date.getUTCDate() - 1);
     return period(iso(date), iso(date), 'Dün');
   }
-
   if (/\b(evvelsi gun|onceki gun|iki gun once)\b/.test(n)) {
     date.setUTCDate(date.getUTCDate() - 2);
     return period(iso(date), iso(date), 'Evvelsi gün');
   }
-
   if (/\byarin\b/.test(n)) {
     date.setUTCDate(date.getUTCDate() + 1);
     return period(iso(date), iso(date), 'Yarın');
   }
-
   if (/\b(bu yil|bu sene|bu seneki)\b/.test(n))
     return period(`${year}-01-01`, today, `${year} yılı, bugüne kadar`);
-
   if (/\b(gecen yil|gecen sene|onceki yil)\b/.test(n))
     return period(`${year - 1}-01-01`, `${year - 1}-12-31`, `${year - 1} yılı`);
-
   const namedMonth =
     /\b(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\w*\b/.test(n);
   const explicitDay = /\b\d{1,2}[./-]\d{1,2}|\b20\d{2}-\d{1,2}-\d{1,2}/.test(String(text));
   const fullYear = /\b(20\d{2})(?:\s+(?:yili|yilinda|senesi|senesinde))?\b/.exec(n);
-
   if (fullYear && !namedMonth && !explicitDay)
     return period(`${fullYear[1]}-01-01`, `${fullYear[1]}-12-31`, `${fullYear[1]} yılı`);
-
   if (/\b(gelecek ay|onumuzdeki ay)\b/.test(n)) {
     return period(
       iso(new Date(Date.UTC(year, month, 1))),
@@ -143,18 +103,14 @@ function getBudgetAssistantPeriodOverride(text, today, normalize) {
       'Gelecek ay'
     );
   }
-
   if (/\b(gelecek hafta|onumuzdeki hafta)\b/.test(n)) {
     date.setUTCDate(date.getUTCDate() + 8 - (date.getUTCDay() || 7));
     const start = iso(date);
     date.setUTCDate(date.getUTCDate() + 6);
-
     return period(start, iso(date), 'Gelecek hafta');
   }
-
   const future =
     /\b(?:gelecek|onumuzdeki)\s+(\d{1,3}|bir|iki|uc|yedi|on|otuz)\s+(gun|hafta)\w*\b/.exec(n);
-
   if (future) {
     const count =
       Number(future[1]) || { bir: 1, iki: 2, uc: 3, yedi: 7, on: 10, otuz: 30 }[future[1]];
@@ -165,17 +121,10 @@ function getBudgetAssistantPeriodOverride(text, today, normalize) {
       `Önümüzdeki ${count} ${future[2] === 'hafta' ? 'hafta' : 'gün'}`
     );
   }
-
   return null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBudgetAssistantInsights(api)
-//  Bütçe asistan öneriler nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBudgetAssistantInsights(api) {
-
   const {
     normalize: n,
     money,
@@ -186,16 +135,10 @@ function createBudgetAssistantInsights(api) {
     queryInfo,
     accountScope,
   } = api;
-  let context      = null;
+  let context = null;
   let pendingScope = null;
-
-  // Değer işlemini yapar.
-  const value        = number => (Number.isFinite(Number(number)) ? Number(number) : 0);
-
-  // İlgili toplamını hesaplar.
-  const sum          = rows => rows.reduce((total, row) => total + value(row.amount), 0);
-
-  // Tür ad işlemini yapar.
+  const value = number => (Number.isFinite(Number(number)) ? Number(number) : 0);
+  const sum = rows => rows.reduce((total, row) => total + value(row.amount), 0);
   const typeName = type =>
     ({ expense: 'gider', income: 'gelir', transfer: 'transfer' })[type] || 'hareket';
   const helpTopics = [
@@ -367,14 +310,9 @@ function createBudgetAssistantInsights(api) {
       ],
     },
   ];
-
-  // Sonuç işlemini yapar.
   const result = (text, prompts = []) => ({ text, prompts });
-
-  // Yardım işlemini yapar.
   function help(text) {
     const normalized = n(text);
-
     if (
       /\b(ne sorabilirim|neler sorabilirim|neler yapabilirsin|ne yapabilirsin|soru ornekleri|ornek sorular|yardim|kullanim rehberi|yeteneklerin)\b/.test(
         normalized
@@ -387,25 +325,20 @@ function createBudgetAssistantInsights(api) {
         helpTopics.slice(0, 8).map(topic => topic.examples[1] || topic.examples[0])
       );
     }
-
     if (
       !/\b(nasil|nereden|nerede|neden|niye|calismiyor|acilmiyor|gorunmuyor|destek)\b/.test(
         normalized
       )
     )
       return null;
-
     const topic = helpTopics.find(item =>
       new RegExp(`\\b(?:${item.pattern.source})\\w*\\b`).test(normalized)
     );
     if (!topic) return null;
     return result(`${topic.title}\n${topic.answer}`, topic.examples.slice(0, 4));
   }
-
-  // Kapsam işlemini yapar.
   function scope(text, forced) {
     const found = forced ? { account: forced } : accountScope(text);
-
     if (found?.ambiguous) {
       pendingScope = text;
       return {
@@ -415,18 +348,14 @@ function createBudgetAssistantInsights(api) {
         ),
       };
     }
-
     if (found?.missing)
       return {
         reply: result(
           'Eşleşen hesabı bulamadım. Kayıtlı adını veya kartın son dört hanesini yazabilirsin.'
         ),
       };
-
     return { account: found?.account || null };
   }
-
-  // Kayıtlar işlemini yapar.
   function records(text, period, account, type, category) {
     const method = queryInfo(text).paymentMethod;
     const accounts = getState().accounts;
@@ -447,8 +376,6 @@ function createBudgetAssistantInsights(api) {
             method)
     );
   }
-
-  // Dönem hata işlemini yapar.
   function periodError(period) {
     return period.invalid
       ? result(
@@ -456,17 +383,13 @@ function createBudgetAssistantInsights(api) {
         )
       : null;
   }
-
-  // Kategoriler işlemini yapar.
   function categories(text, forced, followup) {
-
-    const normalized    = n(text);
-    const info          = queryInfo(text);
+    const normalized = n(text);
+    const info = queryInfo(text);
     const selectedScope = followup ? { account: followup.account } : scope(text, forced);
     if (selectedScope.reply) return selectedScope.reply;
     const period = followup && !api.hasPeriod(text) ? followup.period : getPeriod(text);
     if (periodError(period)) return periodError(period);
-
     const type =
       followup?.type ||
       (/\b(gelir\w*|kazanc\w*)\b/.test(normalized) && !/\bgider\w*\b/.test(normalized)
@@ -479,12 +402,11 @@ function createBudgetAssistantInsights(api) {
       : /\b(en cok|en yuksek|en buyuk)\b/.test(normalized)
         ? false
         : followup?.asc || false;
-    const count  = getBudgetAssistantCount(text, n, followup?.count || 3);
-    const rows   = records(text, period, selectedScope.account, type, info.explicitCategory);
+    const count = getBudgetAssistantCount(text, n, followup?.count || 3);
+    const rows = records(text, period, selectedScope.account, type, info.explicitCategory);
     const groups = new Map();
     const byTitle =
       /\b(kalem\w*|baslik\w*|isyeri\w*)\b/.test(normalized) && !/\bkategori\w*\b/.test(normalized);
-
     rows.forEach(row => {
       const label = (byTitle ? row.title : row.category) || 'Belirtilmemiş';
       const data = groups.get(label) || { amount: 0, count: 0 };
@@ -492,7 +414,6 @@ function createBudgetAssistantInsights(api) {
       data.count++;
       groups.set(label, data);
     });
-
     const frequency = /\b(en sik|siklik)\b/.test(normalized);
     const ranked = [...groups].sort(
       (a, b) =>
@@ -501,18 +422,15 @@ function createBudgetAssistantInsights(api) {
     );
     context = { kind: 'categories', period, type, count, asc, account: selectedScope.account };
     const label = `${period.label}${selectedScope.account ? ` · ${api.accountName(selectedScope.account)}` : ''}`;
-
     if (!ranked.length)
       return result(`${label}: ${typeName(type)} kaydı bulunmuyor.`, [
         'Geçen ayın özeti',
         'Tüm zamanlarda en çok harcadığım 3 kategori',
       ]);
-
     const total = sum(rows);
     const lines = [
       `${label} · ${frequency ? 'En sık' : asc ? 'En az' : 'En çok'} ${typeName(type)} olan ${byTitle ? 'başlıklar' : 'kategoriler'}:`,
     ];
-
     ranked
       .slice(0, count)
       .forEach(([name, data], index) =>
@@ -520,19 +438,15 @@ function createBudgetAssistantInsights(api) {
           `${index + 1}. ${name}: ${money(data.amount)} · %${total ? Math.round((data.amount / total) * 100) : 0} · ${data.count} kayıt`
         )
       );
-
     if (count > ranked.length)
       lines.push(
         `${count} yerine eşleşen ${ranked.length} ${byTitle ? 'başlık' : 'kategori'} gösterildi.`
       );
-
     if (asc)
       lines.push(
         'Yalnızca bu dönemde kaydı olan kategoriler karşılaştırıldı; kaydı olmayanlar sıfır sayılmadı.'
       );
-
     if (type === 'transfer') lines.push('Transferler gelir/gider toplamına dahil değildir.');
-
     if (/\b(detay\w*|ayrinti\w*)\b/.test(normalized)) {
       const names = new Set(ranked.slice(0, count).map(([name]) => name));
       const detail = rows
@@ -541,7 +455,6 @@ function createBudgetAssistantInsights(api) {
       lines.push(
         `Seçilen ${byTitle ? 'başlıklardaki' : 'kategorilerdeki'} işlemler (${detail.length} kayıt):`
       );
-
       detail
         .slice(0, 14)
         .forEach(row =>
@@ -549,17 +462,12 @@ function createBudgetAssistantInsights(api) {
             `• ${formatDate(row.date)} · ${row.title || row.category} · ${money(row.amount)}`
           )
         );
-
       if (detail.length > 14)
         lines.push('İlk 14 işlem gösterildi; daha dar bir tarih veya kategori seçebilirsin.');
     }
-
     return result(lines.join('\n'));
   }
-
-  // Analytics işlemini yapar.
   function analytics(text, forced) {
-
     const normalized = n(text);
     const selectedScope = scope(text, forced);
     if (selectedScope.reply) return selectedScope.reply;
@@ -572,10 +480,9 @@ function createBudgetAssistantInsights(api) {
         : /\btransfer\w*\b/.test(normalized)
           ? 'transfer'
           : 'expense';
-    const rows  = records(text, period, selectedScope.account, '', info.explicitCategory);
+    const rows = records(text, period, selectedScope.account, '', info.explicitCategory);
     const typed = rows.filter(row => row.type === type);
     const label = `${period.label}${info.explicitCategory ? ` · ${info.explicitCategory}` : ''}${selectedScope.account ? ` · ${api.accountName(selectedScope.account)}` : ''}`;
-
     if (/\b(karsilastir\w*|kiyas\w*|gore|artti|azaldi|degisim\w*|fark\w*)\b/.test(normalized)) {
       // Compare complete calendar months unless the user explicitly asks for equal elapsed days.
       const months = [
@@ -596,7 +503,6 @@ function createBudgetAssistantInsights(api) {
         ...normalized.matchAll(new RegExp(`\\b(${months.join('|')})(?:\\s+(20\\d{2}))?\\b`, 'g')),
       ];
       let first, second;
-
       if (named.length === 2) {
         first = getPeriod(`${named[1][1]} ${named[1][2] || api.today().slice(0, 4)}`);
         second = getPeriod(`${named[0][1]} ${named[0][2] || api.today().slice(0, 4)}`);
@@ -609,26 +515,21 @@ function createBudgetAssistantInsights(api) {
         first = getPeriod('Bu ay');
         second = getPeriod('Geçen ay');
       }
-
       if (/\b(ayni gun|bugune kadar|esit gun)\w*\b/.test(normalized)) {
         const day = Number(api.today().slice(8));
         first.endDate = api.today();
         second.endDate = `${second.startDate.slice(0, 8)}${String(Math.min(day, Number(second.endDate.slice(8)))).padStart(2, '0')}`;
       }
-
       const a = records(text, first, selectedScope.account, type, info.explicitCategory),
         b = records(text, second, selectedScope.account, type, info.explicitCategory);
       const now = sum(a),
         before = sum(b),
         delta = now - before;
-
       if (!a.length && !b.length)
         return result('İki dönemde de bu isteğe uyan kayıt yok; değişim hesaplayamıyorum.');
-
       const change = before
         ? `%${Math.abs((delta / before) * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} ${delta >= 0 ? 'artış' : 'azalış'}`
         : 'önceki dönem sıfır olduğundan yüzde değişim hesaplanamaz';
-
       return result(
         [
           `${info.explicitCategory || typeName(type)} karşılaştırması${selectedScope.account ? ` · ${api.accountName(selectedScope.account)}` : ''}`,
@@ -640,7 +541,6 @@ function createBudgetAssistantInsights(api) {
         ].join('\n')
       );
     }
-
     if (/\b(tasarruf\w*|biriktir\w*|elde kalan|cebe kalan)\b/.test(normalized)) {
       const income = sum(rows.filter(row => row.type === 'income')),
         expense = sum(rows.filter(row => row.type === 'expense')),
@@ -649,20 +549,16 @@ function createBudgetAssistantInsights(api) {
         `${label}\nGelir: ${money(income)} · Gider: ${money(expense)}\nNet: ${money(net)}\n${income > 0 ? `Tasarruf oranı: %${((net / income) * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}.` : 'Pozitif gelir olmadığı için tasarruf oranı hesaplanamaz.'}\nTransferler dahil değil. Bu dönem neti, toplam birikim/varlık bakiyesiyle aynı şey değildir.`
       );
     }
-
     if (!typed.length)
       return result(
         `${label}: ${typeName(type)} kaydı bulunmuyor; ortalama veya sıralama hesaplayamıyorum.`
       );
-
     const amount = sum(typed);
-
     if (/\b(ortalama|gunluk|islem basi)\w*\b/.test(normalized)) {
       if (!/\b(gunluk|gun basi|gun basina|gun ortalama)\b/.test(normalized))
         return result(
           `${label}: ${typed.length} ${typeName(type)} kaydı, toplam ${money(amount)}.\nİşlem başına ortalama: ${money(amount / typed.length)}.`
         );
-
       const dates = typed.map(row => row.date).sort();
       const start = period.allTime ? dates[0] : period.startDate;
       const end = period.allTime
@@ -672,19 +568,16 @@ function createBudgetAssistantInsights(api) {
           : period.endDate;
       const days = Math.max(1, Math.round((Date.parse(end) - Date.parse(start)) / 86400000) + 1);
       const included = typed.filter(row => row.date >= start && row.date <= end);
-
       return result(
         `${label} · ${formatDate(start)}–${formatDate(end)}\n${days} takvim gününde ${included.length} kayıt, toplam ${money(sum(included))}.\nGünlük ortalama ${typeName(type)}: ${money(sum(included) / days)}.\nKayıtsız günler de bölenin içindedir; devam eden dönemde yalnızca bugüne kadar hesaplandı.`
       );
     }
-
     const byDay = new Map();
     typed.forEach(row => byDay.set(row.date, (byDay.get(row.date) || 0) + value(row.amount)));
     const asc = /\b(en az|en dusuk)\b/.test(normalized);
     const ranked = [...byDay].sort(
       (a, b) => (a[1] - b[1]) * (asc ? 1 : -1) || a[0].localeCompare(b[0])
     );
-
     return result(
       [
         `${label} · ${asc ? 'En az' : 'En çok'} ${typeName(type)} olan günler:`,
@@ -695,10 +588,7 @@ function createBudgetAssistantInsights(api) {
       ].join('\n')
     );
   }
-
-  // Borç raporlar.
   function debtReport(text, kind = /\balac(?:ak|ag)\w*\b/.test(n(text)) ? 'receivable' : 'debt') {
-
     const normalized = n(text);
     const paidQuestion =
       /\b(odenen|odedim|tahsil ettim|tahsil edilen|kapanan|kapali|tamamlanan)\b/.test(normalized);
@@ -724,18 +614,14 @@ function createBudgetAssistantInsights(api) {
             token
           )
       );
-
     if (!named.length && personTokens.length)
       return result(
         'Bu kişi veya kurum adıyla eşleşen takip kaydı bulamadım. Kayıtlı adını tam yazar mısın? Toplam borcunu bu kişiye aitmiş gibi göstermeyeceğim.'
       );
-
     if (named.length) rows = named;
     rows = rows.filter(row => (paidQuestion ? true : value(row.amount) > 0));
-
     if (/\b(kapanan|kapali|tamamlanan)\b/.test(normalized))
       rows = rows.filter(row => value(row.amount) <= 0);
-
     if (/\b(gecik\w*|vadesi gec\w*|vadesi dol\w*)\b/.test(normalized))
       rows = rows.filter(row => row.dueDate && row.dueDate < api.today() && value(row.amount) > 0);
     else if (api.hasPeriod(text)) {
@@ -743,24 +629,20 @@ function createBudgetAssistantInsights(api) {
       if (periodError(period)) return periodError(period);
       rows = rows.filter(row => inPeriod(row.dueDate, period));
     }
-
     rows.sort((a, b) =>
       /\b(en cok|en yuksek|en buyuk)\b/.test(normalized)
         ? value(b.amount) - value(a.amount)
         : String(a.dueDate || '9999').localeCompare(String(b.dueDate || '9999'))
     );
-
     if (!rows.length)
       return result(
         `İsteğine uyan ${kind === 'debt' ? 'borç' : 'alacak'} takip kaydı yok. Vade belirtilen sorular işlem tarihine değil, takip kaydının vadesine göre süzülür.`
       );
-
     const paid = rows.reduce((total, row) => total + sum(row.payments || []), 0);
     const lines = [
       `${kind === 'debt' ? 'Borç' : 'Alacak'} takibi: ${rows.length} kayıt · kalan ${money(sum(rows))}.`,
       `Bu takip kayıtlarında ${kind === 'debt' ? 'ödenen' : 'tahsil edilen'}: ${money(paid)}.`,
     ];
-
     rows
       .slice(0, getBudgetAssistantCount(text, n, 12))
       .forEach(row =>
@@ -768,39 +650,29 @@ function createBudgetAssistantInsights(api) {
           `• ${row.person}: ${money(row.amount)} kalan${row.dueDate ? ` · Vade ${formatDate(row.dueDate)}${row.dueDate < api.today() && value(row.amount) > 0 ? ' · Vadesi geçmiş' : ''}` : ' · Vade girilmemiş'}${row.manualClosed ? ' · Elle kapatılmış' : ''}`
         )
       );
-
     if (rows.length > 12) lines.push('Daha çok satır için istediğin adedi belirtebilirsin.');
     lines.push(
       'Kredi kartı borcu bu takip toplamından ayrıdır; taksit listesiyle toplayarak mükerrer sayma.'
     );
-
     return result(lines.join('\n'));
   }
-
-  // Hesaplar işlemini yapar.
   function accounts(text) {
-
     const normalized = n(text);
-    let rows       = getState().accounts;
-    const credit     = /\b(kredi kart\w*|kart borc\w*|kartlar\w*|limit\w*)\b/.test(normalized);
+    let rows = getState().accounts;
+    const credit = /\b(kredi kart\w*|kart borc\w*|kartlar\w*|limit\w*)\b/.test(normalized);
     const bank = /\b(banka\w*)\b/.test(normalized),
       cash = /\b(nakit|cuzdan\w*)\b/.test(normalized);
-
     if (credit) rows = rows.filter(row => row.type === 'credit_card');
     else if (bank) rows = rows.filter(row => row.type === 'bank_account');
     else if (cash) rows = rows.filter(row => row.type === 'cash');
-
     if (!rows.length) return result('Bu türde kayıtlı kart/hesap bulunmuyor.');
-
     const banks = rows.filter(row => row.type !== 'credit_card'),
       cards = rows.filter(row => row.type === 'credit_card');
     const lines = [`${rows.length} kayıtlı kart/hesap:`];
-
     if (api.hasPeriod(text))
       lines.push(
         'Bakiye ve kart borçları güncel kayıtlı değerlerdir; geçmiş tarihli bakiye anlık görüntüsü bulunmuyor. Dönem hareketlerini ayrıca sorabilirsin.'
       );
-
     rows
       .slice(0, getBudgetAssistantCount(text, n, 20))
       .forEach(row =>
@@ -808,31 +680,23 @@ function createBudgetAssistantInsights(api) {
           `• ${api.accountName(row)}: ${row.type === 'credit_card' ? `${money(row.debt)} toplam borç${value(row.limit) > 0 ? ` · ${money(Math.max(0, value(row.limit) - value(row.debt)))} kullanılabilir limit` : ''}` : `${money(row.balance)} bakiye`}`
         )
       );
-
     if (banks.length)
       lines.push(
         `Nakit/banka bakiye toplamı: ${money(banks.reduce((total, row) => total + value(row.balance), 0))}.`
       );
-
     if (cards.length)
       lines.push(
         `Toplam kredi kartı borcu: ${money(cards.reduce((total, row) => total + value(row.debt), 0))}. Dönem borcu ile aynı şey olmayabilir.`
       );
-
     return result(lines.join('\n'));
   }
-
-  // BES işlemini yapar.
   function bes(text) {
-
     const normalized = n(text),
       all = getState().bes;
-
     if (api.hasPeriod(text))
       return result(
         'Geçmiş tarihli BES anlık görüntüsü yok; sözleşmedeki güncel değerlerden geçmiş ayın bakiyesini çıkaramam. “BES toplamım ne?” diye güncel kayıtlı değerini sorabilirsin.'
       );
-
     const named = all.filter(
       row => n(row.provider).length > 2 && normalized.includes(n(row.provider))
     );
@@ -852,18 +716,14 @@ function createBudgetAssistantInsights(api) {
             token
           )
       );
-
     if (!named.length && providerTokens.length)
       return result(
         'Bu şirket adıyla eşleşen BES sözleşmesi bulamadım. Şirket adını kayıtlı olduğu gibi yazabilir veya “BES toplamım ne?” diye tüm sözleşmeleri sorabilirsin.'
       );
-
     const rows = named.length ? named : all;
     if (!rows.length) return result('Kayıtlı BES sözleşmen bulunmuyor.');
-
     let field = 'total',
       label = 'BES toplamı';
-
     if (/devlet katkisi getir|devlet getir/.test(normalized)) {
       field = 'stateGain';
       label = 'Devlet katkısı getirisi';
@@ -880,15 +740,12 @@ function createBudgetAssistantInsights(api) {
       field = 'gains';
       label = 'BES getirileri';
     }
-
-    // Tutar işlemini yapar.
     const amount = row =>
       field === 'total'
         ? api.besTotal(row)
         : field === 'gains'
           ? value(row.gain) + value(row.stateGain)
           : value(row[field]);
-
     return result(
       [
         `${label}: ${money(rows.reduce((total, row) => total + amount(row), 0))} · ${rows.length} sözleşme.`,
@@ -900,10 +757,7 @@ function createBudgetAssistantInsights(api) {
       ].join('\n')
     );
   }
-
-  // Denetimler kaydını tutar.
   function recordChecks(text, forced) {
-
     const normalized = n(text),
       info = queryInfo(text);
     const selected = scope(text, forced);
@@ -913,12 +767,10 @@ function createBudgetAssistantInsights(api) {
       future && !api.hasPeriod(text) ? { allTime: true, label: 'Tüm kayıtlar' } : getPeriod(text);
     if (periodError(period)) return periodError(period);
     let rows = records(text, period, selected.account, info.type, info.explicitCategory);
-
     if (future) {
       rows = rows
         .filter(row => row.date > api.today())
         .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-
       return result(
         [
           `${period.label}: geleceğe girilmiş ${rows.length} işlem var. Bunlar gerçekleştiği doğrulanmış işlem anlamına gelmez.`,
@@ -931,10 +783,8 @@ function createBudgetAssistantInsights(api) {
         ].join('\n')
       );
     }
-
     if (/\b(mukerrer\w*|cift kayit|ayni kayit|tekrar ekle\w*)\b/.test(normalized)) {
       const groups = new Map();
-
       rows.forEach(row => {
         const key = JSON.stringify([
           row.date,
@@ -949,9 +799,7 @@ function createBudgetAssistantInsights(api) {
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(row);
       });
-
       const duplicates = [...groups.values()].filter(group => group.length > 1);
-
       return result(
         [
           `${period.label}: ${duplicates.length} olası mükerrer grup.`,
@@ -965,7 +813,6 @@ function createBudgetAssistantInsights(api) {
         ].join('\n')
       );
     }
-
     if (/\b(eksik bilgi\w*|eksik alan\w*|kategorisiz|basliksiz)\b/.test(normalized)) {
       const incomplete = rows.filter(
         row => !row.title || !row.category || !row.date || !value(row.amount)
@@ -983,7 +830,6 @@ function createBudgetAssistantInsights(api) {
         ].join('\n')
       );
     }
-
     if (/\b(harcamasiz|harcama yapmad\w*|gider yapmad\w*|hic harcama)\b/.test(normalized)) {
       const dates = rows
         .map(row => row.date)
@@ -995,27 +841,21 @@ function createBudgetAssistantInsights(api) {
         : period.endDate < api.today()
           ? period.endDate
           : api.today();
-
       if (!start || !end || start > end)
         return result(
           'Geçmiş veya bugüne kadar olan bir tarih aralığı belirtmelisin; gelecekteki günleri harcamasız sayamam.'
         );
-
       const days = Math.round((Date.parse(end) - Date.parse(start)) / 86400000) + 1;
-
       if (days > 366)
         return result(
           'Harcamasız günler için en fazla bir yıllık aralık seçebilir misin? Örneğin “Bu ay harcama yapmadığım günler”.'
         );
-
       const spent = new Set(rows.filter(row => row.type === 'expense').map(row => row.date));
       const empty = [];
-
       for (let day = Date.parse(start); day <= Date.parse(end); day += 86400000) {
         const date = new Date(day).toISOString().slice(0, 10);
         if (!spent.has(date)) empty.push(date);
       }
-
       return result(
         [
           `${formatDate(start)}–${formatDate(end)}: gider kaydı olmayan ${empty.length} gün.`,
@@ -1026,7 +866,6 @@ function createBudgetAssistantInsights(api) {
         ].join('\n')
       );
     }
-
     if (/\b(odeme yontem\w*|odeme sekl\w*|nasil odemis\w*)\b/.test(normalized)) {
       const groups = new Map(),
         labels = {
@@ -1036,7 +875,6 @@ function createBudgetAssistantInsights(api) {
           transfer: 'Havale / EFT',
           other: 'Diğer',
         };
-
       rows
         .filter(row => row.type === 'expense')
         .forEach(row => {
@@ -1046,7 +884,6 @@ function createBudgetAssistantInsights(api) {
             'other';
           groups.set(method, (groups.get(method) || 0) + value(row.amount));
         });
-
       return result(
         [
           `${period.label} · Giderlerin ödeme yöntemlerine göre:`,
@@ -1057,45 +894,34 @@ function createBudgetAssistantInsights(api) {
         ].join('\n')
       );
     }
-
     const income = rows.filter(row => row.type === 'income'),
       expense = rows.filter(row => row.type === 'expense'),
       transfers = rows.filter(row => row.type === 'transfer');
-
     return result(
       `${period.label}: ${rows.length} ${typeName(info.type)} kaydı.\nGelir: ${money(sum(income))} · ${income.length} kayıt\nGider: ${money(sum(expense))} · ${expense.length} kayıt\nTransfer: ${money(sum(transfers))} · ${transfers.length} kayıt (nete dahil değil)\nNet: ${money(sum(income) - sum(expense))}.`
     );
   }
-
-  // İlgili yanıtlar.
   function respond(text, forced = null) {
-
     const normalized = n(text);
-
     if (
       /\b(ekle|kaydet|olustur|kayit gir|islem gir)\b/.test(normalized) &&
       !/\b(nasil|nereden)\b/.test(normalized)
     )
       return null;
-
     const guide = help(text);
-
     if (guide) {
       context = null;
       pendingScope = null;
       return guide;
     }
-
     if (pendingScope && !/\b(harcama|kategori|gelir|gider|karsilastir)\w*\b/.test(normalized)) {
       const selected = accountScope(text)?.account;
-
       if (selected) {
         const original = pendingScope;
         pendingScope = null;
         return respond(original, selected);
       }
     } else pendingScope = null;
-
     if (
       /\b(mukerrer\w*|cift kayit|ayni kayit|tekrar ekle\w*|eksik bilgi\w*|eksik alan\w*|kategorisiz|basliksiz|harcamasiz|harcama yapmad\w*|gider yapmad\w*|hic harcama|odeme yontem\w*|odeme sekl\w*|nasil odemis\w*|gelecek tarihli|ileri tarihli|gelecege)\b/.test(
         normalized
@@ -1107,7 +933,6 @@ function createBudgetAssistantInsights(api) {
       context = null;
       return recordChecks(text, forced);
     }
-
     if (
       /\b(yatirim\w*|altin\w*|dolar\w*|portfoy)\b/.test(normalized) &&
       /\b(kar\w*|zarar\w*|kazanc\w*|getiri\w*)\b/.test(normalized) &&
@@ -1117,7 +942,6 @@ function createBudgetAssistantInsights(api) {
         'Varlıkların güncel değerini hesaplayabilirim; alış maliyeti ve işlem bazlı maliyet geçmişi olmadan yatırım kârını/zararını kesin hesaplayamam. Tahmini kârı gerçek veri gibi sunmayacağım.',
         ['Varlık portföyüm ne kadar?']
       );
-
     if (
       /\b(bes(?:lerim|lerimi|lerimin|lerimde|lerimden|ler|im|imin|imi|imde)?|bireysel emeklilik|fon getir\w*|devlet katki\w*)\b/.test(
         normalized
@@ -1131,11 +955,9 @@ function createBudgetAssistantInsights(api) {
       context = null;
       return bes(text);
     }
-
     const comparison =
       /\b(karsilastir\w*|kiyas\w*|artti|azaldi|degisim\w*|fark\w*)\b/.test(normalized) ||
       (/\bgore\b/.test(normalized) && /\b(gecen|onceki|ay)\b/.test(normalized));
-
     if (
       comparison ||
       /\b(tasarruf\w*|biriktir\w*|ortalama\w*|gunluk|islem basi|elde kalan|cebe kalan)\b/.test(
@@ -1148,14 +970,12 @@ function createBudgetAssistantInsights(api) {
       context = null;
       return analytics(text, forced);
     }
-
     const categoryRanking =
       /\b(kategori\w*|dagilim\w*|kalem\w*|baslik\w*)\b/.test(normalized) &&
       (!queryInfo(text).explicitCategory ||
         ['transfer', 'gelir', 'gider'].includes(n(queryInfo(text).explicitCategory))) &&
       !/\b(nasil|ekle|duzenle|sil)\b/.test(normalized);
     if (categoryRanking) return categories(text, forced);
-
     if (
       context?.kind === 'categories' &&
       /^(?:peki |ya |bir de )?(?:gecen ay|bu ay|bugun|dun|ilk \w+(?: \w+)?|en az olanlar|en cok olanlar|hepsini)(?: icin| da| de| goster)?$/.test(
@@ -1163,7 +983,6 @@ function createBudgetAssistantInsights(api) {
       )
     )
       return categories(text, forced, context);
-
     if (
       /\b(borc\w*|alac(?:ak|ag)\w*|kime borcluyum|kimden alacagim)\b/.test(normalized) &&
       !/\b(kart\w*|kredi|taksit\w*)\b/.test(normalized)
@@ -1171,12 +990,10 @@ function createBudgetAssistantInsights(api) {
       context = null;
       return debtReport(text);
     }
-
     const asksAccounts =
       /\b(hesaplar\w*|kartlar\w*|bakiyeler\w*|banka bakiy\w*|nakit bakiye\w*|toplam kredi kart\w*|toplam kart borc\w*)\b/.test(
         normalized
       ) || /\b(hangi hesap|hangi banka|nerede param|nerede para|ne kadar nakit)\b/.test(normalized);
-
     if (
       asksAccounts &&
       !/\b(harc\w*|islem\w*|kayit\w*|hareket\w*|transfer\w*|ekle)\b/.test(normalized)
@@ -1184,7 +1001,6 @@ function createBudgetAssistantInsights(api) {
       context = null;
       return accounts(text);
     }
-
     if (
       /\b(varlik\w*|portfoy|altin\w*|gumus\w*|dolar\w*|euro\w*|sterlin\w*|bitcoin\w*|ethereum\w*|platin\w*)\b/.test(
         normalized
@@ -1195,10 +1011,8 @@ function createBudgetAssistantInsights(api) {
         `${api.assetsReport(text)}\nUygulamadaki son kayıtlı fiyatlar kullanıldı; fiyat yenilemesi başarısızsa güncel piyasa değeri olmayabilir.`
       );
     }
-
     return null;
   }
-
   return {
     respond,
     debtReport,

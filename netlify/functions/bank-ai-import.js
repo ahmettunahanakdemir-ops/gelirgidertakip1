@@ -1,32 +1,4 @@
-// ============================================================================
-//  Akış Bütçe — Banka yapay zekâ içe aktarım
-// ----------------------------------------------------------------------------
-//  Bu dosya banka yapay zekâ içe aktarım ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: resolveProvider, runGemini, runOpenAi, buildPrompt,
-//  buildGeminiParts, buildOpenAiContent, normalizeModelMovements,
-//  extractGeminiText ve 7 tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/netlify/functions/
-//
-//  Bölümler:
-//    1. İçe aktarmalar
-//    2. Ayarlar, sabitler ve durum
-//    3. Başlangıç ve olay bağlantıları
-//    4. Fonksiyonlar
-// ============================================================================
-
-// ============================================================================
-//  1) İÇE AKTARMALAR
-// ============================================================================
-
 const { authenticate, reply } = require('../lib/ai-auth');
-
-
-
-// ============================================================================
-//  2) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
-// Yapay zekâ sağlayıcı.
 const AI_PROVIDER = String(process.env.AI_PROVIDER || '')
   .trim()
   .toLowerCase();
@@ -43,7 +15,6 @@ const OPENAI_API_KEY = process.env.OPENAI_API_KEY || '';
 
 const OPENAI_ENDPOINT = 'https://api.openai.com/v1/responses';
 
-// Yanıt schema.
 const RESPONSE_SCHEMA = {
   type: 'object',
   properties: {
@@ -75,12 +46,6 @@ const RESPONSE_SCHEMA = {
   required: ['movements'],
   additionalProperties: false,
 };
-
-
-
-// ============================================================================
-//  3) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-// ============================================================================
 
 exports.handler = async event => {
   if (event.httpMethod === 'OPTIONS') {
@@ -123,16 +88,6 @@ exports.handler = async event => {
   });
 };
 
-
-
-// ============================================================================
-//  4) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  resolveProvider()
-//  Sağlayıcı değerini belirler.
-// ----------------------------------------------------------------------------
 function resolveProvider() {
   if (AI_PROVIDER === 'openai' || AI_PROVIDER === 'chatgpt') {
     return OPENAI_API_KEY ? 'openai' : 'missing';
@@ -153,14 +108,7 @@ function resolveProvider() {
   return 'missing';
 }
 
-
-// ----------------------------------------------------------------------------
-//  runGemini(files, payload)
-//  Gemini işlemini çalıştırır. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function runGemini(files, payload) {
-
   if (!GEMINI_API_KEY) {
     return jsonResponse(500, {
       error: 'Gemini API anahtari eksik. Netlify Environment Variables icine GEMINI_API_KEY ekle.',
@@ -199,7 +147,6 @@ async function runGemini(files, payload) {
     }
 
     const parsed = parseModelJson(extractGeminiText(data));
-
     return jsonResponse(200, {
       provider: 'gemini',
       model: GEMINI_MODEL,
@@ -213,14 +160,7 @@ async function runGemini(files, payload) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  runOpenAi(files, payload)
-//  Açma yapay zekâ işlemini çalıştırır. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function runOpenAi(files, payload) {
-
   if (!OPENAI_API_KEY) {
     return jsonResponse(500, {
       error: 'OpenAI API anahtari eksik. Netlify Environment Variables icine OPENAI_API_KEY ekle.',
@@ -266,7 +206,6 @@ async function runOpenAi(files, payload) {
     }
 
     const parsed = parseModelJson(extractOpenAiText(data));
-
     return jsonResponse(200, {
       provider: 'openai',
       model: OPENAI_MODEL,
@@ -280,11 +219,6 @@ async function runOpenAi(files, payload) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildPrompt(files, payload)
-//  İstem yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildPrompt(files, payload) {
   return [
     'Sen bir banka hareketleri ekran goruntusu ve ekstre okuma motorusun.',
@@ -306,11 +240,6 @@ function buildPrompt(files, payload) {
   ].join('\n');
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildGeminiParts(files, payload)
-//  Gemini parçalar yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildGeminiParts(files, payload) {
   const parts = [{ text: buildPrompt(files, payload) }];
 
@@ -337,13 +266,7 @@ function buildGeminiParts(files, payload) {
   return parts;
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildOpenAiContent(files, payload)
-//  Açma yapay zekâ içerik yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildOpenAiContent(files, payload) {
-
   const content = [{ type: 'input_text', text: buildPrompt(files, payload) }];
 
   files.forEach((file, index) => {
@@ -372,13 +295,7 @@ function buildOpenAiContent(files, payload) {
   return content;
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeModelMovements(items)
-//  Model hareketler metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeModelMovements(items) {
-
   if (!Array.isArray(items)) {
     return [];
   }
@@ -417,22 +334,12 @@ function normalizeModelMovements(items) {
     .filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractGeminiText(data)
-//  Gemini metin bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractGeminiText(data) {
   return String(
     data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('') || ''
   ).trim();
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractOpenAiText(data)
-//  Açma yapay zekâ metin bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractOpenAiText(data) {
   if (data?.output_text) {
     return String(data.output_text).trim();
@@ -444,12 +351,10 @@ function extractOpenAiText(data) {
 
   output.forEach(item => {
     const content = Array.isArray(item?.content) ? item.content : [];
-
     content.forEach(part => {
       if (part?.text) {
         chunks.push(part.text);
       }
-
       if (part?.type === 'output_text' && part?.text) {
         chunks.push(part.text);
       }
@@ -459,13 +364,7 @@ function extractOpenAiText(data) {
   return chunks.join('').trim();
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseModelJson(text)
-//  Model JSON metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseModelJson(text) {
-
   const raw = String(text || '').trim();
 
   if (!raw) {
@@ -485,7 +384,6 @@ function parseModelJson(text) {
       return JSON.parse(candidate);
     } catch {
       const objectText = extractFirstJsonObject(candidate);
-
       if (objectText) {
         try {
           return JSON.parse(objectText);
@@ -499,13 +397,7 @@ function parseModelJson(text) {
   return { movements: [] };
 }
 
-
-// ----------------------------------------------------------------------------
-//  extractFirstJsonObject(value)
-//  İlk JSON nesne bilgisini ayıklar.
-// ----------------------------------------------------------------------------
 function extractFirstJsonObject(value) {
-
   const text = String(value || '');
 
   const start = text.indexOf('{');
@@ -546,7 +438,6 @@ function extractFirstJsonObject(value) {
       depth += 1;
     } else if (char === '}') {
       depth -= 1;
-
       if (depth === 0) {
         return text.slice(start, index + 1);
       }
@@ -556,40 +447,20 @@ function extractFirstJsonObject(value) {
   return '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getGeminiErrorMessage(data)
-//  Gemini hata mesaj değerini döndürür.
-// ----------------------------------------------------------------------------
 function getGeminiErrorMessage(data) {
   return data?.error?.message || data?.message || '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getOpenAiErrorMessage(data)
-//  Açma yapay zekâ hata mesaj değerini döndürür.
-// ----------------------------------------------------------------------------
 function getOpenAiErrorMessage(data) {
   return data?.error?.message || data?.message || '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  cleanSourceName(value)
-//  Kaynak ad temizliğini yapar.
-// ----------------------------------------------------------------------------
 function cleanSourceName(value) {
   return String(value || '')
     .replace(/[<>]/g, '')
     .slice(0, 80);
 }
 
-
-// ----------------------------------------------------------------------------
-//  jsonResponse(statusCode, body)
-//  JSON yanıt işlemini yapar.
-// ----------------------------------------------------------------------------
 function jsonResponse(statusCode, body) {
   return {
     statusCode,

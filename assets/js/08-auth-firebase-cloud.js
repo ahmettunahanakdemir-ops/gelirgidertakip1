@@ -1,45 +1,15 @@
-// ============================================================================
-//  Akış Bütçe — Oturum Firebase bulut
-// ----------------------------------------------------------------------------
-//  Bu dosya oturum firebase bulut ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: clearAuthSessionTimer, enforceAuthSessionDeadline,
-//  guardExpiredSessionInteraction, initCloud, enableFirestoreOfflineCache,
-//  ensureCloudReady, hasUsableFirebaseConfig, showAuthPanel ve 100 tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Fonksiyonlar
-//    3. Başlangıç ve olay bağlantıları
-//    4. Fonksiyonlar (devam)
-// ============================================================================
-
-// ============================================================================
-//  1) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
-const USERNAME_LOGIN_ALIASES_KEY  = 'akis-budget-username-login-aliases-v1';
-let usernameLoginAliases        = null;
-let authStateChangeSequence     = 0;
-let userProfileCloudSyncTimer   = null;
+const USERNAME_LOGIN_ALIASES_KEY = 'akis-budget-username-login-aliases-v1';
+let usernameLoginAliases = null;
+let authStateChangeSequence = 0;
+let userProfileCloudSyncTimer = null;
 let authProfileHydrationPending = false;
-const AUTH_SESSION_LIMIT_MS       = 15 * 60 * 1000;
-let authSessionDeadline         = 0;
-let authSessionUserId           = '';
-let authSessionTimer            = null;
-let authSessionExpiryInFlight   = false;
-let authSessionExpired          = false;
+const AUTH_SESSION_LIMIT_MS = 15 * 60 * 1000;
+let authSessionDeadline = 0;
+let authSessionUserId = '';
+let authSessionTimer = null;
+let authSessionExpiryInFlight = false;
+let authSessionExpired = false;
 
-
-
-// ============================================================================
-//  2) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  clearAuthSessionTimer()
-//  Oturum oturum zamanlayıcı içeriğini temizler.
-// ----------------------------------------------------------------------------
 function clearAuthSessionTimer() {
   if (authSessionTimer !== null) window.clearTimeout(authSessionTimer);
   authSessionTimer = null;
@@ -47,31 +17,20 @@ function clearAuthSessionTimer() {
   authSessionUserId = '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  enforceAuthSessionDeadline()
-//  Enforce oturum oturum deadline işlemini yapar. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function enforceAuthSessionDeadline() {
   if (!authSessionDeadline || !authSessionUserId || authSessionExpiryInFlight) return;
   if (currentUser?.uid !== authSessionUserId) return;
   if (firebaseAuth?.currentUser && firebaseAuth.currentUser.uid !== authSessionUserId) return;
   const remaining = authSessionDeadline - Date.now();
-
   if (remaining > 0) {
     if (authSessionTimer !== null) window.clearTimeout(authSessionTimer);
-
     authSessionTimer = window.setTimeout(() => {
       void enforceAuthSessionDeadline();
     }, remaining);
-
     return;
   }
-
   authSessionExpiryInFlight = true;
   authSessionExpired = true;
-
   try {
     await signOutUser();
     cloudStatus.textContent = 'Oturum süren doldu. Devam etmek için yeniden giriş yap.';
@@ -85,34 +44,16 @@ async function enforceAuthSessionDeadline() {
   }
 }
 
-
-
-// ============================================================================
-//  3) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-// ============================================================================
-
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) void enforceAuthSessionDeadline();
 });
-
 window.addEventListener('pageshow', () => {
   void enforceAuthSessionDeadline();
 });
-
 window.addEventListener('focus', () => {
   void enforceAuthSessionDeadline();
 });
 
-
-
-// ============================================================================
-//  4) FONKSİYONLAR (DEVAM)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  guardExpiredSessionInteraction(event)
-//  Süresi dolmuş oturum etkileşim korumasını uygular.
-// ----------------------------------------------------------------------------
 function guardExpiredSessionInteraction(event) {
   const expired = Boolean(
     authSessionDeadline &&
@@ -126,7 +67,6 @@ function guardExpiredSessionInteraction(event) {
   event.stopImmediatePropagation();
   if (expired) void enforceAuthSessionDeadline();
 }
-
 ['pointerdown', 'touchstart', 'click', 'keydown', 'submit'].forEach(type => {
   document.addEventListener(type, guardExpiredSessionInteraction, {
     capture: true,
@@ -134,13 +74,7 @@ function guardExpiredSessionInteraction(event) {
   });
 });
 
-
-// ----------------------------------------------------------------------------
-//  initCloud()
-//  Bulut hazırlığını yapar.
-// ----------------------------------------------------------------------------
 function initCloud() {
-
   renderAuthState();
 
   if (!window.firebase) {
@@ -172,11 +106,6 @@ function initCloud() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  enableFirestoreOfflineCache()
-//  Firestore çevrimdışı önbellek özelliğini açar.
-// ----------------------------------------------------------------------------
 function enableFirestoreOfflineCache() {
   if (
     !firebaseDb ||
@@ -187,7 +116,6 @@ function enableFirestoreOfflineCache() {
   }
 
   firestorePersistenceEnabled = true;
-
   firebaseDb.enablePersistence({ synchronizeTabs: true }).catch(error => {
     if (error?.code === 'failed-precondition') {
       cloudStatus.textContent =
@@ -202,11 +130,6 @@ function enableFirestoreOfflineCache() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  ensureCloudReady(statusElement = cloudStatus)
-//  Bulut hazır koşulunu sağlar.
-// ----------------------------------------------------------------------------
 function ensureCloudReady(statusElement = cloudStatus) {
   if (firebaseAuth && firebaseDb) {
     return true;
@@ -223,11 +146,6 @@ function ensureCloudReady(statusElement = cloudStatus) {
   return ready;
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasUsableFirebaseConfig(config)
-//  Kullanılabilir Firebase ayarlar var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasUsableFirebaseConfig(config) {
   const requiredKeys = ['apiKey', 'authDomain', 'projectId', 'appId'];
 
@@ -240,11 +158,6 @@ function hasUsableFirebaseConfig(config) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  showAuthPanel(panelName)
-//  Oturum panel bölümünü gösterir.
-// ----------------------------------------------------------------------------
 function showAuthPanel(panelName) {
   const panels = [authForm, signupForm, resetPasswordForm];
 
@@ -260,11 +173,6 @@ function showAuthPanel(panelName) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openSignupPanel()
-//  Kayıt olma panel bölümünü açar.
-// ----------------------------------------------------------------------------
 function openSignupPanel() {
   const loginValue = authEmail.value.trim();
 
@@ -283,11 +191,6 @@ function openSignupPanel() {
   setTimeout(() => (signupEmail.value ? signupUsername.focus() : signupEmail.focus()), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  openResetPanel()
-//  Reset panel bölümünü açar.
-// ----------------------------------------------------------------------------
 function openResetPanel() {
   const loginValue = authEmail.value.trim();
 
@@ -299,13 +202,7 @@ function openResetPanel() {
   setTimeout(() => resetEmail.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  signInWithEmail()
-//  E-posta ile in imzalar. (Eşzamansız çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function signInWithEmail() {
-
   const credentials = getAuthCredentials();
 
   if (!credentials) {
@@ -318,7 +215,6 @@ async function signInWithEmail() {
 
   try {
     cloudStatus.textContent = 'Giriş yapılıyor...';
-
     const result = await firebaseAuth.signInWithEmailAndPassword(
       credentials.email,
       credentials.password
@@ -327,7 +223,6 @@ async function signInWithEmail() {
     saveLastUsername(getUserDisplayName(result.user) || credentials.username);
   } catch (error) {
     cloudStatus.textContent = getFirebaseErrorMessage(error);
-
     if (
       !credentials.username.includes('@') &&
       !findUsernameLoginAlias(credentials.username) &&
@@ -344,14 +239,7 @@ async function signInWithEmail() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  createAccountWithEmail(event)
-//  E-posta ile hesap nesnesini oluşturur. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function createAccountWithEmail(event) {
-
   event.preventDefault();
 
   const credentials = getSignupCredentials();
@@ -388,11 +276,6 @@ async function createAccountWithEmail(event) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  sendPasswordReset(event)
-//  Şifre reset gönderir. (Eşzamansız çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function sendPasswordReset(event) {
   event.preventDefault();
 
@@ -417,11 +300,6 @@ async function sendPasswordReset(event) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  signOutUser()
-//  Out kullanıcı imzalar. (Eşzamansız çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function signOutUser() {
   if (!firebaseAuth) {
     return;
@@ -434,11 +312,6 @@ async function signOutUser() {
   await firebaseAuth.signOut();
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadProfileContactInfo()
-//  Profil iletişim bilgi verisini yükler.
-// ----------------------------------------------------------------------------
 function loadProfileContactInfo() {
   try {
     const raw = localStorage.getItem(getStorageKey(PROFILE_CONTACT_STORAGE_KEY));
@@ -454,11 +327,6 @@ function loadProfileContactInfo() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveProfileContactInfo(contact = {}, options = {})
-//  Profil iletişim bilgi verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveProfileContactInfo(contact = {}, options = {}) {
   const normalized = {
     homeAddress: String(contact?.homeAddress || '').trim(),
@@ -470,11 +338,6 @@ function saveProfileContactInfo(contact = {}, options = {}) {
   return normalized;
 }
 
-
-// ----------------------------------------------------------------------------
-//  readCloudProfileContactInfo(data, fallback)
-//  Bulut profil iletişim bilgi verisini okur.
-// ----------------------------------------------------------------------------
 function readCloudProfileContactInfo(data, fallback) {
   return {
     homeAddress: Object.prototype.hasOwnProperty.call(data, 'homeAddress')
@@ -488,36 +351,26 @@ function readCloudProfileContactInfo(data, fallback) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyCloudProfileContactInfo(data = {})
-//  Bulut profil iletişim bilgi ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyCloudProfileContactInfo(data = {}) {
-
   if (
     !Object.prototype.hasOwnProperty.call(data, 'homeAddress') &&
     !Object.prototype.hasOwnProperty.call(data, 'workAddress')
   )
     return;
-
   const before = loadProfileContactInfo();
   const incoming = readCloudProfileContactInfo(data, before);
   // Keep pending saves and blurred, unsaved form drafts intact during refreshes.
   if (before.pendingSync || incoming.updatedAt < before.updatedAt) return;
-
   const contact = saveProfileContactInfo(incoming, {
     updatedAt: incoming.updatedAt,
     pendingSync: false,
   });
-
   if (
     profileHomeAddress &&
     document.activeElement !== profileHomeAddress &&
     profileHomeAddress.value.trim() === before.homeAddress
   )
     profileHomeAddress.value = contact.homeAddress;
-
   if (
     profileWorkAddress &&
     document.activeElement !== profileWorkAddress &&
@@ -526,11 +379,6 @@ function applyCloudProfileContactInfo(data = {}) {
     profileWorkAddress.value = contact.workAddress;
 }
 
-
-// ----------------------------------------------------------------------------
-//  toggleProfilePasswordFields(forceOpen = null)
-//  Profil şifre alanlar durumunu açıp kapatır.
-// ----------------------------------------------------------------------------
 function toggleProfilePasswordFields(forceOpen = null) {
   if (!profilePasswordFields || !profilePasswordSettingsButton) return;
   const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : profilePasswordFields.hidden;
@@ -540,11 +388,6 @@ function toggleProfilePasswordFields(forceOpen = null) {
   if (nextOpen) setTimeout(() => profileCurrentPassword?.focus(), 10);
 }
 
-
-// ----------------------------------------------------------------------------
-//  fillProfileForm()
-//  Profil form doldurur.
-// ----------------------------------------------------------------------------
 function fillProfileForm() {
   if (!currentUser || !profileForm) {
     return;
@@ -561,17 +404,11 @@ function fillProfileForm() {
   profileStatus.textContent = '';
   closeDeleteAccountModal();
   closeConfirmDeleteAccountModal();
-
   if (deleteUserStatus) {
     deleteUserStatus.textContent = '';
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeProfileModal()
-//  Profil pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeProfileModal() {
   if (!profileModal) {
     return;
@@ -580,14 +417,7 @@ function closeProfileModal() {
   profileModal.hidden = true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateProfile(event)
-//  Profil bilgisini günceller. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function updateProfile(event) {
-
   event.preventDefault();
 
   if (!currentUser || !firebaseAuth) {
@@ -595,10 +425,10 @@ async function updateProfile(event) {
     return;
   }
 
-  const username      = profileUsername.value.trim();
+  const username = profileUsername.value.trim();
   const contactBefore = loadProfileContactInfo();
-  const homeAddress   = profileHomeAddress?.value.trim() || '';
-  const workAddress   = profileWorkAddress?.value.trim() || '';
+  const homeAddress = profileHomeAddress?.value.trim() || '';
+  const workAddress = profileWorkAddress?.value.trim() || '';
 
   const currentPassword = profileCurrentPassword.value;
 
@@ -657,11 +487,9 @@ async function updateProfile(event) {
     rememberUsernameLogin(currentUser);
     saveLastUsername(getUserDisplayName(currentUser));
     renderAuthState();
-
     if (contactChanged && navigator.onLine && typeof syncUserProfileToCloud === 'function') {
       await syncUserProfileToCloud();
     }
-
     if (usernameChanged || passwordChanged) await syncTransactionsToCloud({ replace: true });
     profileCurrentPassword.value = '';
     profilePassword.value = '';
@@ -674,22 +502,12 @@ async function updateProfile(event) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  reauthenticateCurrentUser(password)
-//  Reauthenticate geçerli kullanıcı işlemini yapar. (Eşzamansız çalışır;
-//  sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function reauthenticateCurrentUser(password) {
   const credential = window.firebase.auth.EmailAuthProvider.credential(currentUser.email, password);
   await currentUser.reauthenticateWithCredential(credential);
 }
 
-
-// ----------------------------------------------------------------------------
-//  startDeleteAccountVerification()
 // Hesap silme akisi: once genel onay, sonra e-posta ile 6 haneli kod dogrulamasi yapilir.
-// ----------------------------------------------------------------------------
 function startDeleteAccountVerification() {
   if (!currentUser || !currentUser.email) {
     if (deleteUserStatus) deleteUserStatus.textContent = 'Hesabı silmek için giriş yapmalısın.';
@@ -697,7 +515,6 @@ function startDeleteAccountVerification() {
   }
 
   if (deleteUserStatus) deleteUserStatus.textContent = '';
-
   openGenericConfirmModal(
     'Hesabı kalıcı olarak silmek istediğine emin misin?',
     'Bu işlem hesabını, buluttaki kayıtlarını ve cihazdaki oturum verilerini kalıcı olarak siler.',
@@ -706,28 +523,18 @@ function startDeleteAccountVerification() {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  requestDeleteAccountEmailCode({ resend = false } = {})
-//  Silme hesap e-posta kod için istek gönderir. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function requestDeleteAccountEmailCode({ resend = false } = {}) {
-
   if (!currentUser || !currentUser.email || deleteCodeRequestInFlight) return;
 
   deleteCodeRequestInFlight = true;
-
   if (deleteUserStatus)
     deleteUserStatus.textContent = resend
       ? 'Yeni doğrulama kodu gönderiliyor...'
       : 'Doğrulama kodu gönderiliyor...';
-
   if (deleteAccountCodeStatus)
     deleteAccountCodeStatus.textContent = resend
       ? 'Yeni kod gönderiliyor...'
       : 'Kod gönderiliyor...';
-
   if (resendDeleteAccountCodeButton) resendDeleteAccountCodeButton.disabled = true;
 
   try {
@@ -741,7 +548,6 @@ async function requestDeleteAccountEmailCode({ resend = false } = {}) {
       }),
     });
     const data = await response.json().catch(() => ({}));
-
     if (!response.ok || !data.challenge) {
       throw new Error(data.error || 'Doğrulama kodu gönderilemedi.');
     }
@@ -750,18 +556,15 @@ async function requestDeleteAccountEmailCode({ resend = false } = {}) {
     pendingDeleteEmailVerifiedToken = '';
     if (deleteAccountCodeEmail) deleteAccountCodeEmail.textContent = currentUser.email;
     if (deleteAccountCodeInput) deleteAccountCodeInput.value = '';
-
     if (deleteAccountCodeStatus)
       deleteAccountCodeStatus.textContent =
         'Kod e-posta adresine gönderildi. Kod 10 dakika geçerlidir.';
-
     if (deleteUserStatus) deleteUserStatus.textContent = '';
     if (deleteAccountCodeModal) deleteAccountCodeModal.hidden = false;
     setTimeout(() => deleteAccountCodeInput?.focus(), 0);
   } catch (error) {
     const message = error?.message || 'Doğrulama kodu gönderilemedi.';
     if (deleteUserStatus) deleteUserStatus.textContent = message;
-
     if (deleteAccountCodeStatus && !deleteAccountCodeModal?.hidden)
       deleteAccountCodeStatus.textContent = message;
   } finally {
@@ -770,11 +573,6 @@ async function requestDeleteAccountEmailCode({ resend = false } = {}) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeDeleteAccountCodeModal()
-//  Silme hesap kod pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeDeleteAccountCodeModal() {
   pendingDeleteEmailChallenge = '';
   pendingDeleteEmailVerifiedToken = '';
@@ -783,31 +581,20 @@ function closeDeleteAccountCodeModal() {
   if (deleteAccountCodeModal) deleteAccountCodeModal.hidden = true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  verifyDeleteAccountEmailCode(event)
-//  Silme hesap e-posta kod doğrulaması yapar. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function verifyDeleteAccountEmailCode(event) {
-
   event?.preventDefault();
-
   if (!currentUser || !pendingDeleteEmailChallenge) {
     if (deleteAccountCodeStatus)
       deleteAccountCodeStatus.textContent = 'Önce yeni bir doğrulama kodu iste.';
-
     return;
   }
 
   const code = String(deleteAccountCodeInput?.value || '')
     .replace(/\D/g, '')
     .slice(0, 6);
-
   if (code.length !== 6) {
     if (deleteAccountCodeStatus)
       deleteAccountCodeStatus.textContent = '6 haneli doğrulama kodunu gir.';
-
     deleteAccountCodeInput?.focus();
     return;
   }
@@ -829,16 +616,13 @@ async function verifyDeleteAccountEmailCode(event) {
       }),
     });
     const data = await response.json().catch(() => ({}));
-
     if (!response.ok || !data.verified || !data.verifiedToken) {
       throw new Error(data.error || 'Doğrulama kodu geçersiz.');
     }
 
     pendingDeleteEmailVerifiedToken = data.verifiedToken;
-
     if (deleteAccountCodeStatus)
       deleteAccountCodeStatus.textContent = 'Kod doğrulandı. Hesap silme işlemi hazırlanıyor...';
-
     await deleteCurrentUserAccountWithEmailVerification();
   } catch (error) {
     if (deleteAccountCodeStatus)
@@ -848,23 +632,14 @@ async function verifyDeleteAccountEmailCode(event) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  deleteCurrentUserAccountWithEmailVerification()
-//  E-posta doğrulama ile geçerli kullanıcı hesap kaydını siler. (Eşzamansız
-//  çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function deleteCurrentUserAccountWithEmailVerification() {
-
   if (!currentUser || !firebaseAuth || !firebaseDb || !pendingDeleteEmailVerifiedToken) {
     if (deleteAccountCodeStatus)
       deleteAccountCodeStatus.textContent = 'Hesap silme doğrulaması tamamlanamadı.';
-
     return;
   }
 
   const user = currentUser;
-
   try {
     // Firebase, hesap silme gibi kritik islemlerde yakin zamanda giris yapilmis olmasini ister.
     const tokenResult = await user.getIdTokenResult(true);
@@ -872,7 +647,6 @@ async function deleteCurrentUserAccountWithEmailVerification() {
     const authAgeSeconds = authTime
       ? Math.max(0, Math.floor(Date.now() / 1000) - authTime)
       : Number.POSITIVE_INFINITY;
-
     if (authAgeSeconds > 240) {
       throw new Error(
         'E-posta kodu doğrulandı. Firebase güvenliği nedeniyle hesabı silmeden önce çıkış yapıp tekrar giriş yapman gerekiyor. Tekrar giriş yaptıktan sonra aynı işlemi yeniden başlat.'
@@ -881,7 +655,6 @@ async function deleteCurrentUserAccountWithEmailVerification() {
 
     if (deleteAccountCodeStatus)
       deleteAccountCodeStatus.textContent = 'Hesap ve bulut kayıtları siliniyor...';
-
     await deleteUserCloudData(user.uid);
     clearUserLocalData(user.uid);
     await user.delete();
@@ -904,11 +677,6 @@ async function deleteCurrentUserAccountWithEmailVerification() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openDeleteAccountModal()
-//  Silme hesap pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openDeleteAccountModal() {
   if (!currentUser) {
     deleteUserStatus.textContent = 'Kullanıcı silmek için giriş yapmalısın.';
@@ -923,11 +691,6 @@ function openDeleteAccountModal() {
   setTimeout(() => deleteUserPassword.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeDeleteAccountModal()
-//  Silme hesap pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeDeleteAccountModal() {
   if (!deleteAccountModal) {
     return;
@@ -935,21 +698,13 @@ function closeDeleteAccountModal() {
 
   pendingDeletePassword = '';
   deleteAccountForm?.reset();
-
   if (deleteAccountStatus) {
     deleteAccountStatus.textContent = '';
   }
-
   deleteAccountModal.hidden = true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  requestDeleteAccountConfirmation(event)
-//  Silme hesap onay için istek gönderir.
-// ----------------------------------------------------------------------------
 function requestDeleteAccountConfirmation(event) {
-
   event.preventDefault();
 
   if (!currentUser || !firebaseAuth || !firebaseDb) {
@@ -980,33 +735,19 @@ function requestDeleteAccountConfirmation(event) {
   setTimeout(() => cancelConfirmDeleteButton.focus(), 0);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeConfirmDeleteAccountModal()
-//  Onay silme hesap pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeConfirmDeleteAccountModal() {
   if (!confirmDeleteAccountModal) {
     return;
   }
 
   pendingDeletePassword = '';
-
   if (confirmDeleteAccountStatus) {
     confirmDeleteAccountStatus.textContent = '';
   }
-
   confirmDeleteAccountModal.hidden = true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  deleteCurrentUserAccount()
-//  Geçerli kullanıcı hesap kaydını siler. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function deleteCurrentUserAccount() {
-
   if (!currentUser || !firebaseAuth || !firebaseDb) {
     confirmDeleteAccountStatus.textContent = 'Kullanıcı silmek için giriş yapmalısın.';
     return;
@@ -1016,7 +757,6 @@ async function deleteCurrentUserAccount() {
     confirmDeleteAccountStatus.textContent = 'Devam etmek için şifreni yeniden yazmalısın.';
     confirmDeleteAccountModal.hidden = true;
     openDeleteAccountModal();
-
     return;
   }
 
@@ -1044,12 +784,6 @@ async function deleteCurrentUserAccount() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  deleteUserCloudData(userId)
-//  Kullanıcı bulut veri kaydını siler. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function deleteUserCloudData(userId) {
   const collection = getUserTransactionsCollection(userId);
 
@@ -1075,11 +809,6 @@ async function deleteUserCloudData(userId) {
   await batch.commit();
 }
 
-
-// ----------------------------------------------------------------------------
-//  clearUserLocalData(userId)
-//  Kullanıcı yerel veri içeriğini temizler.
-// ----------------------------------------------------------------------------
 function clearUserLocalData(userId) {
   [
     STORAGE_KEY,
@@ -1099,11 +828,6 @@ function clearUserLocalData(userId) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  getAuthCredentials()
-//  Oturum kimlik bilgileri değerini döndürür.
-// ----------------------------------------------------------------------------
 function getAuthCredentials() {
   const username = authEmail.value.trim();
 
@@ -1117,13 +841,7 @@ function getAuthCredentials() {
   return { email: usernameToEmail(username), password, username };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getSignupCredentials()
-//  Kayıt olma kimlik bilgileri değerini döndürür.
-// ----------------------------------------------------------------------------
 function getSignupCredentials() {
-
   const email = signupEmail.value.trim().toLowerCase();
 
   const username = signupUsername.value.trim();
@@ -1159,11 +877,6 @@ function getSignupCredentials() {
   return { email, username, password };
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadLastUsername()
-//  Son kullanıcı adı verisini yükler.
-// ----------------------------------------------------------------------------
 function loadLastUsername() {
   try {
     return localStorage.getItem(LAST_USERNAME_KEY) || '';
@@ -1172,11 +885,6 @@ function loadLastUsername() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveLastUsername(emailOrUsername)
-//  Son kullanıcı adı verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveLastUsername(emailOrUsername) {
   const username = emailToUsername(emailOrUsername).trim();
 
@@ -1191,11 +899,6 @@ function saveLastUsername(emailOrUsername) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  usernameToEmail(username)
-//  E-posta hedefine kullanıcı adı işlemini yapar.
-// ----------------------------------------------------------------------------
 function usernameToEmail(username) {
   const value = String(username || '').trim();
 
@@ -1207,15 +910,9 @@ function usernameToEmail(username) {
   if (knownAccount) return knownAccount.email;
 
   const safeUsername = normalizeBankText(value).replace(/\s+/g, '');
-
   return `${safeUsername}@${USERNAME_EMAIL_DOMAIN}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeLoginUsername(value)
-//  Giriş kullanıcı adı metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeLoginUsername(value) {
   return String(value || '')
     .trim()
@@ -1226,17 +923,10 @@ function normalizeLoginUsername(value) {
     .replace(/\s+/g, ' ');
 }
 
-
-// ----------------------------------------------------------------------------
-//  readUsernameLoginAliases()
-//  Kullanıcı adı giriş takma adlar verisini okur.
-// ----------------------------------------------------------------------------
 function readUsernameLoginAliases() {
   if (usernameLoginAliases !== null) return usernameLoginAliases;
-
   try {
     const saved = JSON.parse(localStorage.getItem(USERNAME_LOGIN_ALIASES_KEY) || '[]');
-
     usernameLoginAliases = Array.isArray(saved)
       ? saved
           .filter(
@@ -1257,26 +947,15 @@ function readUsernameLoginAliases() {
   } catch {
     usernameLoginAliases = [];
   }
-
   return usernameLoginAliases;
 }
 
-
-// ----------------------------------------------------------------------------
-//  findUsernameLoginAlias(username)
-//  Kullanıcı adı giriş takma ad öğesini bulur.
-// ----------------------------------------------------------------------------
 function findUsernameLoginAlias(username) {
   const key = normalizeLoginUsername(username);
   if (!key || key.includes('@')) return null;
   return readUsernameLoginAliases().find(item => item.usernameKey === key) || null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  persistUsernameLoginAliases()
-//  Kullanıcı adı giriş takma adlar verisini kalıcı olarak saklar.
-// ----------------------------------------------------------------------------
 function persistUsernameLoginAliases() {
   try {
     localStorage.setItem(USERNAME_LOGIN_ALIASES_KEY, JSON.stringify(usernameLoginAliases));
@@ -1285,21 +964,14 @@ function persistUsernameLoginAliases() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  rememberUsernameLogin(user)
-//  Hatırlama kullanıcı adı giriş işlemini yapar.
-// ----------------------------------------------------------------------------
 function rememberUsernameLogin(user) {
   if (!user?.uid || !user.email) return;
   const usernameKey = normalizeLoginUsername(getUserDisplayName(user));
   if (!usernameKey || usernameKey.includes('@')) return;
-
   // Only a successfully authenticated Firebase user establishes this mapping.
   usernameLoginAliases = readUsernameLoginAliases().filter(
     item => item.uid !== user.uid && item.usernameKey !== usernameKey
   );
-
   usernameLoginAliases.push({
     usernameKey,
     uid: user.uid,
@@ -1309,21 +981,11 @@ function rememberUsernameLogin(user) {
   persistUsernameLoginAliases();
 }
 
-
-// ----------------------------------------------------------------------------
-//  forgetUsernameLogin(userId)
-//  Forget kullanıcı adı giriş işlemini yapar.
-// ----------------------------------------------------------------------------
 function forgetUsernameLogin(userId) {
   usernameLoginAliases = readUsernameLoginAliases().filter(item => item.uid !== userId);
   persistUsernameLoginAliases();
 }
 
-
-// ----------------------------------------------------------------------------
-//  emailToUsername(email)
-//  Kullanıcı adı hedefine e-posta işlemini yapar.
-// ----------------------------------------------------------------------------
 function emailToUsername(email) {
   const value = String(email || '');
 
@@ -1332,11 +994,6 @@ function emailToUsername(email) {
   return value.endsWith(suffix) ? value.slice(0, -suffix.length) : value;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getUserDisplayName(user = currentUser)
-//  Kullanıcı display ad değerini döndürür.
-// ----------------------------------------------------------------------------
 function getUserDisplayName(user = currentUser) {
   if (!user) {
     setBudgetValuesStatus('ready');
@@ -1346,17 +1003,8 @@ function getUserDisplayName(user = currentUser) {
   return (user.displayName || emailToUsername(user.email) || '').trim();
 }
 
-
-// ----------------------------------------------------------------------------
-//  handleAuthStateChanged(user)
-//  Oturum durum değişen olayını işler. (Eşzamansız çalışır; sonucu Promise
-//  olarak döner.)
-// ----------------------------------------------------------------------------
 async function handleAuthStateChanged(user) {
-
   const stateChangeSequence = ++authStateChangeSequence;
-
-  // Geçerli durum değişiklik olup olmadığını denetler (doğru/yanlış döndürür).
   const isCurrentStateChange = () => stateChangeSequence === authStateChangeSequence;
   authProfileHydrationPending = false;
   clearAuthSessionTimer();
@@ -1397,7 +1045,6 @@ async function handleAuthStateChanged(user) {
     cloudStatus.textContent = firebaseDb
       ? 'Çıkış yapıldı. Bu cihazdaki yerel kayıtları görüyorsun.'
       : cloudStatus.textContent;
-
     return;
   }
 
@@ -1406,7 +1053,6 @@ async function handleAuthStateChanged(user) {
     const tokenResult = await user.getIdTokenResult();
     if (!isCurrentStateChange()) return;
     const signedInAt = Number(tokenResult.claims?.auth_time) * 1000;
-
     if (
       !Number.isFinite(signedInAt) ||
       signedInAt <= 0 ||
@@ -1417,7 +1063,6 @@ async function handleAuthStateChanged(user) {
       cloudStatus.textContent = 'Oturum süren doldu. Devam etmek için yeniden giriş yap.';
       return;
     }
-
     authSessionDeadline = signedInAt + AUTH_SESSION_LIMIT_MS;
     authSessionUserId = user.uid;
     authSessionExpired = false;
@@ -1427,13 +1072,11 @@ async function handleAuthStateChanged(user) {
     renderAuthState();
     cloudStatus.textContent =
       'Oturum süresi doğrulanamadı. Bağlantını kontrol edip yeniden giriş yap.';
-
     try {
       await firebaseAuth.signOut();
     } catch {
       /* Remain on the login screen. */
     }
-
     return;
   }
 
@@ -1514,7 +1157,6 @@ async function handleAuthStateChanged(user) {
 
   try {
     subscribeCloudTransactions(user.uid);
-
     const cloudProfilePromise = fetchCloudProfile(user.uid, { source: 'server' }).catch(() =>
       fetchCloudProfile(user.uid)
     );
@@ -1632,7 +1274,6 @@ async function handleAuthStateChanged(user) {
     if (currentUser?.uid === user.uid) setBudgetValuesStatus('ready');
 
     const syncTasks = [syncUserProfileToCloud()];
-
     if (hasPendingLocalTransactionSync) {
       syncTasks.unshift(
         syncTransactionsToCloud({
@@ -1645,7 +1286,6 @@ async function handleAuthStateChanged(user) {
       clearTransactionsCloudFullSyncRequired();
       clearTransactionsCloudDirty();
     }
-
     bindPendingCloudSyncEvents();
 
     const syncResults = await Promise.allSettled(syncTasks);
@@ -1655,7 +1295,6 @@ async function handleAuthStateChanged(user) {
     subscribeCloudProfile(user.uid);
     void refreshMarketPrices({ silent: true });
     retryPendingTransactionsCloudSync();
-
     if (failedSync) {
       cloudStatus.textContent = `Bulut eşitleme tamamlanamadı: ${failedSync.reason?.message || 'Bilinmeyen hata'}`;
     } else if (hasPendingLocalTransactionSync) {
@@ -1663,7 +1302,6 @@ async function handleAuthStateChanged(user) {
     } else {
       cloudStatus.textContent = `${transactions.length} kayıt Firebase'den yüklendi.`;
     }
-
     return;
     cloudStatus.textContent = `${transactions.length} kayıt Firebase profil yedeğiyle eşitlendi.`;
   } catch (error) {
@@ -1671,7 +1309,6 @@ async function handleAuthStateChanged(user) {
 
     authProfileHydrationPending = false;
     cloudStatus.textContent = `Bulut kayıtları yüklenemedi: ${error.message}`;
-
     if (currentUser?.uid === user.uid)
       setBudgetValuesStatus(
         transactions.length || assets.length || besAccounts.length || paymentAccounts.length
@@ -1681,11 +1318,6 @@ async function handleAuthStateChanged(user) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  setLoggedOutVisualState()
-//  Oturum açmış out görsel durum değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setLoggedOutVisualState() {
   document.documentElement.classList.add('auth-logged-out');
   document.body.classList.add('auth-logged-out');
@@ -1712,11 +1344,6 @@ function setLoggedOutVisualState() {
   window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 }
 
-
-// ----------------------------------------------------------------------------
-//  setLoggedInVisualState()
-//  Görsel durum içindeki oturum açmış değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setLoggedInVisualState() {
   document.documentElement.classList.remove('auth-logged-out');
   document.body.classList.remove('auth-logged-out');
@@ -1732,13 +1359,7 @@ function setLoggedInVisualState() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  renderAuthState()
-//  Oturum durum görünümünü ekrana çizer.
-// ----------------------------------------------------------------------------
 function renderAuthState() {
-
   const signedIn = Boolean(currentUser);
 
   const hasOpenAuthSubPanel =
@@ -1754,15 +1375,12 @@ function renderAuthState() {
   if (!hasOpenAuthSubPanel) {
     showAuthPanel('login');
   }
-
   if (logoutButton) {
     logoutButton.hidden = !signedIn;
   }
-
   if (footerLogoutButton) {
     footerLogoutButton.hidden = !signedIn;
   }
-
   authUserBadge.textContent = signedIn
     ? getUserDisplayName(currentUser) || 'Giriş yapıldı'
     : 'Giriş yapılmadı';
@@ -1782,11 +1400,6 @@ function renderAuthState() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  fetchCloudProfile(userId, options = {})
-//  Bulut profil verisini sunucudan getirir.
-// ----------------------------------------------------------------------------
 function fetchCloudProfile(userId, options = {}) {
   const getOptions = options.source ? { source: options.source } : undefined;
   return firebaseDb
@@ -1796,20 +1409,12 @@ function fetchCloudProfile(userId, options = {}) {
     .then(doc => (doc.exists ? doc.data() || {} : {}));
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyCloudAssetAndBesProfile(data = {}, options = {})
-//  Bulut varlık ve BES profil ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyCloudAssetAndBesProfile(data = {}, options = {}) {
-
   const { renderAfterApply = true } = options;
-
   if (data.marketSnapshot?.prices && Number.isFinite(Date.parse(data.marketSnapshot.updatedAt))) {
     marketData = data.marketSnapshot;
     persistMarketData();
   }
-
   applyDeletedProfileRecordState(readCloudDeletedProfileRecordState(data));
 
   applyCloudProfileContactInfo(data);
@@ -1849,13 +1454,7 @@ function applyCloudAssetAndBesProfile(data = {}, options = {}) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  refreshUserProfileFromServer(options = {})
-//  Sunucu kaynağından kullanıcı profil görünümünü yeniler.
-// ----------------------------------------------------------------------------
 function refreshUserProfileFromServer(options = {}) {
-
   const { force = false } = options;
 
   if (!currentUser || !firebaseDb || !navigator.onLine) {
@@ -1867,14 +1466,12 @@ function refreshUserProfileFromServer(options = {}) {
   }
 
   const now = Date.now();
-
   if (!force && now - lastCloudProfileRefreshAt < 750) {
     return Promise.resolve(false);
   }
 
   const userId = currentUser.uid;
   lastCloudProfileRefreshAt = now;
-
   cloudProfileRefreshPromise = fetchCloudProfile(userId, { source: 'server' })
     .then(data => {
       if (!currentUser || currentUser.uid !== userId) {
@@ -1883,7 +1480,6 @@ function refreshUserProfileFromServer(options = {}) {
 
       applyCloudAssetAndBesProfile(data);
       updateCloudBackupStatus(data);
-
       return true;
     })
     .catch(() => false)
@@ -1894,13 +1490,7 @@ function refreshUserProfileFromServer(options = {}) {
   return cloudProfileRefreshPromise;
 }
 
-
-// ----------------------------------------------------------------------------
-//  subscribeCloudProfile(userId)
-//  Bulut profil güncellemelerine abone olur.
-// ----------------------------------------------------------------------------
 function subscribeCloudProfile(userId) {
-
   profileUnsubscribe = firebaseDb
     .collection('users')
     .doc(userId)
@@ -1933,7 +1523,6 @@ function subscribeCloudProfile(userId) {
 
         if (Array.isArray(data.transactionsBackup)) {
           const profileTransactions = readCloudTransactionBackupArray(data.transactionsBackup);
-
           if (profileTransactions.length) {
             transactions = mergeTransactions(transactions, profileTransactions);
             persistTransactions({ syncCloud: false });
@@ -1959,11 +1548,6 @@ function subscribeCloudProfile(userId) {
     );
 }
 
-
-// ----------------------------------------------------------------------------
-//  fetchCloudTransactions(userId, options = {})
-//  Bulut işlemler verisini sunucudan getirir.
-// ----------------------------------------------------------------------------
 function fetchCloudTransactions(userId, options = {}) {
   const getOptions = options.source ? { source: options.source } : undefined;
   return getUserTransactionsCollection(userId)
@@ -1976,13 +1560,7 @@ function fetchCloudTransactions(userId, options = {}) {
     );
 }
 
-
-// ----------------------------------------------------------------------------
-//  subscribeCloudTransactions(userId)
-//  Bulut işlemler güncellemelerine abone olur.
-// ----------------------------------------------------------------------------
 function subscribeCloudTransactions(userId) {
-
   cloudUnsubscribe = getUserTransactionsCollection(userId).onSnapshot(
     { includeMetadataChanges: true },
     snapshot => {
@@ -2009,7 +1587,6 @@ function subscribeCloudTransactions(userId) {
         cloudStatus.textContent = `${transactions.length} kayıt yerelde daha güncel; Firebase yazımı bekleniyor.`;
         markTransactionsCloudDirty();
         schedulePendingTransactionsCloudSync();
-
         return;
       }
 
@@ -2036,22 +1613,11 @@ function subscribeCloudTransactions(userId) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCloudWriteBatchLimit()
-//  Bulut write batch sınır değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCloudWriteBatchLimit() {
   // Firestore batch limiti 500'dür. Profil güncellemesi ve güvenli pay için 450 kullanıyoruz.
   return 450;
 }
 
-
-// ----------------------------------------------------------------------------
-//  commitCloudOperationsInChunks(operations = [])
-//  Chunks içindeki bulut işlemler değişikliklerini kaydeder. (Eşzamansız
-//  çalışır; sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function commitCloudOperationsInChunks(operations = []) {
   const limit = getCloudWriteBatchLimit();
 
@@ -2073,11 +1639,6 @@ async function commitCloudOperationsInChunks(operations = []) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  getJsonByteSize(value)
-//  JSON byte boyut değerini döndürür.
-// ----------------------------------------------------------------------------
 function getJsonByteSize(value) {
   try {
     return new Blob([JSON.stringify(value) || '']).size;
@@ -2086,11 +1647,6 @@ function getJsonByteSize(value) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  createProfileTransactionBackupFields(safeTransactions = [], transactionsStateUpdatedAt = Date.…)
-//  Profil işlem yedek alanlar nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createProfileTransactionBackupFields(
   safeTransactions = [],
   transactionsStateUpdatedAt = Date.now()
@@ -2117,13 +1673,7 @@ function createProfileTransactionBackupFields(
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncTransactionsToCloud(options = {})
-//  Bulut hedefine işlemler verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncTransactionsToCloud(options = {}) {
-
   const { replace = false, upserts = null, deletes = null } = options;
 
   if (!currentUser || !firebaseDb) {
@@ -2152,18 +1702,12 @@ function syncTransactionsToCloud(options = {}) {
 
   const syncVersion = ++cloudTransactionsSyncVersion;
 
-  // Latest eşitleme olup olmadığını denetler (doğru/yanlış döndürür).
   const isLatestSync = () => syncVersion === cloudTransactionsSyncVersion;
 
-  // Abort stale tam eşitleme yapılabilir/gerekli mi diye bakar (doğru/yanlış
-  // döndürür).
   const shouldAbortStaleFullSync = () => !hasDeltaOperations && !isLatestSync();
   cloudTransactionsSyncInFlight = true;
 
-  // İşlemler verisini yazar. (Eşzamansız çalışır; sonucu Promise olarak
-  // döner.)
   const writeTransactions = async () => {
-
     try {
       if (shouldAbortStaleFullSync()) {
         return;
@@ -2184,7 +1728,6 @@ function syncTransactionsToCloud(options = {}) {
 
         transactions = mergeTransactions(latestCloudTransactions, transactions);
         localStorage.setItem(getStorageKey(), JSON.stringify(transactions));
-
         safeTransactions = getCloudReadyTransactions(transactions).filter(
           item => !isTransactionDeleted(item)
         );
@@ -2239,7 +1782,6 @@ function syncTransactionsToCloud(options = {}) {
         }
 
         const currentIds = new Set(safeTransactions.map(item => item.id));
-
         snapshot.docs.forEach(doc => {
           if (!currentIds.has(doc.id)) {
             operations.push({ type: 'delete', ref: doc.ref });
@@ -2248,7 +1790,6 @@ function syncTransactionsToCloud(options = {}) {
       }
 
       const transactionsToWrite = hasDeltaOperations ? deltaUpserts || [] : safeTransactions;
-
       transactionsToWrite.forEach(transaction => {
         operations.push({
           type: 'set',
@@ -2260,7 +1801,6 @@ function syncTransactionsToCloud(options = {}) {
       });
 
       cloudStatus.textContent = 'Buluta kaydediliyor...';
-
       try {
         await withTimeout(
           commitCloudOperationsInChunks(operations),
@@ -2273,7 +1813,6 @@ function syncTransactionsToCloud(options = {}) {
           markTransactionsCloudDirty();
           schedulePendingTransactionsCloudSync();
         }
-
         if (isLatestSync()) {
           const rulesHint =
             error?.code === 'permission-denied'
@@ -2281,7 +1820,6 @@ function syncTransactionsToCloud(options = {}) {
               : '';
           cloudStatus.textContent = `${safeTransactions.length} kayıt Firebase transactions alt koleksiyonuna yazılamadı: ${error.message}.${rulesHint}`;
         }
-
         return;
       } finally {
         if (isLatestSync()) {
@@ -2290,7 +1828,6 @@ function syncTransactionsToCloud(options = {}) {
       }
 
       let profileWarning = '';
-
       try {
         await withTimeout(
           firebaseDb.collection('users').doc(user.uid).set(profileBackupPayload, { merge: true }),
@@ -2327,19 +1864,16 @@ function syncTransactionsToCloud(options = {}) {
     }
   };
 
-  // Eşitleme işlemini çalıştırır.
   const runSync = () =>
     writeTransactions().catch(error => {
       if (isLatestSync()) {
         cloudTransactionsSyncInFlight = false;
       }
-
       if (isLatestSync() || hasDeltaOperations) {
         markTransactionsCloudFullSyncRequired();
         markTransactionsCloudDirty();
         schedulePendingTransactionsCloudSync();
       }
-
       if (isLatestSync()) {
         const message =
           error?.code === 'permission-denied'
@@ -2347,22 +1881,15 @@ function syncTransactionsToCloud(options = {}) {
             : `Firebase'e kaydedilemedi: ${error.message}`;
         cloudStatus.textContent = message;
       }
-
       throw error;
     });
 
   cloudWriteQueue = cloudWriteQueue.catch(() => {}).then(runSync);
-
   return cloudWriteQueue;
 }
 
 let pendingTransactionsCloudSyncTimer = null;
 
-
-// ----------------------------------------------------------------------------
-//  schedulePendingTransactionsCloudSync(delay = 3500)
-//  Bekleyen işlemler bulut eşitleme işlemini zamanlar.
-// ----------------------------------------------------------------------------
 function schedulePendingTransactionsCloudSync(delay = 3500) {
   if (pendingTransactionsCloudSyncTimer) {
     window.clearTimeout(pendingTransactionsCloudSyncTimer);
@@ -2374,13 +1901,7 @@ function schedulePendingTransactionsCloudSync(delay = 3500) {
   }, delay);
 }
 
-
-// ----------------------------------------------------------------------------
-//  retryPendingTransactionsCloudSync()
-//  Bekleyen işlemler bulut eşitleme işlemini yeniden dener.
-// ----------------------------------------------------------------------------
 function retryPendingTransactionsCloudSync() {
-
   if (
     !currentUser ||
     !firebaseDb ||
@@ -2398,7 +1919,6 @@ function retryPendingTransactionsCloudSync() {
   }
 
   cloudStatus.textContent = "Yerelde kalan kayıtlar Firebase'e gönderiliyor...";
-
   return fetchCloudTransactions(currentUser.uid, { source: 'server' })
     .catch(() => fetchCloudTransactions(currentUser.uid).catch(() => []))
     .then(cloudTransactions => {
@@ -2410,7 +1930,6 @@ function retryPendingTransactionsCloudSync() {
         clearTransactionsCloudFullSyncRequired();
         clearTransactionsCloudDirty();
         cloudStatus.textContent = `${transactions.length} kayıt Firebase ile güncel.`;
-
         return true;
       }
 
@@ -2423,13 +1942,7 @@ function retryPendingTransactionsCloudSync() {
     .catch(() => false);
 }
 
-
-// ----------------------------------------------------------------------------
-//  bindPendingCloudSyncEvents()
-//  Bekleyen bulut eşitleme olaylar için olay dinleyicilerini bağlar.
-// ----------------------------------------------------------------------------
 function bindPendingCloudSyncEvents() {
-
   if (window.__akisBudgetPendingCloudSyncBound) {
     return;
   }
@@ -2437,8 +1950,6 @@ function bindPendingCloudSyncEvents() {
   window.__akisBudgetPendingCloudSyncBound = true;
 
   let resumeRefreshPromise = null;
-
-  // Sonrası resume görünümünü yeniler.
   const refreshAfterResume = () => {
     if (resumeRefreshPromise) {
       return resumeRefreshPromise;
@@ -2461,7 +1972,6 @@ function bindPendingCloudSyncEvents() {
   window.addEventListener('online', refreshAfterResume);
   window.addEventListener('focus', refreshAfterResume);
   window.addEventListener('pageshow', refreshAfterResume);
-
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       refreshAfterResume();
@@ -2469,33 +1979,18 @@ function bindPendingCloudSyncEvents() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  markUserProfileCloudDirty()
-//  Kullanıcı profil bulut kaydedilmemiş işaretlemesini yapar.
-// ----------------------------------------------------------------------------
 function markUserProfileCloudDirty() {
   if (currentUser) {
     localStorage.setItem(getStorageKey(PROFILE_CLOUD_DIRTY_STORAGE_KEY), String(Date.now()));
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  clearUserProfileCloudDirty()
-//  Kullanıcı profil bulut kaydedilmemiş içeriğini temizler.
-// ----------------------------------------------------------------------------
 function clearUserProfileCloudDirty() {
   if (currentUser) {
     localStorage.removeItem(getStorageKey(PROFILE_CLOUD_DIRTY_STORAGE_KEY));
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  retryPendingUserProfileCloudSync()
-//  Bekleyen kullanıcı profil bulut eşitleme işlemini yeniden dener.
-// ----------------------------------------------------------------------------
 function retryPendingUserProfileCloudSync() {
   if (!currentUser || !firebaseDb || !navigator.onLine) {
     return Promise.resolve();
@@ -2505,30 +2000,18 @@ function retryPendingUserProfileCloudSync() {
   return dirtyAt > 0 ? syncUserProfileToCloud() : Promise.resolve();
 }
 
-
-// ----------------------------------------------------------------------------
-//  scheduleUserProfileCloudSync(delay = 180)
-//  Kullanıcı profil bulut eşitleme işlemini zamanlar.
-// ----------------------------------------------------------------------------
 function scheduleUserProfileCloudSync(delay = 180) {
   if (!currentUser || !firebaseDb) return;
 
   markUserProfileCloudDirty();
   if (userProfileCloudSyncTimer) window.clearTimeout(userProfileCloudSyncTimer);
-
   userProfileCloudSyncTimer = window.setTimeout(() => {
     userProfileCloudSyncTimer = null;
     syncUserProfileToCloud();
   }, delay);
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncUserProfileToCloud()
-//  Bulut hedefine kullanıcı profil verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncUserProfileToCloud() {
-
   if (!currentUser || !firebaseDb) {
     return Promise.resolve();
   }
@@ -2564,7 +2047,7 @@ function syncUserProfileToCloud() {
 
   const syncPromise = firebaseDb
     .runTransaction(async transaction => {
-      const snapshot      = await transaction.get(userRef);
+      const snapshot = await transaction.get(userRef);
       const remoteProfile = snapshot.exists ? snapshot.data() || {} : {};
       const remoteContact = readCloudProfileContactInfo(remoteProfile, contactSnapshot);
       committedContact =
@@ -2615,7 +2098,6 @@ function syncUserProfileToCloud() {
     .then(() => {
       if (currentUser?.uid === user.uid) {
         const latestContact = loadProfileContactInfo();
-
         if (
           latestContact.updatedAt === contactSnapshot.updatedAt &&
           latestContact.homeAddress === contactSnapshot.homeAddress &&
@@ -2627,7 +2109,6 @@ function syncUserProfileToCloud() {
           });
         }
       }
-
       applyDeletedProfileRecordState(committedDeletedProfileState);
       assets = applyDeletedProfileTombstones(
         mergeVersionedRecordsById(committedAssets, assets),
@@ -2648,7 +2129,6 @@ function syncUserProfileToCloud() {
       renderBesAccounts();
       borcAlacaklariEkranaBas();
       renderHome();
-
       if (syncVersion === cloudProfileSyncVersion) {
         if (!loadProfileContactInfo().pendingSync) clearUserProfileCloudDirty();
         cloudStatus.textContent =
@@ -2664,22 +2144,11 @@ function syncUserProfileToCloud() {
   return syncPromise;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getUserTransactionsCollection(userId)
-//  Kullanıcı işlemler koleksiyon değerini döndürür.
-// ----------------------------------------------------------------------------
 function getUserTransactionsCollection(userId) {
   return firebaseDb.collection('users').doc(userId).collection('transactions');
 }
 
-
-// ----------------------------------------------------------------------------
-//  toCloudTransaction(transaction)
-//  Bulut işlem biçimine çevirir.
-// ----------------------------------------------------------------------------
 function toCloudTransaction(transaction) {
-
   const createdAt = ensureTransactionCreatedAt(transaction);
   return {
     id: transaction.id,
@@ -2716,13 +2185,7 @@ function toCloudTransaction(transaction) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  toCloudTransactionBackup(transaction)
-//  Bulut işlem yedek biçimine çevirir.
-// ----------------------------------------------------------------------------
 function toCloudTransactionBackup(transaction) {
-
   const createdAt = ensureTransactionCreatedAt(transaction);
   return {
     id: transaction.id,
@@ -2761,13 +2224,7 @@ function toCloudTransactionBackup(transaction) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  readCloudTransaction(doc)
-//  Bulut işlem verisini okur.
-// ----------------------------------------------------------------------------
 function readCloudTransaction(doc) {
-
   const data = doc.data() || {};
 
   const updatedAt = normalizeCloudTimestamp(data.updatedAt);
@@ -2809,11 +2266,6 @@ function readCloudTransaction(doc) {
   return isValidTransaction(transaction) ? transaction : null;
 }
 
-
-// ----------------------------------------------------------------------------
-//  readCloudTransactionBackupArray(source)
-//  Bulut işlem yedek dizi verisini okur.
-// ----------------------------------------------------------------------------
 function readCloudTransactionBackupArray(source) {
   if (!Array.isArray(source)) {
     return [];
@@ -2830,76 +2282,36 @@ function readCloudTransactionBackupArray(source) {
     .filter(item => !isTransactionDeleted(item));
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCloudReadyTransactions(source)
-//  Bulut hazır işlemler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCloudReadyTransactions(source) {
   return source.filter(
     item => isValidTransaction(item) && !isSampleTransaction(item) && !isTransactionDeleted(item)
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCloudReadyAssets(source)
-//  Bulut hazır varlıklar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCloudReadyAssets(source) {
   return applyDeletedProfileTombstones(readCloudAssets(source), deletedAssetTombstones);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCloudReadyBesAccounts(source)
-//  Bulut hazır BES hesaplar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCloudReadyBesAccounts(source) {
   return applyDeletedProfileTombstones(readCloudBesAccounts(source), deletedBesTombstones);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCloudReadyPaymentAccounts(source)
-//  Bulut hazır ödeme hesaplar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCloudReadyPaymentAccounts(source) {
   return readCloudPaymentAccounts(source);
 }
 
-
-// ----------------------------------------------------------------------------
-//  readCloudAssets(source)
-//  Bulut varlıklar verisini okur.
-// ----------------------------------------------------------------------------
 function readCloudAssets(source) {
   return Array.isArray(source) ? source.map(normalizeAsset).filter(Boolean) : [];
 }
 
-
-// ----------------------------------------------------------------------------
-//  readCloudBesAccounts(source)
-//  Bulut BES hesaplar verisini okur.
-// ----------------------------------------------------------------------------
 function readCloudBesAccounts(source) {
   return Array.isArray(source) ? source.map(normalizeBesAccount).filter(Boolean) : [];
 }
 
-
-// ----------------------------------------------------------------------------
-//  readCloudPaymentAccounts(source)
-//  Bulut ödeme hesaplar verisini okur.
-// ----------------------------------------------------------------------------
 function readCloudPaymentAccounts(source) {
   return Array.isArray(source) ? source.map(normalizePaymentAccount).filter(Boolean) : [];
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeAsset(item)
-//  Varlık metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeAsset(item) {
   if (!item || typeof item.id !== 'string' || !assetDefinitions[item.type]) {
     return null;
@@ -2912,7 +2324,6 @@ function normalizeAsset(item) {
   }
 
   const definition = getAssetDefinition(item.type);
-
   return {
     id: item.id,
     type: item.type,
@@ -2923,13 +2334,7 @@ function normalizeAsset(item) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeBesAccount(item)
-//  BES hesap metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeBesAccount(item) {
-
   if (!item || typeof item.id !== 'string') {
     return null;
   }
@@ -2968,13 +2373,7 @@ function normalizeBesAccount(item) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizePaymentAccount(item)
-//  Ödeme hesap metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizePaymentAccount(item) {
-
   if (!item || typeof item.id !== 'string') {
     return null;
   }
@@ -3057,11 +2456,6 @@ function normalizePaymentAccount(item) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  mergeVersionedRecordsById(...sources)
-//  Kimlik ölçütüne göre versioned kayıtlar verilerini birleştirir.
-// ----------------------------------------------------------------------------
 function mergeVersionedRecordsById(...sources) {
   const merged = new Map();
 
@@ -3084,11 +2478,6 @@ function mergeVersionedRecordsById(...sources) {
   return Array.from(merged.values());
 }
 
-
-// ----------------------------------------------------------------------------
-//  mergeRecordsById(...sources)
-//  Kimlik ölçütüne göre kayıtlar verilerini birleştirir.
-// ----------------------------------------------------------------------------
 function mergeRecordsById(...sources) {
   const merged = new Map();
 
@@ -3102,11 +2491,6 @@ function mergeRecordsById(...sources) {
   return Array.from(merged.values());
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeCloudTimestamp(value)
-//  Bulut zaman damgası metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeCloudTimestamp(value) {
   if (!value) {
     return '';
@@ -3127,11 +2511,6 @@ function normalizeCloudTimestamp(value) {
   return '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  ensureTransactionCreatedAt(item)
-//  İşlem created koşulunu sağlar.
-// ----------------------------------------------------------------------------
 function ensureTransactionCreatedAt(item) {
   if (!item) {
     return getTurkeyNowDateTime();
@@ -3146,11 +2525,6 @@ function ensureTransactionCreatedAt(item) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeTransactionRecord(item)
-//  İşlem kayıt metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeTransactionRecord(item) {
   if (!isValidTransaction(item)) {
     return null;
@@ -3177,11 +2551,6 @@ function normalizeTransactionRecord(item) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionMergeTimestamp(item)
-//  İşlem merge zaman damgası değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionMergeTimestamp(item) {
   return (
     getRecordTimestamp(item?.updatedAt) ||
@@ -3191,14 +2560,7 @@ function getTransactionMergeTimestamp(item) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  shouldReplaceMergedTransaction(existing, next)
-//  Replace merged işlem yapılabilir/gerekli mi diye bakar (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function shouldReplaceMergedTransaction(existing, next) {
-
   if (!existing) {
     return true;
   }
@@ -3228,13 +2590,7 @@ function shouldReplaceMergedTransaction(existing, next) {
   return String(next.id || '') > String(existing.id || '');
 }
 
-
-// ----------------------------------------------------------------------------
-//  mergeTransactions(...sources)
-//  İşlemler verilerini birleştirir.
-// ----------------------------------------------------------------------------
 function mergeTransactions(...sources) {
-
   const byId = new Map();
 
   sources
@@ -3244,14 +2600,12 @@ function mergeTransactions(...sources) {
     .filter(item => !isTransactionDeleted(item))
     .forEach(transaction => {
       const existing = byId.get(transaction.id);
-
       if (shouldReplaceMergedTransaction(existing, transaction)) {
         byId.set(transaction.id, transaction);
       }
     });
 
   const bySignature = new Map();
-
   Array.from(byId.values()).forEach(transaction => {
     const signature = getTransactionSignature(transaction);
 
@@ -3263,19 +2617,12 @@ function mergeTransactions(...sources) {
   });
 
   const records = Array.from(bySignature.values());
-
   return coalesceLegacyTransferPairs(removeLegacyRowsCoveredByTransfers(records)).sort(
     compareTransactionsNewestFirst
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  isTransferLikeRecord(item)
-//  Transfer like kayıt olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isTransferLikeRecord(item) {
-
   const text = normalizeBankText(
     [item?.title, item?.category, item?.note].filter(Boolean).join(' ')
   );
@@ -3304,30 +2651,15 @@ function isTransferLikeRecord(item) {
   ].some(keyword => text.includes(keyword));
 }
 
-
-// ----------------------------------------------------------------------------
-//  areSameTransactionAmount(first, second)
-//  Aynı işlem tutar olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function areSameTransactionAmount(first, second) {
   return Math.abs(Number(first?.amount || 0) - Number(second?.amount || 0)) < 0.01;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getComparableTransactionMinute(item)
-//  Comparable işlem minute değerini döndürür.
-// ----------------------------------------------------------------------------
 function getComparableTransactionMinute(item) {
   const time = getTransactionTime(item);
   return time ? time.slice(0, 5) : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  haveCompatibleTransferTimes(first, second)
-//  Have uyumlu transfer saatlar işlemini yapar.
-// ----------------------------------------------------------------------------
 function haveCompatibleTransferTimes(first, second) {
   const firstMinute = getComparableTransactionMinute(first);
 
@@ -3335,11 +2667,6 @@ function haveCompatibleTransferTimes(first, second) {
   return !firstMinute || !secondMinute || firstMinute === secondMinute;
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasSameTransferDayAndAmount(first, second)
-//  Aynı transfer gün ve tutar var mı diye bakar (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasSameTransferDayAndAmount(first, second) {
   return (
     String(first?.date || '') === String(second?.date || '') &&
@@ -3348,12 +2675,6 @@ function hasSameTransferDayAndAmount(first, second) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  isLegacySplitRowForTransfer(transfer, candidate)
-//  Transfer için eski split satır olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isLegacySplitRowForTransfer(transfer, candidate) {
   if (!transfer || !candidate || transfer.type !== 'transfer' || candidate.type === 'transfer') {
     return false;
@@ -3380,11 +2701,6 @@ function isLegacySplitRowForTransfer(transfer, candidate) {
   return (isSourceExpense || isTargetIncome) && isTransferLikeRecord(candidate);
 }
 
-
-// ----------------------------------------------------------------------------
-//  removeLegacyRowsCoveredByTransfers(source = [])
-//  Transferler ölçütüne göre eski satırlar kapsanan öğesini kaldırır.
-// ----------------------------------------------------------------------------
 function removeLegacyRowsCoveredByTransfers(source = []) {
   const transfers = source.filter(item => item.type === 'transfer');
 
@@ -3403,11 +2719,6 @@ function removeLegacyRowsCoveredByTransfers(source = []) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  isLikelySplitTransferPair(first, second)
-//  Olası split transfer çift olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isLikelySplitTransferPair(first, second) {
   if (
     !first ||
@@ -3434,11 +2745,6 @@ function isLikelySplitTransferPair(first, second) {
   return isTransferLikeRecord(first) || isTransferLikeRecord(second);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionPairScore(first, second)
-//  İşlem çift puan değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionPairScore(first, second) {
   let score = 0;
 
@@ -3462,13 +2768,7 @@ function getTransactionPairScore(first, second) {
   return score;
 }
 
-
-// ----------------------------------------------------------------------------
-//  buildTransferFromSplitPair(first, second)
-//  Split çift kaynağından transfer yapısını oluşturur.
-// ----------------------------------------------------------------------------
 function buildTransferFromSplitPair(first, second) {
-
   const expense = first.type === 'expense' ? first : second;
 
   const income = first.type === 'income' ? first : second;
@@ -3510,13 +2810,7 @@ function buildTransferFromSplitPair(first, second) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  coalesceLegacyTransferPairs(source = [])
-//  Coalesce eski transfer çiftler işlemini yapar.
-// ----------------------------------------------------------------------------
 function coalesceLegacyTransferPairs(source = []) {
-
   const records = [...source];
 
   const usedIds = new Set();
@@ -3562,13 +2856,7 @@ function coalesceLegacyTransferPairs(source = []) {
   return result;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getLegacyTransferCounterpartIds(transfer, previousTransaction = null)
-//  Eski transfer counterpart kimlikler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getLegacyTransferCounterpartIds(transfer, previousTransaction = null) {
-
   const ids = new Set();
 
   if (!transfer || transfer.type !== 'transfer') {
@@ -3610,22 +2898,11 @@ function getLegacyTransferCounterpartIds(transfer, previousTransaction = null) {
   return ids;
 }
 
-
-// ----------------------------------------------------------------------------
-//  isSampleTransaction(item)
-//  Örnek işlem olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isSampleTransaction(item) {
   return ['Nisan Maaşı', 'Haftalık Market', 'Elektrik Faturası'].includes(item.title);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getFirebaseErrorMessage(error)
-//  Firebase hata mesaj değerini döndürür.
-// ----------------------------------------------------------------------------
 function getFirebaseErrorMessage(error) {
-
   const code = error && error.code;
 
   if (code === 'auth/email-already-in-use') {

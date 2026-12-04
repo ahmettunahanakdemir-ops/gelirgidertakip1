@@ -1,39 +1,11 @@
-// ============================================================================
-//  Akış Bütçe — Yardım yükleme
-// ----------------------------------------------------------------------------
-//  Bu dosya yardım yükleme ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: setBudgetValuesStatus, createBudgetHelpContent.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Fonksiyonlar
-// ============================================================================
-
-// ============================================================================
-//  1) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
 const budgetLoadingValueSelector =
   '#shellNet,#shellIncome,#shellExpense,#shellSaving,#homeBalance,#homeAssetsTotal,#homeBesTotal,#homeSavingsTotal,#homeWealthTotal,#heroBalance,#incomeTotal,#expenseTotal,#assetsTotal,#cardDebtTotal,#activeStatementDebtTotal,#bankBalanceTotal,#besTotal,#besStateTotal,#besStateGainTotal,#besGainTotal,#debtOwedTotal,#debtInstallmentTotal,#debtReceivableTotal';
 
-
-
-// ============================================================================
-//  2) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  setBudgetValuesStatus(status)
-//  Bütçe değerler durum değerini ayarlar.
-// ----------------------------------------------------------------------------
 function setBudgetValuesStatus(status) {
   document.documentElement.dataset.valuesStatus = status;
-
   document.querySelectorAll(budgetLoadingValueSelector).forEach(node => {
     node.classList.toggle('is-value-loading', status !== 'ready');
     node.setAttribute('aria-busy', String(status === 'loading'));
-
     if (status === 'ready') node.removeAttribute('aria-label');
     else
       node.setAttribute(
@@ -43,16 +15,9 @@ function setBudgetValuesStatus(status) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  createBudgetHelpContent()
-//  Bütçe yardım içerik nesnesini oluşturur.
-// ----------------------------------------------------------------------------
 function createBudgetHelpContent() {
-
   const content = document.createElement('div');
   content.className = 'budget-help-content';
-
   const topics = [
     [
       'Ana sayfa',
@@ -123,7 +88,6 @@ function createBudgetHelpContent() {
     'bot',
     'database',
   ];
-
   topics.forEach(([title, description, tip], index) => {
     const item = document.createElement('details');
     const summary = document.createElement('summary');
@@ -140,14 +104,12 @@ function createBudgetHelpContent() {
     item.append(summary, body);
     let animation = null;
     let targetOpen = false;
-
     summary.addEventListener('click', event => {
       event.preventDefault();
       targetOpen = animation ? !targetOpen : !item.open;
       const startHeight = item.open ? body.getBoundingClientRect().height : 0;
       animation?.cancel();
       animation = null;
-
       if (
         matchMedia('(prefers-reduced-motion: reduce)').matches ||
         typeof body.animate !== 'function'
@@ -155,9 +117,7 @@ function createBudgetHelpContent() {
         item.open = targetOpen;
         return;
       }
-
       item.open = true;
-
       const next = body.animate(
         [
           { height: `${startHeight}px`, opacity: startHeight ? 1 : 0 },
@@ -166,7 +126,6 @@ function createBudgetHelpContent() {
         { duration: 180, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'both' }
       );
       animation = next;
-
       next.onfinish = () => {
         if (animation !== next) return;
         item.open = targetOpen;
@@ -174,9 +133,7 @@ function createBudgetHelpContent() {
         next.cancel();
       };
     });
-
     content.append(item);
   });
-
   return content;
 }

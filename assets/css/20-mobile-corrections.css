@@ -1,16 +1,3 @@
-/* ============================================================================
-   Akış Bütçe — Mobil corrections
-   ----------------------------------------------------------------------------
-   Bu dosya mobil corrections ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Uyarlama: genişliği en fazla 980px olan ekranlar
-     2. Uyarlama: genişliği en fazla 340px olan ekranlar
-     3. Uyarlama: genişliği en az 981px olan ekranlar
-   ============================================================================ */
-
-/* ---------- 1. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget #appShell .shell-toolbar > .shell-settings {
     width: 44px !important;
@@ -210,8 +197,6 @@
   }
 }
 
-
-/* ---------- 2. Uyarlama: genişliği en fazla 340px olan ekranlar ---------- */
 @media (max-width: 340px) {
   html.modern-budget #appShell .shell-toolbar {
     grid-template-columns: minmax(92px, 1fr) minmax(44px, 1fr) !important;
@@ -230,8 +215,6 @@
   }
 }
 
-
-/* ---------- 3. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html.modern-budget #appShell .shell-toolbar .shell-account-actions {
     display: none !important;

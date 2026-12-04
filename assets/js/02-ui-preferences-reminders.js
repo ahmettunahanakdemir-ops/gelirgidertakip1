@@ -1,17 +1,3 @@
-// ============================================================================
-//  Akış Bütçe — Arayüz tercihler hatırlatmalar
-// ----------------------------------------------------------------------------
-//  Bu dosya arayüz tercihler hatırlatmalar ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: preventAppZoomGestures, loadThemePreference,
-//  saveThemePreference, normalizeUiSettings, loadUiSettings, saveUiSettings,
-//  updateThemeButtons, syncAppearanceControls ve 58 tane daha.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  preventAppZoomGestures()
-//  Prevent uygulama yakınlaştırma gestures işlemini yapar.
-// ----------------------------------------------------------------------------
 function preventAppZoomGestures() {
   // Dikey sayfa kaydırmayı bozmamak için touchend üzerinde preventDefault kullanılmıyor.
   // Yakınlaştırma davranışı viewport ayarı ve dblclick/gesture engeliyle sınırlandırılır.
@@ -32,11 +18,6 @@ function preventAppZoomGestures() {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadThemePreference()
-//  Tema tercih verisini yükler.
-// ----------------------------------------------------------------------------
 function loadThemePreference() {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -46,11 +27,6 @@ function loadThemePreference() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveThemePreference(theme)
-//  Tema tercih verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveThemePreference(theme) {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
@@ -59,11 +35,6 @@ function saveThemePreference(theme) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeUiSettings(raw = {})
-//  Arayüz ayarlar metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeUiSettings(raw = {}) {
   const normalizedTheme = ['dark', 'light', 'system'].includes(raw.theme) ? raw.theme : 'light';
 
@@ -89,11 +60,6 @@ function normalizeUiSettings(raw = {}) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadUiSettings()
-//  Arayüz ayarlar verisini yükler.
-// ----------------------------------------------------------------------------
 function loadUiSettings() {
   try {
     const saved = localStorage.getItem(UI_SETTINGS_STORAGE_KEY);
@@ -109,26 +75,15 @@ function loadUiSettings() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveUiSettings()
-//  Arayüz ayarlar verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveUiSettings() {
   try {
     localStorage.setItem(UI_SETTINGS_STORAGE_KEY, JSON.stringify(uiSettings));
   } catch (error) {
     // Sessiz geç
   }
-
   saveThemePreference(uiSettings.theme);
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateThemeButtons(theme)
-//  Tema düğmeler bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateThemeButtons(theme) {
   themeButtons.forEach(button => {
     const isActive = button.dataset.themeOption === theme;
@@ -137,39 +92,24 @@ function updateThemeButtons(theme) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncAppearanceControls()
-//  Görünüm denetimler verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncAppearanceControls() {
   const themeSelect = document.getElementById('preferencesTheme');
   if (themeSelect) themeSelect.value = uiSettings.theme;
-
   if (settingsFontFamily) {
     settingsFontFamily.value = uiSettings.fontFamily;
   }
-
   if (settingsFontWeight) {
     settingsFontWeight.value = uiSettings.fontWeight;
   }
-
   if (settingsFontSize) {
     settingsFontSize.value = String(uiSettings.fontSize);
   }
-
   if (settingsFontSizeValue) {
     settingsFontSizeValue.textContent = `${uiSettings.fontSize} px`;
   }
-
   updateThemeButtons(uiSettings.theme);
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyTheme(theme, options = {})
-//  Tema ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyTheme(theme, options = {}) {
   const { persist = true, syncControls = true } = options;
 
@@ -185,23 +125,16 @@ function applyTheme(theme, options = {}) {
   document.body?.setAttribute('data-theme', normalizedTheme);
 
   window.syncBudgetStatusBarColor?.({ fromUser: persist });
-
   if (syncControls) {
     syncAppearanceControls();
   } else {
     updateThemeButtons(normalizedTheme);
   }
-
   if (persist) {
     saveUiSettings();
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  applyTypographySettings(settings = uiSettings, options = {})
-//  Typography ayarlar ayarını uygular.
-// ----------------------------------------------------------------------------
 function applyTypographySettings(settings = uiSettings, options = {}) {
   const { persist = true, syncControls = true } = options;
   uiSettings = normalizeUiSettings({ ...uiSettings, ...settings });
@@ -216,30 +149,18 @@ function applyTypographySettings(settings = uiSettings, options = {}) {
   document.documentElement.style.setProperty('--app-font-weight', String(fontWeight.base));
   document.documentElement.style.setProperty('--app-font-weight-strong', String(fontWeight.strong));
   applyTheme(uiSettings.theme, { persist: false, syncControls: false });
-
   if (syncControls) {
     syncAppearanceControls();
   }
-
   if (persist) {
     saveUiSettings();
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  changeFontSize(delta)
-//  Yazı tipi boyut değerini değiştirir.
-// ----------------------------------------------------------------------------
 function changeFontSize(delta) {
   applyTypographySettings({ fontSize: uiSettings.fontSize + delta });
 }
 
-
-// ----------------------------------------------------------------------------
-//  resetAppearanceSettings()
-//  Görünüm ayarlar durumunu sıfırlar.
-// ----------------------------------------------------------------------------
 function resetAppearanceSettings() {
   openGenericConfirmModal(
     'Varsayılana dönülsün mü?',
@@ -252,23 +173,13 @@ function resetAppearanceSettings() {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  initThemePreference()
-//  Tema tercih hazırlığını yapar.
-// ----------------------------------------------------------------------------
 function initThemePreference() {
-
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-  // System tema bilgisini günceller.
   const updateSystemTheme = () => {
     if (uiSettings.theme === 'system') applyTheme('system', { persist: false });
   };
-
   if (systemTheme.addEventListener) systemTheme.addEventListener('change', updateSystemTheme);
   else systemTheme.addListener(updateSystemTheme);
-
   uiSettings = loadUiSettings();
   applyTypographySettings(uiSettings, { persist: false, syncControls: true });
 
@@ -295,22 +206,12 @@ function initThemePreference() {
   resetAppearanceButton?.addEventListener('click', resetAppearanceSettings);
 }
 
-
-// ----------------------------------------------------------------------------
-//  normalizeCardReminderSettings(raw = {})
-//  Kart hatırlatma ayarlar metnini sadeleştirir.
-// ----------------------------------------------------------------------------
 function normalizeCardReminderSettings(raw = {}) {
   return {
     enabled: Boolean(raw.enabled),
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadCardReminderSettings()
-//  Kart hatırlatma ayarlar verisini yükler.
-// ----------------------------------------------------------------------------
 function loadCardReminderSettings() {
   try {
     const saved = localStorage.getItem(getStorageKey(CARD_REMINDER_SETTINGS_STORAGE_KEY));
@@ -322,11 +223,6 @@ function loadCardReminderSettings() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveCardReminderSettings()
-//  Kart hatırlatma ayarlar verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveCardReminderSettings() {
   try {
     localStorage.setItem(
@@ -338,11 +234,6 @@ function saveCardReminderSettings() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  loadCardReminderState()
-//  Kart hatırlatma durum verisini yükler.
-// ----------------------------------------------------------------------------
 function loadCardReminderState() {
   try {
     const saved = localStorage.getItem(getStorageKey(CARD_REMINDER_STATE_STORAGE_KEY));
@@ -354,11 +245,6 @@ function loadCardReminderState() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  saveCardReminderState()
-//  Kart hatırlatma durum verisini kaydeder.
-// ----------------------------------------------------------------------------
 function saveCardReminderState() {
   try {
     localStorage.setItem(
@@ -370,32 +256,20 @@ function saveCardReminderState() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  refreshCardReminderSettingsForCurrentUser()
-//  Geçerli kullanıcı için kart hatırlatma ayarlar görünümünü yeniler.
-// ----------------------------------------------------------------------------
 function refreshCardReminderSettingsForCurrentUser() {
   cardReminderSettings = loadCardReminderSettings();
   cardReminderState = loadCardReminderState();
   updateCardReminderControls();
 }
 
-
-// ----------------------------------------------------------------------------
-//  initCardReminderNotifications()
-//  Kart hatırlatma bildirimler hazırlığını yapar.
-// ----------------------------------------------------------------------------
 function initCardReminderNotifications() {
   updateCardReminderControls();
   cardReminderPermissionButton?.addEventListener('click', toggleCardReminderNotifications);
-
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       checkCardPaymentReminders();
     }
   });
-
   window.addEventListener('focus', () => checkCardPaymentReminders());
   window.setTimeout(() => checkCardPaymentReminders(), 1500);
   cardReminderTimer = window.setInterval(
@@ -404,13 +278,7 @@ function initCardReminderNotifications() {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateCardReminderControls()
-//  Kart hatırlatma denetimler bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateCardReminderControls() {
-
   const supported = isCardReminderSupported();
 
   const permission = supported ? Notification.permission : 'unsupported';
@@ -424,7 +292,6 @@ function updateCardReminderControls() {
     cardReminderPermissionButton.setAttribute('aria-checked', enabled ? 'true' : 'false');
 
     const switchText = cardReminderPermissionButton.querySelector('.ios-switch-text');
-
     if (switchText) {
       switchText.textContent = enabled
         ? 'Açık'
@@ -454,21 +321,10 @@ function updateCardReminderControls() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  isCardReminderSupported()
-//  Kart hatırlatma supported olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isCardReminderSupported() {
   return typeof window !== 'undefined' && 'Notification' in window;
 }
 
-
-// ----------------------------------------------------------------------------
-//  toggleCardReminderNotifications()
-//  Kart hatırlatma bildirimler durumunu açıp kapatır. (Eşzamansız çalışır;
-//  sonucu Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function toggleCardReminderNotifications() {
   if (!isCardReminderSupported()) {
     updateCardReminderControls();
@@ -481,24 +337,16 @@ async function toggleCardReminderNotifications() {
     cardReminderSettings.enabled = false;
     saveCardReminderSettings();
     updateCardReminderControls();
-
     if (cardReminderStatus) {
       cardReminderStatus.textContent =
         'Kart bildirimleri kapatıldı. İstediğin zaman ayarlardan tekrar açabilirsin.';
     }
-
     return;
   }
 
   await requestCardReminderPermission();
 }
 
-
-// ----------------------------------------------------------------------------
-//  requestCardReminderPermission()
-//  Kart hatırlatma izin için istek gönderir. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function requestCardReminderPermission() {
   if (!isCardReminderSupported()) {
     updateCardReminderControls();
@@ -522,14 +370,7 @@ async function requestCardReminderPermission() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  checkCardPaymentReminders(options = {})
-//  Kart ödeme hatırlatmalar denetimini yapar. (Eşzamansız çalışır; sonucu
-//  Promise olarak döner.)
-// ----------------------------------------------------------------------------
 async function checkCardPaymentReminders(options = {}) {
-
   const { force = false } = options;
 
   if (
@@ -566,30 +407,15 @@ async function checkCardPaymentReminders(options = {}) {
   updateCardReminderControls();
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCurrentCardReminderSlot(date = new Date())
-//  Geçerli kart hatırlatma yuva değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCurrentCardReminderSlot(date = new Date()) {
   const time = getTurkeyNowTime(date).slice(0, 5);
   return CARD_REMINDER_SLOTS.filter(slot => slot <= time).pop() || '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCurrentOrNextCardReminderSlot(date = new Date())
-//  Geçerli veya sonraki kart hatırlatma yuva değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCurrentOrNextCardReminderSlot(date = new Date()) {
   return getCurrentCardReminderSlot(date) || CARD_REMINDER_SLOTS[0];
 }
 
-
-// ----------------------------------------------------------------------------
-//  getDueCardReminderItems(referenceDate = getTurkeyTodayISO())
-//  Zamanı gelen kart hatırlatma öğeler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getDueCardReminderItems(referenceDate = getTurkeyTodayISO()) {
   return paymentAccounts
     .filter(
@@ -607,13 +433,7 @@ function getDueCardReminderItems(referenceDate = getTurkeyTodayISO()) {
     .filter(item => item.dueDate && item.daysUntil <= CARD_REMINDER_START_DAYS);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCreditCardDueDate(account, referenceDate = getTurkeyTodayISO())
-//  Kredi kart zamanı gelen tarih değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCreditCardDueDate(account, referenceDate = getTurkeyTodayISO()) {
-
   const dueDay = Number(account?.dueDay || 0);
 
   if (!dueDay) {
@@ -666,15 +486,9 @@ function getCreditCardDueDate(account, referenceDate = getTurkeyTodayISO()) {
   const latestStatement = statementCandidates.sort(
     (a, b) => b.statementDate.getTime() - a.statementDate.getTime()
   )[0];
-
   return latestStatement ? toDateInputValue(latestStatement.dueDate) : '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  parseIsoDate(value)
-//  ISO tarih metnini çözümler.
-// ----------------------------------------------------------------------------
 function parseIsoDate(value) {
   const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
 
@@ -683,15 +497,9 @@ function parseIsoDate(value) {
   }
 
   const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getDateDiffInDays(fromIso, toIso)
-//  Günler içindeki tarih fark değerini döndürür.
-// ----------------------------------------------------------------------------
 function getDateDiffInDays(fromIso, toIso) {
   const from = parseIsoDate(fromIso);
 
@@ -704,11 +512,6 @@ function getDateDiffInDays(fromIso, toIso) {
   return Math.round((to.getTime() - from.getTime()) / 86400000);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getCardReminderMessage(item)
-//  Kart hatırlatma mesaj değerini döndürür.
-// ----------------------------------------------------------------------------
 function getCardReminderMessage(item) {
   const account = item.account;
 
@@ -725,14 +528,7 @@ function getCardReminderMessage(item) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  sendCardPaymentReminder(item, slot)
-//  Kart ödeme hatırlatma gönderir. (Eşzamansız çalışır; sonucu Promise olarak
-//  döner.)
-// ----------------------------------------------------------------------------
 async function sendCardPaymentReminder(item, slot) {
-
   const message = getCardReminderMessage(item);
 
   const options = {
@@ -766,89 +562,58 @@ async function sendCardPaymentReminder(item, slot) {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  openGenericConfirmModal(title, text, onConfirm, options = {})
-//  Genel onay pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openGenericConfirmModal(title, text, onConfirm, options = {}) {
   if (!genericConfirmModal) {
     if (typeof onConfirm === 'function') {
       onConfirm();
     }
-
     return;
   }
 
   pendingGenericConfirmAction = typeof onConfirm === 'function' ? onConfirm : null;
-
   if (genericConfirmTitle) {
     genericConfirmTitle.textContent = title || 'Silmek istediğine emin misin?';
   }
-
   if (genericConfirmText) {
     genericConfirmText.textContent = text || 'Bu işlem geri alınamaz.';
   }
-
   if (genericConfirmButton) {
     genericConfirmButton.textContent = options.confirmLabel || 'Evet, sil';
   }
-
   if (genericConfirmCancelButton) {
     genericConfirmCancelButton.textContent = options.cancelLabel || 'Vazgeç';
   }
-
   genericConfirmModal.hidden = false;
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeGenericConfirmModal()
-//  Genel onay pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeGenericConfirmModal() {
   pendingGenericConfirmAction = null;
-
   if (genericConfirmModal) {
     genericConfirmModal.hidden = true;
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  runGenericConfirmAction()
-//  Genel onay eylem işlemini çalıştırır.
-// ----------------------------------------------------------------------------
 function runGenericConfirmAction() {
   const action = pendingGenericConfirmAction;
   closeGenericConfirmModal();
-
   if (typeof action === 'function') {
     action();
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  requestAssetDelete(item)
-//  Varlık silme için istek gönderir.
-// ----------------------------------------------------------------------------
 function requestAssetDelete(item) {
   const definition = getAssetDefinition(item.type);
 
   const title = item.label || definition.label;
-
   openGenericConfirmModal(
     `${title} silinsin mi?`,
     'Bu varlık listeden kaldırılacak. İşlem geri alınamaz.',
     () => {
       markAssetDeleted(item.id);
       assets = assets.filter(asset => asset.id !== item.id);
-
       if (editingAssetId === item.id) {
         closeAssetEditModal();
       }
-
       persistAssets();
       renderAssets();
       renderHome();
@@ -856,11 +621,6 @@ function requestAssetDelete(item) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  requestBesDelete(item)
-//  BES silme için istek gönderir.
-// ----------------------------------------------------------------------------
 function requestBesDelete(item) {
   openGenericConfirmModal(
     `${item.provider} silinsin mi?`,
@@ -875,11 +635,6 @@ function requestBesDelete(item) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTransactionDeletionCascadeIds(item)
-//  İşlem silme cascade kimlikler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTransactionDeletionCascadeIds(item) {
   const ids = new Set();
 
@@ -903,15 +658,8 @@ function getTransactionDeletionCascadeIds(item) {
   return ids;
 }
 
-
-// ----------------------------------------------------------------------------
-//  requestTransactionDelete(item, guard = null)
-//  İşlem silme için istek gönderir.
-// ----------------------------------------------------------------------------
 function requestTransactionDelete(item, guard = null) {
-
   if (guard && (!genericConfirmModal || !genericConfirmButton)) return;
-
   openGenericConfirmModal(
     guard
       ? `${item.title} · ${formatTransactionDateTime(item)} · ${currency.format(item.amount)} silinsin mi?`
@@ -925,7 +673,6 @@ function requestTransactionDelete(item, guard = null) {
         );
         return;
       }
-
       const idsToDelete = getTransactionDeletionCascadeIds(item);
 
       let changedPaymentAccount = false;
@@ -934,15 +681,12 @@ function requestTransactionDelete(item, guard = null) {
         const transaction =
           transactions.find(record => record.id === transactionId) ||
           (transactionId === item.id ? item : null);
-
         if (transaction) {
           changedPaymentAccount =
             applyTransactionPaymentEffect(transaction, -1) || changedPaymentAccount;
-
           if (typeof borcAlacakGelirGiderOdemesiniGeriAl === 'function') {
             borcAlacakGelirGiderOdemesiniGeriAl(transaction);
           }
-
           markTransactionDeleted(transactionId, transaction);
         } else {
           markTransactionDeleted(transactionId);
@@ -952,34 +696,22 @@ function requestTransactionDelete(item, guard = null) {
       transactions = transactions.filter(
         transaction => !idsToDelete.has(transaction.id) && !isTransactionDeleted(transaction)
       );
-
       if (changedPaymentAccount) {
         refreshAllPaymentAccountsFromRecords({ silent: true, syncCloud: false });
         persistPaymentAccounts();
       }
-
       persistTransactions({ cloudDeletes: [...idsToDelete] });
       render();
     }
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  hideAllStartupModals()
-//  Tüm açılış pencereler bölümünü gizler.
-// ----------------------------------------------------------------------------
 function hideAllStartupModals() {
   document.querySelectorAll('.modal-backdrop').forEach(modal => {
     modal.hidden = true;
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  mountSummaryFilterPanel()
-//  Özet süzgeç panel bileşenini sayfaya yerleştirir.
-// ----------------------------------------------------------------------------
 function mountSummaryFilterPanel() {
   const filterPanel = document.querySelector('#settingsView .home-summary-filter-standalone');
   if (!filterPanel) return;
@@ -991,20 +723,15 @@ function mountSummaryFilterPanel() {
   document.getElementById('summaryHomeSummaryFilterPanel')?.remove();
 
   const entryKicker = filterPanel.querySelector('.panel-kicker');
-  const entryTitle  = filterPanel.querySelector('h2');
-  const entryNote   = filterPanel.querySelector('.panel-note');
-  const entryApply  = filterPanel.querySelector('#applyHomeSummaryFilterButton');
+  const entryTitle = filterPanel.querySelector('h2');
+  const entryNote = filterPanel.querySelector('.panel-note');
+  const entryApply = filterPanel.querySelector('#applyHomeSummaryFilterButton');
   if (entryKicker) entryKicker.textContent = 'Filtre';
   if (entryTitle) entryTitle.textContent = 'Tarih işlemleri';
   if (entryNote) entryNote.textContent = 'Özet ve Tasarruf ile aynı tarih aralığı kullanılır.';
   if (entryApply) entryApply.textContent = 'Filtreyi Uygula';
 }
 
-
-// ----------------------------------------------------------------------------
-//  openSummaryDateFilterModal()
-//  Özet tarih süzgeç pencere bölümünü açar.
-// ----------------------------------------------------------------------------
 function openSummaryDateFilterModal() {
   const modal = document.getElementById('summaryDateFilterModal');
   if (!modal) return;
@@ -1014,46 +741,25 @@ function openSummaryDateFilterModal() {
   setTimeout(() => document.getElementById('summaryHomeSummaryStartDate')?.focus(), 20);
 }
 
-
-// ----------------------------------------------------------------------------
-//  closeSummaryDateFilterModal()
-//  Özet tarih süzgeç pencere bölümünü kapatır.
-// ----------------------------------------------------------------------------
 function closeSummaryDateFilterModal() {
   const modal = document.getElementById('summaryDateFilterModal');
   if (!modal) return;
   modal.hidden = true;
-
   if (!document.querySelector('.modal-backdrop:not([hidden])')) {
     document.body.classList.remove('modal-open');
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  getHomeSummaryStartInputs()
-//  Ana sayfa özet start inputs değerini döndürür.
-// ----------------------------------------------------------------------------
 function getHomeSummaryStartInputs() {
   return [homeSummaryStartDate, document.getElementById('summaryHomeSummaryStartDate')].filter(
     Boolean
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  getHomeSummaryEndInputs()
-//  Ana sayfa özet end inputs değerini döndürür.
-// ----------------------------------------------------------------------------
 function getHomeSummaryEndInputs() {
   return [homeSummaryEndDate, document.getElementById('summaryHomeSummaryEndDate')].filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getHomeSummaryStatusNodes()
-//  Ana sayfa özet durum öğeler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getHomeSummaryStatusNodes() {
   return [
     homeSummaryFilterStatus,
@@ -1061,11 +767,6 @@ function getHomeSummaryStatusNodes() {
   ].filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getHomeSummaryApplyButtons()
-//  Ana sayfa özet apply düğmeler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getHomeSummaryApplyButtons() {
   return [
     applyHomeSummaryFilterButton,
@@ -1073,11 +774,6 @@ function getHomeSummaryApplyButtons() {
   ].filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getHomeSummaryClearButtons()
-//  Ana sayfa özet clear düğmeler değerini döndürür.
-// ----------------------------------------------------------------------------
 function getHomeSummaryClearButtons() {
   return [
     clearHomeSummaryFilterButton,
@@ -1085,14 +781,8 @@ function getHomeSummaryClearButtons() {
   ].filter(Boolean);
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncHomeSummaryFilterDraft(source, inputs)
-//  Ana sayfa özet süzgeç taslak verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncHomeSummaryFilterDraft(source, inputs) {
   const value = source?.value || '';
-
   inputs.forEach(input => {
     if (input !== source) {
       input.value = value;
@@ -1100,37 +790,25 @@ function syncHomeSummaryFilterDraft(source, inputs) {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  bindHomeSummaryFilterControls()
-//  Ana sayfa özet süzgeç denetimler için olay dinleyicilerini bağlar.
-// ----------------------------------------------------------------------------
 function bindHomeSummaryFilterControls() {
-
   const closeButton = document.getElementById('closeSummaryDateFilterModalButton');
   const modal = document.getElementById('summaryDateFilterModal');
-
   if (closeButton && closeButton.dataset.summaryFilterBound !== 'true') {
     closeButton.dataset.summaryFilterBound = 'true';
     closeButton.addEventListener('click', closeSummaryDateFilterModal);
   }
-
   if (modal && modal.dataset.summaryFilterBackdropBound !== 'true') {
     modal.dataset.summaryFilterBackdropBound = 'true';
-
     modal.addEventListener('click', event => {
       if (event.target === modal) closeSummaryDateFilterModal();
     });
   }
-
   getHomeSummaryStartInputs().forEach(input => {
     if (input.dataset.homeSummaryBound === 'true') return;
     input.dataset.homeSummaryBound = 'true';
-
     input.addEventListener('input', () =>
       syncHomeSummaryFilterDraft(input, getHomeSummaryStartInputs())
     );
-
     input.addEventListener('change', () =>
       syncHomeSummaryFilterDraft(input, getHomeSummaryStartInputs())
     );
@@ -1139,11 +817,9 @@ function bindHomeSummaryFilterControls() {
   getHomeSummaryEndInputs().forEach(input => {
     if (input.dataset.homeSummaryBound === 'true') return;
     input.dataset.homeSummaryBound = 'true';
-
     input.addEventListener('input', () =>
       syncHomeSummaryFilterDraft(input, getHomeSummaryEndInputs())
     );
-
     input.addEventListener('change', () =>
       syncHomeSummaryFilterDraft(input, getHomeSummaryEndInputs())
     );
@@ -1162,26 +838,14 @@ function bindHomeSummaryFilterControls() {
   });
 }
 
-
-// ----------------------------------------------------------------------------
-//  getFirstHomeSummaryInputValue(inputs)
-//  İlk ana sayfa özet giriş alanı değer değerini döndürür.
-// ----------------------------------------------------------------------------
 function getFirstHomeSummaryInputValue(inputs) {
   const filled = inputs.find(input => input.value);
-
   if (filled) {
     return filled.value;
   }
-
   return inputs[0]?.value || '';
 }
 
-
-// ----------------------------------------------------------------------------
-//  updateHistoryResponsiveLayout()
-//  Geçmiş duyarlı yerleşim bilgisini günceller.
-// ----------------------------------------------------------------------------
 function updateHistoryResponsiveLayout() {
   const panel = document.querySelector('#historyView .history-panel');
 
@@ -1191,28 +855,17 @@ function updateHistoryResponsiveLayout() {
   document.documentElement.classList.toggle('history-compact-layout', compact);
 }
 
-
-// ----------------------------------------------------------------------------
-//  bindHistoryResponsiveLayout()
-//  Geçmiş duyarlı yerleşim için olay dinleyicilerini bağlar.
-// ----------------------------------------------------------------------------
 function bindHistoryResponsiveLayout() {
   updateHistoryResponsiveLayout();
   window.addEventListener('resize', updateHistoryResponsiveLayout);
 
   const panel = document.querySelector('#historyView .history-panel');
-
   if (panel && 'ResizeObserver' in window) {
     const observer = new ResizeObserver(() => updateHistoryResponsiveLayout());
     observer.observe(panel);
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  bindHistorySearchFallback()
-//  Geçmiş arama yedek için olay dinleyicilerini bağlar.
-// ----------------------------------------------------------------------------
 function bindHistorySearchFallback() {
   const searchButton = document.getElementById('historySearchButton');
 
@@ -1225,7 +878,6 @@ function bindHistorySearchFallback() {
 
   if (input && input.dataset.enterSearchBound !== 'true') {
     input.dataset.enterSearchBound = 'true';
-
     input.addEventListener('keydown', event => {
       if (event.key === 'Enter') {
         event.preventDefault();
@@ -1235,34 +887,18 @@ function bindHistorySearchFallback() {
   }
 }
 
-
-// ----------------------------------------------------------------------------
-//  isStandalonePwaMode()
-//  Bağımsız PWA kip olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isStandalonePwaMode() {
   return (
     window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  syncPwaStandaloneClass()
-//  PWA bağımsız sınıf verisini eşitler.
-// ----------------------------------------------------------------------------
 function syncPwaStandaloneClass() {
   document.documentElement.classList.toggle('akis-pwa-standalone', isStandalonePwaMode());
 }
 
 syncPwaStandaloneClass();
 
-
-// ----------------------------------------------------------------------------
-//  isMobileBoundaryScrollLockNeeded()
-//  Mobil sınır kaydırma lock needed olup olmadığını denetler (doğru/yanlış
-//  döndürür).
-// ----------------------------------------------------------------------------
 function isMobileBoundaryScrollLockNeeded() {
   const narrowScreen = window.matchMedia('(max-width: 768px)').matches;
 
@@ -1273,26 +909,14 @@ function isMobileBoundaryScrollLockNeeded() {
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   const standalonePwa = isStandalonePwaMode();
-
   return narrowScreen && touchDevice && appleTouchDevice && standalonePwa;
 }
 
-
-// ----------------------------------------------------------------------------
-//  isAppShellVisibleForScrollLock()
-//  Kaydırma lock için uygulama kabuk görünür olup olmadığını denetler
-//  (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isAppShellVisibleForScrollLock() {
   const appShell = document.getElementById('appShell');
   return Boolean(appShell && !appShell.hidden);
 }
 
-
-// ----------------------------------------------------------------------------
-//  getWorkspaceScrollElement()
-//  Çalışma alanı kaydırma öğe değerini döndürür.
-// ----------------------------------------------------------------------------
 function getWorkspaceScrollElement() {
   return (
     document.querySelector('#appShell.app-shell:not([hidden]) > .workspace') ||
@@ -1301,11 +925,6 @@ function getWorkspaceScrollElement() {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  isScrollableYElement(element)
-//  Kaydırılabilir y öğe olup olmadığını denetler (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function isScrollableYElement(element) {
   if (!element || element === document.body || element === document.documentElement) {
     return false;
@@ -1316,16 +935,9 @@ function isScrollableYElement(element) {
   const overflowY = style.overflowY || style.overflow;
 
   const canScrollStyle = overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay';
-
   return canScrollStyle && element.scrollHeight > element.clientHeight + 1;
 }
 
-
-// ----------------------------------------------------------------------------
-//  canScrollElementInTouchDirection(element, deltaY)
-//  Dokunma yön içindeki kaydırma öğe yapılabilir/gerekli mi diye bakar
-//  (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function canScrollElementInTouchDirection(element, deltaY) {
   const maxScrollTop = element.scrollHeight - element.clientHeight;
 
@@ -1344,21 +956,10 @@ function canScrollElementInTouchDirection(element, deltaY) {
   return true;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getRootScrollElement()
-//  Kök kaydırma öğe değerini döndürür.
-// ----------------------------------------------------------------------------
 function getRootScrollElement() {
   return document.scrollingElement || document.documentElement;
 }
 
-
-// ----------------------------------------------------------------------------
-//  canRootDocumentScrollInTouchDirection(deltaY)
-//  Dokunma yön içindeki kök belge kaydırma yapılabilir/gerekli mi diye bakar
-//  (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function canRootDocumentScrollInTouchDirection(deltaY) {
   const rootScrollElement = getRootScrollElement();
 
@@ -1369,12 +970,6 @@ function canRootDocumentScrollInTouchDirection(deltaY) {
   return canScrollElementInTouchDirection(rootScrollElement, deltaY);
 }
 
-
-// ----------------------------------------------------------------------------
-//  hasScrollableAncestorInTouchDirection(target, deltaY)
-//  Dokunma yön içindeki kaydırılabilir ancestor var mı diye bakar
-//  (doğru/yanlış döndürür).
-// ----------------------------------------------------------------------------
 function hasScrollableAncestorInTouchDirection(target, deltaY) {
   const workspace = getWorkspaceScrollElement();
 
@@ -1400,13 +995,7 @@ function hasScrollableAncestorInTouchDirection(target, deltaY) {
   );
 }
 
-
-// ----------------------------------------------------------------------------
-//  setupMobileBoundaryScrollLock()
-//  Mobil sınır kaydırma lock kurulumunu yapar.
-// ----------------------------------------------------------------------------
 function setupMobileBoundaryScrollLock() {
-
   if (window.__akisMobileBoundaryScrollLockBound) {
     return;
   }

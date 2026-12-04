@@ -1,21 +1,3 @@
-// ============================================================================
-//  Akış Bütçe — Ayarlar sayfa öğeleri
-// ----------------------------------------------------------------------------
-//  Bu dosya ayarlar sayfa öğeleri ile ilgili kodları içerir.
-//  Başlıca fonksiyonlar: getTurkeyDateTimeParts, getTurkeyTodayISO,
-//  getTurkeyNowTime, getTurkeyNowDateTime.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Fonksiyonlar
-//    3. Ayarlar, sabitler ve durum (devam)
-// ============================================================================
-
-// ============================================================================
-//  1) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
 const STORAGE_KEY = 'akis-budget-tracker';
 
 const ASSETS_STORAGE_KEY = 'akis-budget-assets';
@@ -75,7 +57,6 @@ const MAX_PROFILE_TRANSACTIONS_BACKUP_BYTES = 850 * 1024;
 
 const CLOUD_WRITE_TIMEOUT_MS = 45000;
 
-// Varsayılan kategoriler.
 const DEFAULT_CATEGORIES = {
   income: [
     'Maaş',
@@ -106,7 +87,6 @@ const DEFAULT_CATEGORIES = {
   transfer: ['Transfer', 'Kart Ödemesi', 'Hesap Aktarımı', 'Diğer'],
 };
 
-// Varsayılan arayüz ayarlar.
 const DEFAULT_UI_SETTINGS = {
   theme: 'light',
   fontFamily: 'manrope',
@@ -114,7 +94,6 @@ const DEFAULT_UI_SETTINGS = {
   fontSize: 16,
 };
 
-// Varsayılan kart hatırlatma ayarlar.
 const DEFAULT_CARD_REMINDER_SETTINGS = {
   enabled: false,
 };
@@ -125,7 +104,6 @@ const CARD_REMINDER_CHECK_INTERVAL_MS = 10 * 60 * 1000;
 
 const CARD_REMINDER_SLOTS = ['09:30', '14:30', '19:30'];
 
-// Yazı tipi family harita.
 const FONT_FAMILY_MAP = {
   manrope: '"Manrope", sans-serif',
   grotesk: '"Space Grotesk", "Manrope", sans-serif',
@@ -135,7 +113,6 @@ const FONT_FAMILY_MAP = {
   times: '"Times New Roman", Times, serif',
 };
 
-// Yazı tipi weight harita.
 const FONT_WEIGHT_MAP = {
   regular: { base: 400, strong: 700 },
   medium: { base: 500, strong: 700 },
@@ -157,7 +134,6 @@ const BULK_ENTRY_INITIAL_ROWS = 1;
 
 const TROY_OUNCE_GRAMS = 31.1034768;
 
-// Banka metin tanıma bakiye keywords.
 const BANK_OCR_BALANCE_KEYWORDS = [
   'bakiye',
   'kalan bakiye',
@@ -171,7 +147,6 @@ const BANK_OCR_BALANCE_KEYWORDS = [
   'balance',
 ];
 
-// Banka metin tanıma ignore keywords.
 const BANK_OCR_IGNORE_KEYWORDS = [
   'hesap hareketleri',
   'kart hareketleri',
@@ -191,7 +166,6 @@ const BANK_OCR_IGNORE_KEYWORDS = [
   'toplam',
 ];
 
-// Banka metin tanıma satır keywords.
 const BANK_OCR_ROW_KEYWORDS = [
   'alisveris',
   'aidat',
@@ -232,7 +206,6 @@ const BANK_OCR_ROW_KEYWORDS = [
   'virman',
 ];
 
-// Banka metin tanıma tutar keywords.
 const BANK_OCR_AMOUNT_KEYWORDS = [
   'tutar',
   'islem tutari',
@@ -245,7 +218,6 @@ const BANK_OCR_AMOUNT_KEYWORDS = [
   'tahsilat',
 ];
 
-// Varlık definitions.
 const assetDefinitions = {
   TRY: { label: 'Türk Lirası', unit: 'TL' },
   USD: { label: 'Dolar', unit: 'USD' },
@@ -303,7 +275,6 @@ const assetDefinitions = {
   ETH: { label: 'Ethereum', unit: 'ETH' },
 };
 
-// Ana sayfa varlık varlık renkler.
 const HOME_WEALTH_ASSET_COLORS = [
   '#17805f',
   '#1d9bf0',
@@ -319,7 +290,6 @@ const HOME_WEALTH_ASSET_COLORS = [
   '#14b8a6',
 ];
 
-// Para birimi.
 const currency = new Intl.NumberFormat('tr-TR', {
   style: 'currency',
   currency: 'TRY',
@@ -328,18 +298,7 @@ const currency = new Intl.NumberFormat('tr-TR', {
 
 const TURKEY_TIME_ZONE = 'Europe/Istanbul';
 
-
-
-// ============================================================================
-//  2) FONKSİYONLAR
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-//  getTurkeyDateTimeParts(date = new Date())
-//  Türkiye tarih saat parçalar değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTurkeyDateTimeParts(date = new Date()) {
-
   const parts = new Intl.DateTimeFormat('tr-TR', {
     timeZone: TURKEY_TIME_ZONE,
     year: 'numeric',
@@ -367,42 +326,20 @@ function getTurkeyDateTimeParts(date = new Date()) {
   };
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTurkeyTodayISO(date = new Date())
-//  Türkiye bugün ISO değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTurkeyTodayISO(date = new Date()) {
   const parts = getTurkeyDateTimeParts(date);
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTurkeyNowTime(date = new Date())
-//  Türkiye şimdi saat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTurkeyNowTime(date = new Date()) {
   const parts = getTurkeyDateTimeParts(date);
   return `${parts.hour}:${parts.minute}:${parts.second}`;
 }
 
-
-// ----------------------------------------------------------------------------
-//  getTurkeyNowDateTime(date = new Date())
-//  Türkiye şimdi tarih saat değerini döndürür.
-// ----------------------------------------------------------------------------
 function getTurkeyNowDateTime(date = new Date()) {
   return `${getTurkeyTodayISO(date)}T${getTurkeyNowTime(date)}+03:00`;
 }
 
-
-
-// ============================================================================
-//  3) AYARLAR, SABİTLER VE DURUM (DEVAM)
-// ============================================================================
-
-// Ödeme yöntem etiketler.
 const paymentMethodLabels = {
   cash: 'Nakit',
   credit_card: 'Kredi Kartı',
@@ -411,21 +348,18 @@ const paymentMethodLabels = {
   other: 'Diğer',
 };
 
-// Ödeme hesap tür etiketler.
 const paymentAccountTypeLabels = {
   cash: 'Nakit Cüzdan',
   bank_account: 'Banka Hesabı / Banka Kartı',
   credit_card: 'Kredi Kartı',
 };
 
-// Varsayılan ödeme kart renkler.
 const defaultPaymentCardColors = {
   cash: '#17805f',
   bank_account: '#0f4c81',
   credit_card: '#173f5f',
 };
 
-// Ödeme yöntem hesap türler.
 const paymentMethodAccountTypes = {
   cash: ['cash'],
   credit_card: ['credit_card'],
@@ -434,7 +368,6 @@ const paymentMethodAccountTypes = {
   other: ['cash', 'bank_account', 'credit_card'],
 };
 
-// Görünüm üst bilgi.
 const viewMeta = {
   homeView: true,
   entryView: true,
@@ -493,7 +426,6 @@ const paymentAccountLimit = document.getElementById('paymentAccountLimit');
 
 const paymentAccountBalance = document.getElementById('paymentAccountBalance');
 
-// Ödeme hesap geçerli ekstre borç.
 const paymentAccountCurrentStatementDebt = document.getElementById(
   'paymentAccountCurrentStatementDebt'
 );
@@ -508,29 +440,24 @@ const paymentAccountModalStatus = document.getElementById('paymentAccountModalSt
 
 const paymentAccountList = document.getElementById('paymentAccountList');
 
-// Onay ödeme hesap silme pencere.
 const confirmPaymentAccountDeleteModal = document.getElementById(
   'confirmPaymentAccountDeleteModal'
 );
 
-// Onay ödeme hesap silme başlık.
 const confirmPaymentAccountDeleteTitle = document.getElementById(
   'confirmPaymentAccountDeleteTitle'
 );
 
 const confirmPaymentAccountDeleteText = document.getElementById('confirmPaymentAccountDeleteText');
 
-// Onay silme ödeme hesap düğme.
 const confirmDeletePaymentAccountButton = document.getElementById(
   'confirmDeletePaymentAccountButton'
 );
 
-// Cancel silme ödeme hesap düğme.
 const cancelDeletePaymentAccountButton = document.getElementById(
   'cancelDeletePaymentAccountButton'
 );
 
-// Onay ödeme hesap silme durum.
 const confirmPaymentAccountDeleteStatus = document.getElementById(
   'confirmPaymentAccountDeleteStatus'
 );
@@ -718,7 +645,6 @@ const bankImportPreviewModalSummary = document.getElementById('bankImportPreview
 
 const bankImportPreviewAccount = document.getElementById('bankImportPreviewAccount');
 
-// Banka içe aktarım önizleme transfer hesap.
 const bankImportPreviewTransferAccount = document.getElementById(
   'bankImportPreviewTransferAccount'
 );
@@ -894,18 +820,14 @@ const transactionTransferFeeLabel = document.getElementById('transactionTransfer
 const transactionTransferFeeInput = document.getElementById('transactionTransferFeeInput');
 const transactionInstallmentCheckbox = document.getElementById('transactionInstallmentCheckbox');
 
-const transactionTrackCheckbox     = document.getElementById('transactionTrackCheckbox');
-const transactionTrackOptions      = document.getElementById('transactionTrackOptions');
-const transactionTrackTypeInput    = document.getElementById('transactionTrackTypeInput');
+const transactionTrackCheckbox = document.getElementById('transactionTrackCheckbox');
+const transactionTrackOptions = document.getElementById('transactionTrackOptions');
+const transactionTrackTypeInput = document.getElementById('transactionTrackTypeInput');
 const transactionTrackDueDateLabel = document.getElementById('transactionTrackDueDateLabel');
 const transactionTrackDueDateInput = document.getElementById('transactionTrackDueDateInput');
-
-// İşlem iz taksit sayı etiket.
 const transactionTrackInstallmentCountLabel = document.getElementById(
   'transactionTrackInstallmentCountLabel'
 );
-
-// İşlem iz taksit sayı giriş alanı.
 const transactionTrackInstallmentCountInput = document.getElementById(
   'transactionTrackInstallmentCountInput'
 );
@@ -914,9 +836,9 @@ const transactionEditStatus = document.getElementById('transactionEditStatus');
 
 const closeTransactionEditButton = document.getElementById('closeTransactionEditButton');
 
-const openEntryModalButton       = document.getElementById('openEntryModalButton');
-const openBankImportModalButton  = document.getElementById('openBankImportModalButton');
-const bankImportModal            = document.getElementById('bankImportModal');
+const openEntryModalButton = document.getElementById('openEntryModalButton');
+const openBankImportModalButton = document.getElementById('openBankImportModalButton');
+const bankImportModal = document.getElementById('bankImportModal');
 const closeBankImportModalButton = document.getElementById('closeBankImportModalButton');
 
 const entryModal = document.getElementById('entryModal');
@@ -974,12 +896,10 @@ const paymentAccountRecordsSummary = document.getElementById('paymentAccountReco
 
 const paymentAccountRecordsList = document.getElementById('paymentAccountRecordsList');
 
-// Ödeme hesap kayıtlar dönem süzgeç.
 const paymentAccountRecordsPeriodFilter = document.getElementById(
   'paymentAccountRecordsPeriodFilter'
 );
 
-// Kapatma ödeme hesap kayıtlar düğme.
 const closePaymentAccountRecordsButton = document.getElementById(
   'closePaymentAccountRecordsButton'
 );

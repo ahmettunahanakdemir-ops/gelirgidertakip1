@@ -1,10 +1,3 @@
-// ============================================================================
-//  Akış Bütçe — Firebase ayarlar
-// ----------------------------------------------------------------------------
-//  Bu dosya firebase ayarlar ile ilgili kodları içerir.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/
-// ============================================================================
-
 window.AKIS_FIREBASE_CONFIG = {
   apiKey: 'AIzaSyBkhk7kETuMLlvY705BBz5mFH73P1Zp3YA',
 

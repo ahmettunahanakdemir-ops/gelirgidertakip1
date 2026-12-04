@@ -1,15 +1,3 @@
-/* ============================================================================
-   Akış Bütçe — Banka içe aktarım süzgeçler wide
-   ----------------------------------------------------------------------------
-   Bu dosya banka içe aktarım süzgeçler wide ile ilgili görünüm (stil)
-   kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bu dosyada 66 bölüm vardır; her bölüm
-   "---------- N. Bölüm adı ----------" satırıyla başlar.
-   ============================================================================ */
-
-/* ---------- 1. Banka içe aktarım önizleme özet  (.bank-import-preview-summary) ---------- */
 .bank-import-preview-summary {
   display: flex;
   align-items: center;
@@ -22,11 +10,9 @@
   color: var(--text);
   font-weight: 900;
 }
-
 .bank-import-preview-summary > span {
   min-width: 0;
 }
-
 .bank-import-preview-actions {
   display: flex;
   align-items: center;
@@ -34,19 +20,16 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-
 .bank-import-mini-btn {
   min-height: 34px;
   padding: 6px 10px;
   font-size: 0.82rem;
 }
-
 .sync-status.is-loading {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
 .sync-status.is-loading::before {
   width: 16px;
   height: 16px;
@@ -57,17 +40,12 @@
   flex: 0 0 auto;
   animation: bankImportSpin 0.75s linear infinite;
 }
-
-
-/* ---------- 2. Animasyon: bankImportSpin ---------- */
 @keyframes bankImportSpin {
   to {
     transform: rotate(360deg);
   }
 }
 
-
-/* ---------- 3. Banka içe aktarım hesap panel  (.bank-import-account-panel) ---------- */
 .bank-import-account-panel,
 .bank-import-modal-tools {
   display: grid;
@@ -77,7 +55,6 @@
   border-radius: 8px;
   background: rgba(31, 184, 166, 0.08);
 }
-
 .bank-import-account-panel {
   margin: 18px 0;
 }
@@ -106,33 +83,27 @@
   color: var(--text);
   font: inherit;
 }
-
 .bank-import-account-panel p {
   margin: 0;
   color: var(--muted);
   font-size: 0.86rem;
 }
-
 .bank-import-preview-modal .bank-import-modal-tools {
   grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   align-items: end;
   margin-bottom: 14px;
 }
-
 .bank-import-preview-list {
   display: grid;
   gap: 10px;
 }
-
 .bank-import-edit-item {
   align-items: start;
 }
-
 .bank-import-edit-body {
   min-width: 0;
   width: 100%;
 }
-
 .bank-import-edit-grid {
   display: grid;
   grid-template-columns: minmax(180px, 1.6fr) minmax(110px, 0.7fr) minmax(120px, 0.8fr) minmax(
@@ -142,11 +113,9 @@
   gap: 10px;
   align-items: end;
 }
-
 .bank-import-preview[hidden] {
   display: none !important;
 }
-
 .bank-import-item {
   min-width: 0;
   border-left: 4px solid transparent;
@@ -155,19 +124,15 @@
     background 0.2s ease,
     opacity 0.2s ease;
 }
-
 .bank-import-item.selected {
   background: rgba(31, 184, 166, 0.08);
 }
-
 .bank-import-item.income {
   border-left-color: rgba(21, 128, 61, 0.62);
 }
-
 .bank-import-item.expense {
   border-left-color: rgba(220, 38, 38, 0.55);
 }
-
 .bank-import-item > div {
   min-width: 0;
 }
@@ -176,13 +141,11 @@
 .bank-import-item .transaction-meta {
   overflow-wrap: anywhere;
 }
-
 .bank-import-item .transaction-side {
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
 }
-
 .bank-import-raw {
   display: -webkit-box;
   margin-top: 6px;
@@ -193,19 +156,16 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-
 .bank-import-kind {
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 900;
 }
-
 .bank-import-kind.income {
   color: #116036;
   background: rgba(22, 163, 74, 0.12);
 }
-
 .bank-import-kind.expense {
   color: #9f1239;
   background: rgba(244, 63, 94, 0.12);
@@ -234,9 +194,6 @@ body[data-theme='dark'] .bank-import-kind.expense {
   color: #fecdd3;
   background: rgba(244, 63, 94, 0.16);
 }
-
-
-/* ---------- 4. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   .bank-import-preview-summary {
     align-items: flex-start;
@@ -258,13 +215,10 @@ body[data-theme='dark'] .bank-import-kind.expense {
     justify-content: flex-end;
   }
 }
-
-
-/* ---------- 5. Sayfa kökü ---------- */
 html:not([data-theme='dark']) {
-  --accent:        #14b8a6;
+  --accent: #14b8a6;
   --accent-strong: #0f9f8f;
-  --accent-soft:   rgba(20, 184, 166, 0.14);
+  --accent-soft: rgba(20, 184, 166, 0.14);
 }
 
 html:not([data-theme='dark']) .primary-btn,
@@ -315,9 +269,6 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
     linear-gradient(135deg, rgba(204, 251, 241, 0.66), rgba(240, 253, 244, 0.74)),
     rgba(255, 255, 255, 0.76);
 }
-
-
-/* ---------- 6. Banka içe aktarım önizleme pencere  (.bank-import-preview-modal) ---------- */
 .bank-import-preview-modal {
   display: flex;
   flex-direction: column;
@@ -333,7 +284,6 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
   min-width: 0;
   max-width: 100%;
 }
-
 .bank-import-preview-list {
   min-height: 0;
   overflow-y: auto;
@@ -349,13 +299,11 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 .bank-import-check {
   width: 20px;
   height: 20px;
   accent-color: #14b8a6;
 }
-
 .payment-card-refresh-btn {
   border-color: rgba(20, 184, 166, 0.22) !important;
 }
@@ -366,17 +314,14 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
 .bank-import-preview-modal *::after {
   box-sizing: border-box;
 }
-
 .bank-import-preview-modal {
   width: min(920px, calc(100vw - 28px));
   max-width: calc(100vw - 28px);
 }
-
 .bank-import-edit-item {
   max-width: 100%;
   overflow: hidden;
 }
-
 .bank-import-edit-grid {
   min-width: 0;
   max-width: 100%;
@@ -402,9 +347,6 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-
-
-/* ---------- 7. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .bank-import-preview-modal {
     width: min(100%, calc(100vw - 22px));
@@ -420,9 +362,6 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
     gap: 8px;
   }
 }
-
-
-/* ---------- 8. Uyarlama: genişliği en fazla 860px olan ekranlar ---------- */
 @media (max-width: 860px) {
   .bank-import-preview-modal .bank-import-modal-tools {
     grid-template-columns: 1fr;
@@ -440,9 +379,6 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-
-/* ---------- 9. Uyarlama: genişliği en fazla 620px olan ekranlar ---------- */
 @media (max-width: 620px) {
   .bank-import-preview-modal {
     width: calc(100vw - max(18px, env(safe-area-inset-left) + env(safe-area-inset-right)));
@@ -459,9 +395,6 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
     padding-inline: 10px;
   }
 }
-
-
-/* ---------- 10. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .app-shell {
     padding-top: max(16px, env(safe-area-inset-top));
@@ -549,9 +482,6 @@ body:not([data-theme='dark']) .bank-import-edit-item.selected {
     width: 100%;
   }
 }
-
-
-/* ---------- 11. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   .bank-import-preview-modal {
     padding: 14px;
@@ -572,13 +502,9 @@ html[data-theme='dark'] .transaction-amount.transfer,
 body[data-theme='dark'] .transaction-amount.transfer {
   color: #cbd5e1 !important;
 }
-
 .bank-import-item.transfer {
   border-left-color: rgba(100, 116, 139, 0.86) !important;
 }
-
-
-/* ---------- 12. Hesap kayıtlar süzgeç  (.account-records-filter) ---------- */
 .account-records-filter {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -589,14 +515,12 @@ body[data-theme='dark'] .transaction-amount.transfer {
   border-radius: 16px;
   background: rgba(236, 253, 245, 0.56);
 }
-
 .account-records-filter label {
   display: grid;
   gap: 8px;
   font-weight: 800;
   color: var(--muted);
 }
-
 .account-records-filter select {
   width: 100%;
   min-width: 0;
@@ -607,9 +531,6 @@ body[data-theme='dark'] .account-records-filter {
   border-color: rgba(45, 212, 191, 0.34);
   background: rgba(20, 184, 166, 0.1);
 }
-
-
-/* ---------- 13. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .workspace {
     padding-top: max(10px, env(safe-area-inset-top)) !important;
@@ -784,9 +705,6 @@ body[data-theme='dark'] .account-records-filter {
     -webkit-overflow-scrolling: touch;
   }
 }
-
-
-/* ---------- 14. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   .workspace {
     padding-inline: 8px !important;
@@ -815,8 +733,6 @@ body[data-theme='dark'] .account-records-filter {
   }
 }
 
-
-/* ---------- 15. Sayfa kökü ---------- */
 html:not([data-theme='dark']) .primary-btn,
 html:not([data-theme='dark']) .success-btn,
 body:not([data-theme='dark']) .primary-btn,
@@ -841,7 +757,6 @@ body:not([data-theme='dark']) .ghost-btn {
   background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
   color: #12352f !important;
 }
-
 #entryView .bank-import-panel .storage-actions {
   grid-template-columns: minmax(180px, 1fr) minmax(190px, 1fr) minmax(180px, 1fr) minmax(
       160px,
@@ -863,34 +778,22 @@ body[data-theme='dark'] #bankImportLocalButton {
   color: #e8fffb !important;
   box-shadow: 0 14px 30px rgba(8, 13, 20, 0.3) !important;
 }
-
-
-/* ---------- 16. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #entryView .bank-import-panel .storage-actions {
     grid-template-columns: 1fr 1fr;
   }
 }
-
-
-/* ---------- 17. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   #entryView .bank-import-panel .storage-actions,
   .home-summary-filter-controls {
     grid-template-columns: 1fr !important;
   }
 }
-
-
-/* ---------- 18. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #entryView .bank-import-panel .storage-actions {
     grid-template-columns: 1fr !important;
   }
 }
-
-
-/* ---------- 19. Ödeme kart  (html[data-theme='light'] .payment-card .) ---------- */
 html[data-theme='light'] .payment-card .payment-card-actions .ghost-btn {
   border-color: rgba(255, 255, 255, 0.72) !important;
   background:
@@ -899,12 +802,10 @@ html[data-theme='light'] .payment-card .payment-card-actions .ghost-btn {
   text-shadow: none !important;
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12) !important;
 }
-
 html[data-theme='light'] .payment-card .payment-card-actions .ghost-btn:hover {
   background: linear-gradient(180deg, #ffffff, #ccfbf1), #ffffff !important;
   color: #062e25 !important;
 }
-
 html[data-theme='light'] .payment-card .payment-card-actions .danger-lite-btn {
   border-color: rgba(254, 202, 202, 0.84) !important;
   background:
@@ -912,14 +813,12 @@ html[data-theme='light'] .payment-card .payment-card-actions .danger-lite-btn {
   color: #9f1239 !important;
   text-shadow: none !important;
 }
-
 html[data-theme='light'] .payment-card .payment-card-actions .success-btn {
   border-color: rgba(4, 120, 87, 0.4) !important;
   background: linear-gradient(135deg, #22c55e 0%, #10b981 48%, #059669 100%) !important;
   color: #ffffff !important;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.2) !important;
 }
-
 html[data-theme='light'] .payment-card .payment-card-actions .success-btn:disabled {
   border-color: rgba(255, 255, 255, 0.7) !important;
   background: rgba(255, 255, 255, 0.88) !important;
@@ -927,7 +826,6 @@ html[data-theme='light'] .payment-card .payment-card-actions .success-btn:disabl
   text-shadow: none !important;
   opacity: 0.72 !important;
 }
-
 html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn {
   border-color: rgba(254, 202, 202, 0.34) !important;
   background:
@@ -936,7 +834,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn {
   color: #fecdd3 !important;
   text-shadow: none !important;
 }
-
 html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hover {
   border-color: rgba(252, 165, 165, 0.52) !important;
   background:
@@ -944,9 +841,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     rgba(254, 226, 226, 0.16) !important;
   color: #ffe4e6 !important;
 }
-
-
-/* ---------- 20. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   html,
   body,
@@ -1004,9 +898,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     border-radius: 16px !important;
   }
 }
-
-
-/* ---------- 21. Uyarlama: genişliği en fazla 380px olan ekranlar ---------- */
 @media (max-width: 380px) {
   .topbar-side > button {
     font-size: 0.92rem;
@@ -1031,11 +922,9 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
   max-width: 100%;
   min-width: 0;
 }
-
 .entry-filter-panel {
   margin-top: 18px !important;
 }
-
 .summary-filter-panel {
   margin-top: 0 !important;
 }
@@ -1056,9 +945,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
   white-space: normal;
   overflow-wrap: anywhere;
 }
-
-
-/* ---------- 22. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .workspace {
     padding-top: calc(max(8px, env(safe-area-inset-top)) + 34px) !important;
@@ -1130,9 +1016,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     height: 48px !important;
   }
 }
-
-
-/* ---------- 23. Uyarlama: genişliği en fazla 390px olan ekranlar ---------- */
 @media (max-width: 390px) {
   .workspace {
     padding-top: calc(max(6px, env(safe-area-inset-top)) + 30px) !important;
@@ -1151,19 +1034,14 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     font-size: 0.96rem;
   }
 }
-
-
-/* ---------- 24. Historyview  (#historyView .history-heading) ---------- */
 #historyView .history-heading {
   grid-template-columns: auto minmax(0, 1fr) !important;
   align-items: end !important;
   gap: 18px !important;
 }
-
 #historyView .history-heading > div:first-child {
   min-width: 210px !important;
 }
-
 #historyView .history-heading > .history-filters {
   display: flex !important;
   flex-wrap: nowrap !important;
@@ -1187,13 +1065,11 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
   min-width: 0 !important;
   max-width: none !important;
 }
-
 #historyView .history-heading > .history-filters > .range-filter {
   display: grid !important;
   gap: 5px !important;
   width: 126px !important;
 }
-
 #historyView .history-heading > .history-filters > .range-filter input {
   width: 126px !important;
   min-width: 126px !important;
@@ -1219,11 +1095,9 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
   > .custom-filter-select[data-for='filterPaymentAccount'] {
   width: 176px !important;
 }
-
 #historyView .history-heading > .history-filters > #searchInput {
   width: 150px !important;
 }
-
 #historyView .history-heading > .history-filters > #historySearchButton {
   width: 104px !important;
 }
@@ -1237,40 +1111,29 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
 #historyView .history-heading > .history-filters > #exportPdfButton {
   width: 104px !important;
 }
-
 .recent-transactions-modal .recent-transactions-list {
   max-height: min(62vh, 620px);
   overflow: auto;
   padding-right: 4px;
 }
-
 .recent-transactions-modal .transaction-item {
   align-items: center;
 }
-
-
-/* ---------- 25. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #historyView .history-heading {
     grid-template-columns: minmax(0, 1fr) !important;
     align-items: start !important;
   }
 }
-
-
-/* ---------- 26. Historyview  (#historyView .history-panel) ---------- */
 #historyView .history-panel {
   overflow: visible !important;
 }
-
 #historyView .history-heading {
   grid-template-columns: minmax(150px, auto) minmax(0, 1fr) !important;
 }
-
 #historyView .history-heading > div:first-child {
   min-width: 150px !important;
 }
-
 #historyView .history-heading > .history-filters {
   flex-wrap: wrap !important;
   overflow: visible !important;
@@ -1280,42 +1143,34 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
   padding-bottom: 0 !important;
   row-gap: 8px !important;
 }
-
 #historyView .history-heading > .history-filters::-webkit-scrollbar {
   display: none !important;
 }
-
 #historyView .history-heading > .history-filters > .range-filter {
   width: 118px !important;
 }
-
 #historyView .history-heading > .history-filters > .range-filter input {
   width: 118px !important;
   min-width: 118px !important;
 }
-
 #historyView .history-heading > .history-filters > .custom-filter-select[data-for='filterType'] {
   width: 136px !important;
 }
-
 #historyView
   .history-heading
   > .history-filters
   > .custom-filter-select[data-for='filterPaymentMethod'] {
   width: 142px !important;
 }
-
 #historyView
   .history-heading
   > .history-filters
   > .custom-filter-select[data-for='filterPaymentAccount'] {
   width: 158px !important;
 }
-
 #historyView .history-heading > .history-filters > #searchInput {
   width: 132px !important;
 }
-
 #historyView .history-heading > .history-filters > #historySearchButton {
   width: 88px !important;
 }
@@ -1335,13 +1190,9 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
   min-width: 0 !important;
   max-width: 100% !important;
 }
-
 #historyView .history-heading > .history-filters {
   justify-content: flex-start !important;
 }
-
-
-/* ---------- 27. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   #historyView .history-panel {
     overflow: hidden !important;
@@ -1392,9 +1243,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     grid-column: auto !important;
   }
 }
-
-
-/* ---------- 28. Uyarlama: genişliği en fazla 560px olan ekranlar ---------- */
 @media (max-width: 560px) {
   #historyView .history-panel {
     border-radius: 20px !important;
@@ -1416,9 +1264,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     min-height: 46px !important;
   }
 }
-
-
-/* ---------- 29. Uyarlama: genişliği en fazla 860px olan ekranlar ---------- */
 @media (max-width: 860px) {
   .topbar-menu.sidebar-toggle,
   .sidebar-toggle.topbar-menu {
@@ -1577,9 +1422,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     order: 11;
   }
 }
-
-
-/* ---------- 30. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .history-panel {
     overflow: hidden !important;
@@ -1671,9 +1513,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     margin-right: 0 !important;
   }
 }
-
-
-/* ---------- 31. Uyarlama: genişliği en fazla 560px olan ekranlar ---------- */
 @media (max-width: 560px) {
   .history-panel {
     padding-left: 18px !important;
@@ -1685,9 +1524,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     gap: 11px !important;
   }
 }
-
-
-/* ---------- 32. Uyarlama: genişliği en fazla 1180px olan ekranlar, dokunmatik cihazlar ---------- */
 @media (max-width: 1180px), (hover: none) and (pointer: coarse) {
   #historyView .history-panel {
     overflow: hidden !important;
@@ -1778,9 +1614,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     padding-right: 16px !important;
   }
 }
-
-
-/* ---------- 33. Uyarlama: genişliği en fazla 560px olan ekranlar ---------- */
 @media (max-width: 560px) {
   #historyView .history-panel {
     padding-left: 18px !important;
@@ -1793,9 +1626,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     gap: 11px !important;
   }
 }
-
-
-/* ---------- 34. Uyarlama: genişliği en fazla 1180px olan ekranlar, dokunmatik cihazlar ---------- */
 @media (max-width: 1180px), (hover: none) and (pointer: coarse) {
   #historyView .history-filters > #filterType,
   #historyView .history-filters > #filterPaymentMethod,
@@ -1845,9 +1675,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     margin: 0 !important;
   }
 }
-
-
-/* ---------- 35. Historyview  (#historyView .history-filters) ---------- */
 #historyView .history-filters {
   max-width: 100% !important;
   min-width: 0 !important;
@@ -1900,16 +1727,12 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
-
 #historyView .history-filters .custom-filter-trigger {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
 }
-
-
-/* ---------- 36. Uyarlama: genişliği en fazla 1180px olan ekranlar, dokunmatik cihazlar ---------- */
 @media (max-width: 1180px), (hover: none) and (pointer: coarse) {
   #historyView .history-heading > .history-filters,
   #historyView .panel-heading.history-heading > .filters.history-filters,
@@ -1935,13 +1758,9 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     grid-column: 1 / -1 !important;
   }
 }
-
 #historyView .history-panel {
   container-type: inline-size;
 }
-
-
-/* ---------- 37. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     width: 100% !important;
@@ -1996,9 +1815,6 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
     white-space: nowrap !important;
   }
 }
-
-
-/* ---------- 38. Uyarlama: genişliği en fazla 1350px olan ekranlar, genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) and (max-width: 1350px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     grid-template-columns: 1fr !important;
@@ -2017,21 +1833,16 @@ html[data-theme='dark'] .payment-card .payment-card-actions .danger-lite-btn:hov
       'pdf pdf pdf pdf' !important;
   }
 }
-
-
-/* ---------- 39. Sayfa kökü ---------- */
 html.history-compact-layout #historyView .history-heading {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
 }
-
 html.history-compact-layout #historyView .history-heading > div:first-child {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
 }
-
 html.history-compact-layout #historyView .history-filters {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
@@ -2065,7 +1876,6 @@ html.history-compact-layout #historyView .history-filters > #exportPdfButton {
   align-self: stretch !important;
   box-sizing: border-box !important;
 }
-
 html.history-compact-layout #historyView .history-filters > select.native-filter-source {
   position: absolute !important;
   width: 1px !important;
@@ -2105,15 +1915,11 @@ html.history-compact-layout #historyView .history-filters #searchInput {
   border-radius: 14px !important;
   box-sizing: border-box !important;
 }
-
 html.history-compact-layout #historyView .history-filters .range-filter {
   display: grid !important;
   grid-template-columns: 1fr !important;
   gap: 7px !important;
 }
-
-
-/* ---------- 40. @container (max-width: 980px) ---------- */
 @container (max-width: 980px) {
   #historyView .history-heading {
     display: block !important;
@@ -2194,7 +2000,6 @@ html.history-compact-layout
   border-radius: 14px !important;
   box-sizing: border-box !important;
 }
-
 @container (max-width: 980px) {
   #historyView .history-filters > .custom-filter-select,
   #historyView .history-filters > .custom-filter-select[data-for='filterType'],
@@ -2231,9 +2036,6 @@ html.history-compact-layout
     box-sizing: border-box !important;
   }
 }
-
-
-/* ---------- 41. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     display: grid !important;
@@ -2348,9 +2150,6 @@ html.history-compact-layout
     white-space: nowrap !important;
   }
 }
-
-
-/* ---------- 42. Uyarlama: genişliği en az 1451px olan ekranlar ---------- */
 @media (min-width: 1451px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     display: grid !important;
@@ -2480,9 +2279,6 @@ html.history-compact-layout
     white-space: nowrap !important;
   }
 }
-
-
-/* ---------- 43. Uyarlama: genişliği en fazla 1450px olan ekranlar, genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) and (max-width: 1450px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     display: grid !important;
@@ -2577,9 +2373,6 @@ html.history-compact-layout
     box-sizing: border-box !important;
   }
 }
-
-
-/* ---------- 44. @container (max-width: 980px) ---------- */
 @container (max-width: 980px) {
   #historyView .history-filters > .range-filter:nth-of-type(1) {
     order: 1 !important;
@@ -2616,32 +2409,22 @@ html.history-compact-layout
     order: 11 !important;
   }
 }
-
 #historyView #historySearchButton.history-search-icon-button {
   gap: 8px;
 }
-
 #historyView #historySearchButton.history-search-icon-button span:first-child {
   font-size: 1.05em;
   line-height: 1;
 }
-
-
-/* ---------- 45. Sayfa kökü ---------- */
 html.history-compact-layout #historyView .history-filters > #clearHistoryRangeButton {
   order: 6 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #searchInput {
   order: 7 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #historySearchButton {
   order: 8 !important;
 }
-
-
-/* ---------- 46. @container (max-width: 980px) ---------- */
 @container (max-width: 980px) {
   #historyView .history-filters > .range-filter:nth-of-type(1) {
     order: 1 !important;
@@ -2685,20 +2468,15 @@ html.history-compact-layout #historyView .history-filters > #historySearchButton
   max-width: 100% !important;
   grid-column: 1 / -1 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #historySearchButton {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
 }
-
-
-/* ---------- 47. Historyview  (#historyView #historySearchButton) ---------- */
 #historyView #historySearchButton {
   gap: 0 !important;
 }
-
 #historyView #historySearchButton span {
   display: none !important;
 }
@@ -2725,17 +2503,11 @@ body[data-theme='dark'] #historyView #searchInput {
 #historyView #searchInput::-webkit-search-results-decoration {
   margin-right: 8px;
 }
-
-
-/* ---------- 48. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html:not(.history-compact-layout) #historyView .history-filters {
     grid-template-areas: 'start end type payment account clear searchInput searchBtn recent excel pdf' !important;
   }
 }
-
-
-/* ---------- 49. Uyarlama: genişliği en fazla 1450px olan ekranlar, genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) and (max-width: 1450px) {
   html:not(.history-compact-layout) #historyView .history-filters {
     grid-template-areas:
@@ -2743,9 +2515,6 @@ body[data-theme='dark'] #historyView #searchInput {
       'searchInput searchInput searchBtn recent excel pdf' !important;
   }
 }
-
-
-/* ---------- 50. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     column-gap: 16px !important;
@@ -2794,9 +2563,6 @@ body[data-theme='dark'] #historyView #searchInput {
     margin: 0 !important;
   }
 }
-
-
-/* ---------- 51. Uyarlama: genişliği en az 1280px olan ekranlar ---------- */
 @media (min-width: 1280px) {
   html:not(.history-compact-layout) #historyView .history-filters {
     grid-template-columns:
@@ -2833,9 +2599,6 @@ body[data-theme='dark'] #historyView #searchInput {
     margin-top: 22px !important;
   }
 }
-
-
-/* ---------- 52. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   html:not(.history-compact-layout) #historyView .history-filters {
     grid-template-areas: 'start end type payment account searchInput searchBtn clear recent excel pdf' !important;
@@ -2850,9 +2613,6 @@ body[data-theme='dark'] #historyView #searchInput {
     grid-area: clear !important;
   }
 }
-
-
-/* ---------- 53. Uyarlama: genişliği en fazla 1450px olan ekranlar, genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) and (max-width: 1450px) {
   html:not(.history-compact-layout) #historyView .history-filters {
     grid-template-areas:
@@ -2860,65 +2620,49 @@ body[data-theme='dark'] #historyView #searchInput {
       'searchInput searchInput searchBtn clear excel pdf' !important;
   }
 }
-
-
-/* ---------- 54. Sayfa kökü ---------- */
 html.history-compact-layout #historyView .history-filters > .range-filter:nth-of-type(1) {
   order: 1 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > .range-filter:nth-of-type(2) {
   order: 2 !important;
 }
-
 html.history-compact-layout
   #historyView
   .history-filters
   > .custom-filter-select[data-for='filterType'] {
   order: 3 !important;
 }
-
 html.history-compact-layout
   #historyView
   .history-filters
   > .custom-filter-select[data-for='filterPaymentMethod'] {
   order: 4 !important;
 }
-
 html.history-compact-layout
   #historyView
   .history-filters
   > .custom-filter-select[data-for='filterPaymentAccount'] {
   order: 5 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #searchInput {
   order: 6 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #historySearchButton {
   order: 7 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #clearHistoryRangeButton {
   order: 8 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #openRecentTransactionsButton,
 html.history-compact-layout #historyView .history-filters > #openRecentTransactionsButton {
   order: 9 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #exportExcelButton {
   order: 10 !important;
 }
-
 html.history-compact-layout #historyView .history-filters > #exportPdfButton {
   order: 11 !important;
 }
-
-
-/* ---------- 55. @container (max-width: 980px) ---------- */
 @container (max-width: 980px) {
   #historyView .history-filters > .range-filter:nth-of-type(1) {
     order: 1 !important;
@@ -2976,9 +2720,6 @@ html.history-compact-layout #historyView .history-filters > #exportPdfButton {
 #historyView .history-filters > .range-filter input {
   box-sizing: border-box !important;
 }
-
-
-/* ---------- 56. Uyarlama: genişliği en az 1280px olan ekranlar ---------- */
 @media (min-width: 1280px) {
   html:not(.history-compact-layout) #historyView .history-filters {
     align-items: end !important;
@@ -2991,19 +2732,14 @@ html.history-compact-layout #historyView .history-filters > #exportPdfButton {
     margin: 0 !important;
   }
 }
-
 html.history-compact-layout #historyView .history-filters {
   gap: 12px !important;
 }
-
-
-/* ---------- 57. @container (max-width: 980px) ---------- */
 @container (max-width: 980px) {
   #historyView .history-filters {
     gap: 12px !important;
   }
 }
-
 :root {
   --filter-panel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.28));
   --filter-panel-border: rgba(124, 171, 162, 0.18);
@@ -3019,9 +2755,9 @@ html.history-compact-layout #historyView .history-filters {
 
 html[data-theme='dark'],
 body[data-theme='dark'] {
-  --filter-panel-bg:       linear-gradient(180deg, rgba(16, 26, 35, 0.56), rgba(13, 22, 31, 0.4));
-  --filter-panel-border:   rgba(151, 183, 199, 0.14);
-  --filter-control-bg:     linear-gradient(180deg, rgba(11, 22, 34, 0.94), rgba(10, 20, 31, 0.92));
+  --filter-panel-bg: linear-gradient(180deg, rgba(16, 26, 35, 0.56), rgba(13, 22, 31, 0.4));
+  --filter-panel-border: rgba(151, 183, 199, 0.14);
+  --filter-control-bg: linear-gradient(180deg, rgba(11, 22, 34, 0.94), rgba(10, 20, 31, 0.92));
   --filter-control-border: rgba(151, 183, 199, 0.16);
   --filter-control-shadow:
     0 16px 28px rgba(2, 10, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -3045,7 +2781,6 @@ body[data-theme='dark'] {
 .account-records-filter {
   padding: 16px !important;
 }
-
 .payment-account-filters {
   display: grid !important;
   grid-template-columns: minmax(0, 340px) !important;
@@ -3054,21 +2789,16 @@ body[data-theme='dark'] {
   align-items: end !important;
   justify-content: start !important;
 }
-
 .date-filter-group {
   padding: 12px !important;
   gap: 12px !important;
   width: min(520px, 100%) !important;
 }
-
 .panel .filters:not(.history-filters) {
   padding: 14px !important;
   gap: 12px !important;
   align-items: end !important;
 }
-
-
-/* ---------- 58. Ana sayfa özet süzgeç denetimler  (.home-summary-filter-controls) ---------- */
 .home-summary-filter-controls {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(160px, 1fr)) repeat(2, minmax(150px, auto)) !important;
@@ -3134,18 +2864,13 @@ body[data-theme='dark'] {
   border-radius: 16px !important;
   white-space: nowrap !important;
 }
-
 .payment-account-filter-control {
   width: min(360px, 100%) !important;
 }
-
 .account-records-filter {
   gap: 10px !important;
   margin: 12px 0 16px !important;
 }
-
-
-/* ---------- 59. Uyarlama: genişliği en fazla 860px olan ekranlar ---------- */
 @media (max-width: 860px) {
   .home-summary-filter-controls {
     grid-template-columns: 1fr !important;
@@ -3167,9 +2892,6 @@ body[data-theme='dark'] {
     width: 100% !important;
   }
 }
-
-
-/* ---------- 60. Uyarlama: genişliği en fazla 1180px olan ekranlar, genişliği en az 861px olan ekranlar ---------- */
 @media (min-width: 861px) and (max-width: 1180px) {
   .home-summary-filter-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -3179,9 +2901,6 @@ body[data-theme='dark'] {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
-
-
-/* ---------- 61. Uyarlama: genişliği en az 1280px olan ekranlar ---------- */
 @media (min-width: 1280px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     row-gap: 0 !important;
@@ -3232,9 +2951,6 @@ body[data-theme='dark'] {
     box-sizing: border-box !important;
   }
 }
-
-
-/* ---------- 62. Uyarlama: genişliği en fazla 1279px olan ekranlar, genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) and (max-width: 1279px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     display: grid !important;
@@ -3328,7 +3044,6 @@ body[data-theme='dark'] {
     max-height: 44px !important;
   }
 }
-
 :root {
   --modern-filter-panel-bg: linear-gradient(
     180deg,
@@ -3360,8 +3075,6 @@ body[data-theme='dark'] {
     0 16px 28px rgba(2, 10, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-
-/* ---------- 63. Banka içe aktarım hesap panel  (.bank-import-account-panel) ---------- */
 .bank-import-account-panel,
 .bank-import-modal-tools {
   gap: 12px !important;
@@ -3430,34 +3143,28 @@ body[data-theme='dark'] {
     0 0 0 4px rgba(45, 212, 191, 0.1),
     var(--modern-filter-control-shadow) !important;
 }
-
 .bank-import-account-panel p {
   font-size: 0.9rem !important;
   line-height: 1.45 !important;
 }
-
 .bank-import-preview-modal .bank-import-modal-tools {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
   align-items: end !important;
   margin-bottom: 16px !important;
 }
-
 .bank-import-preview-actions {
   gap: 10px !important;
   align-self: end !important;
 }
-
 .bank-import-mini-btn {
   min-height: 46px !important;
   padding: 0 14px !important;
   border-radius: 16px !important;
   font-size: 0.88rem !important;
 }
-
 .bank-import-preview-list {
   gap: 14px !important;
 }
-
 .bank-import-item {
   border-left-width: 4px !important;
   border-radius: 14px !important;
@@ -3470,18 +3177,15 @@ body[data-theme='dark'] {
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 8px 20px rgba(2, 10, 18, 0.1) !important;
 }
-
 .bank-import-item.selected {
   background: linear-gradient(180deg, rgba(31, 184, 166, 0.1), rgba(31, 184, 166, 0.05)) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 10px 24px rgba(20, 184, 166, 0.1) !important;
 }
-
 .bank-import-edit-grid {
   gap: 12px !important;
 }
-
 .bank-import-edit-grid label {
   min-width: 0 !important;
 }
@@ -3495,9 +3199,6 @@ body[data-theme='dark'] {
 #transactionEditForm label {
   gap: 7px !important;
 }
-
-
-/* ---------- 64. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   .bank-import-preview-modal .bank-import-modal-tools {
     grid-template-columns: 1fr !important;
@@ -3512,17 +3213,11 @@ body[data-theme='dark'] {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
-
-
-/* ---------- 65. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   .bank-import-edit-grid {
     grid-template-columns: 1fr !important;
   }
 }
-
-
-/* ---------- 66. Uyarlama: genişliği en az 1280px olan ekranlar ---------- */
 @media (min-width: 1280px) {
   html:not(.history-compact-layout) #historyView .history-heading {
     display: grid !important;
@@ -3667,7 +3362,6 @@ body[data-theme='dark'] {
     background-position: 16px center !important;
   }
 }
-
 @media (min-width: 1280px) {
   html:not(.history-compact-layout) #historyView .history-filters > #searchInput,
   html:not(.history-compact-layout) #historyView .history-filters > #historySearchButton {

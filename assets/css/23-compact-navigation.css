@@ -1,45 +1,25 @@
-/* ============================================================================
-   Akış Bütçe — Sıkı gezinme
-   ----------------------------------------------------------------------------
-   Bu dosya sıkı gezinme ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bölümler:
-     1. Sayfa kökü
-     2. Uyarlama: hareketi azaltmayı seçen kullanıcılar
-     3. Uyarlama: genişliği en fazla 980px olan ekranlar
-   ============================================================================ */
-
-/* ---------- 1. Sayfa kökü ---------- */
 /* Keep headers stable while only incoming settings content animates. */
 html.modern-budget #settingsView .preferences-subpage {
   animation: none !important;
 }
-
 .budget-help-topic-body {
   overflow: hidden;
 }
-
 .budget-help-content summary svg:last-child {
   transition: transform 180ms ease;
 }
-
-
-/* ---------- 2. Uyarlama: hareketi azaltmayı seçen kullanıcılar ---------- */
 @media (prefers-reduced-motion: reduce) {
   .budget-help-content summary svg:last-child {
     transition: none;
   }
 }
 
-
-/* ---------- 3. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   html.modern-budget[data-mobile-platform='ios'] {
-    --ios-safe-top:    env(safe-area-inset-top, 0px);
+    --ios-safe-top: env(safe-area-inset-top, 0px);
     --ios-safe-bottom: env(safe-area-inset-bottom, 0px);
-    --ios-safe-left:   env(safe-area-inset-left, 0px);
-    --ios-safe-right:  env(safe-area-inset-right, 0px);
+    --ios-safe-left: env(safe-area-inset-left, 0px);
+    --ios-safe-right: env(safe-area-inset-right, 0px);
   }
 
   html.modern-budget[data-mobile-platform='ios'] body #appShell.app-shell > .workspace {

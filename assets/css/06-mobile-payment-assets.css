@@ -1,15 +1,3 @@
-/* ============================================================================
-   Akış Bütçe — Mobil ödeme varlıklar
-   ----------------------------------------------------------------------------
-   Bu dosya mobil ödeme varlıklar ile ilgili görünüm (stil) kurallarını
-   içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bu dosyada 69 bölüm vardır; her bölüm
-   "---------- N. Bölüm adı ----------" satırıyla başlar.
-   ============================================================================ */
-
-/* ---------- 1. Uygulama açılış ekranı ekran  (.app-splash-screen) ---------- */
 .app-splash-screen {
   position: fixed;
   inset: 0;
@@ -26,22 +14,17 @@
     opacity 0.65s ease,
     visibility 0.65s ease;
 }
-
 .app-splash-screen.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-
-
-/* ---------- 2. Açılış ekranı bg shape  (.splash-bg-shape) ---------- */
 .splash-bg-shape {
   position: absolute;
   border-radius: 999px;
   filter: blur(0.2px);
   opacity: 0.75;
 }
-
 .splash-bg-shape.shape-one {
   width: 360px;
   height: 360px;
@@ -49,7 +32,6 @@
   bottom: -80px;
   background: rgba(20, 184, 166, 0.14);
 }
-
 .splash-bg-shape.shape-two {
   width: 210px;
   height: 210px;
@@ -57,7 +39,6 @@
   top: -60px;
   background: rgba(20, 184, 166, 0.1);
 }
-
 .splash-bg-shape.shape-three {
   width: 140px;
   height: 140px;
@@ -65,14 +46,10 @@
   bottom: -35px;
   background: rgba(245, 184, 77, 0.16);
 }
-
 .splash-finance-mark {
   position: absolute;
   color: rgba(20, 184, 166, 0.22);
 }
-
-
-/* ---------- 3. Grafik mark  (.chart-mark) ---------- */
 .chart-mark {
   left: 10%;
   top: 38%;
@@ -80,26 +57,21 @@
   align-items: end;
   gap: 8px;
 }
-
 .chart-mark i {
   display: block;
   width: 22px;
   border-radius: 8px;
   background: currentColor;
 }
-
 .chart-mark i:nth-child(1) {
   height: 42px;
 }
-
 .chart-mark i:nth-child(2) {
   height: 66px;
 }
-
 .chart-mark i:nth-child(3) {
   height: 92px;
 }
-
 .wallet-mark {
   right: 10%;
   bottom: 36%;
@@ -112,9 +84,6 @@
   font-size: 58px;
   font-weight: 900;
 }
-
-
-/* ---------- 4. Açılış ekranı içerik  (.splash-content) ---------- */
 .splash-content {
   position: relative;
   z-index: 1;
@@ -125,7 +94,6 @@
   color: #10231f;
   animation: splashPop 0.7s ease both;
 }
-
 .splash-logo {
   position: relative;
   width: 164px;
@@ -135,7 +103,6 @@
   background: linear-gradient(135deg, #007a65 0%, #14b8a6 100%);
   box-shadow: 0 28px 48px rgba(15, 118, 110, 0.22);
 }
-
 .splash-card-back {
   position: absolute;
   width: 88px;
@@ -146,7 +113,6 @@
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08));
   transform: rotate(-12deg);
 }
-
 .splash-wallet {
   position: absolute;
   left: 26px;
@@ -157,7 +123,6 @@
   background: rgba(255, 255, 255, 0.92);
   box-shadow: inset 0 0 0 2px rgba(20, 184, 166, 0.16);
 }
-
 .splash-wallet-button {
   position: absolute;
   right: -9px;
@@ -168,7 +133,6 @@
   background: #13a894;
   box-shadow: 0 8px 18px rgba(10, 80, 72, 0.22);
 }
-
 .splash-coin {
   position: absolute;
   right: 30px;
@@ -184,7 +148,6 @@
   font-size: 28px;
   font-weight: 900;
 }
-
 .splash-content h1 {
   margin: 0;
   font-family: 'Space Grotesk', sans-serif;
@@ -192,18 +155,15 @@
   line-height: 1;
   letter-spacing: 0;
 }
-
 .splash-content h1 span {
   color: #12a892;
 }
-
 .splash-content p {
   margin: 18px 0 0;
   color: #7a8d8a;
   font-size: clamp(1.05rem, 4vw, 1.45rem);
   font-weight: 800;
 }
-
 .splash-loader {
   width: 124px;
   height: 7px;
@@ -212,7 +172,6 @@
   border-radius: 999px;
   background: rgba(17, 57, 52, 0.1);
 }
-
 .splash-loader span {
   display: block;
   width: 58%;
@@ -221,16 +180,12 @@
   background: linear-gradient(90deg, #14b8a6, #04796b);
   animation: splashLoad 1.45s ease-in-out infinite alternate;
 }
-
 .splash-content small {
   margin-top: 18px;
   color: #8ca09c;
   font-size: 1rem;
   font-weight: 800;
 }
-
-
-/* ---------- 5. Animasyon: splashPop ---------- */
 @keyframes splashPop {
   from {
     transform: translateY(14px) scale(0.98);
@@ -241,9 +196,6 @@
     opacity: 1;
   }
 }
-
-
-/* ---------- 6. Animasyon: splashLoad ---------- */
 @keyframes splashLoad {
   from {
     transform: translateX(-35%);
@@ -252,9 +204,6 @@
     transform: translateX(75%);
   }
 }
-
-
-/* ---------- 7. Ödeme hesap liste  (.payment-account-list) ---------- */
 .payment-account-list {
   grid-template-columns: repeat(auto-fit, minmax(320px, 430px));
 }
@@ -277,11 +226,9 @@
   width: calc(100% - 116px);
   max-width: calc(100% - 116px);
 }
-
 .payment-card-top {
   min-height: 46px;
 }
-
 .payment-card h3 {
   max-width: 17ch;
   font-size: clamp(1rem, 2vw, 1.26rem);
@@ -294,7 +241,6 @@
   font-size: 0.58rem;
   letter-spacing: 0.075em;
 }
-
 .payment-card-logo {
   position: absolute;
   right: 18px;
@@ -308,66 +254,53 @@
   width: 25px;
   height: 25px;
 }
-
 .payment-card-chip-line {
   justify-content: flex-start;
 }
-
 .payment-card-chip {
   width: 40px;
   height: 30px;
 }
-
 .payment-card-contactless i {
   width: 6px;
   height: 14px;
 }
-
 .payment-card-contactless i:nth-child(2) {
   height: 19px;
 }
-
 .payment-card-contactless i:nth-child(3) {
   height: 24px;
 }
-
 .payment-card-badge {
   display: none;
 }
-
 .payment-card-number {
   padding-bottom: 7px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   font-size: clamp(0.98rem, 2.25vw, 1.28rem);
   letter-spacing: 0.09em;
 }
-
 .payment-card-details {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px 8px;
 }
-
 .payment-card-details strong {
   font-size: 0.72rem;
   line-height: 1.1;
   white-space: normal;
 }
-
 .payment-card-bottom {
   margin-top: 0;
   align-items: flex-end;
 }
-
 .payment-card-amount {
   font-size: clamp(0.96rem, 2vw, 1.24rem);
 }
-
 .payment-card-note {
   max-width: 120px;
   font-size: 0.6rem;
   line-height: 1.18;
 }
-
 .payment-card-actions {
   position: absolute;
   right: 15px;
@@ -378,7 +311,6 @@
   display: grid;
   gap: 8px;
 }
-
 .payment-card-actions button {
   width: 100%;
   min-height: 38px;
@@ -386,9 +318,6 @@
   border-radius: 999px;
   font-size: 0.82rem;
 }
-
-
-/* ---------- 8. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   .payment-card,
   .payment-card.bank_account,
@@ -420,27 +349,19 @@
     font-size: 0.72rem;
   }
 }
-
-
-/* ---------- 9. Ödeme kart ayrıntılar  (.payment-card-details) ---------- */
 .payment-card-details {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 1.3fr);
   align-items: start;
 }
-
 .payment-card-details strong {
   font-size: clamp(0.62rem, 1.65vw, 0.72rem);
   line-height: 1.12;
   white-space: pre-line;
   word-break: keep-all;
 }
-
 .payment-card-bottom {
   padding-top: 2px;
 }
-
-
-/* ---------- 10. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   .payment-card-details {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,9 +371,6 @@
     font-size: 0.62rem;
   }
 }
-
-
-/* ---------- 11. Geçmiş süzgeçler  (.history-filters) ---------- */
 .history-filters {
   width: min(920px, 100%);
   gap: 8px;
@@ -467,29 +385,24 @@
   padding: 9px 11px;
   font-size: 0.84rem;
 }
-
 .history-filters select {
   flex: 0 0 138px;
   width: 138px;
 }
-
 .history-filters #filterPaymentAccount {
   flex-basis: 170px;
   width: 170px;
 }
-
 .history-filters #searchInput {
   flex: 0 0 152px;
   width: 152px;
 }
-
 .history-filters .range-filter {
   flex: 0 0 118px;
   width: 118px;
   gap: 5px;
   font-size: 0.74rem;
 }
-
 .history-filters button {
   flex: 0 0 106px;
   min-height: 40px;
@@ -497,9 +410,6 @@
   font-size: 0.78rem;
   white-space: nowrap;
 }
-
-
-/* ---------- 12. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .history-filters select,
   .history-filters #filterPaymentAccount,
@@ -511,23 +421,17 @@
     max-width: none;
   }
 }
-
-
-/* ---------- 13. Geçmiş panel  (.history-panel) ---------- */
 .history-panel {
   overflow: hidden;
 }
-
 .history-heading {
   flex-wrap: wrap;
   align-items: flex-start;
 }
-
 .history-heading > div:first-child {
   flex: 0 1 190px;
   min-width: 0;
 }
-
 .history-heading > .history-filters {
   flex: 1 1 760px;
   min-width: 0;
@@ -558,22 +462,16 @@
 .history-heading > .history-filters .range-filter input {
   min-height: 40px;
 }
-
 .history-heading > .history-filters .range-filter {
   gap: 5px;
 }
-
 .history-heading > .history-filters button {
   min-height: 40px;
   white-space: nowrap;
 }
-
-
-/* ---------- 14. İşlem öğe  (.transaction-item) ---------- */
 .transaction-item {
   min-width: 0;
 }
-
 .transaction-item > div:first-child {
   min-width: 0;
   overflow: hidden;
@@ -584,9 +482,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-
-/* ---------- 15. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   .history-heading {
     display: flex;
@@ -597,9 +492,6 @@
     max-width: 100%;
   }
 }
-
-
-/* ---------- 16. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .history-heading > div:first-child,
   .history-heading > .history-filters {
@@ -608,13 +500,9 @@
     margin-left: 0;
   }
 }
-
 .history-heading {
   gap: 16px;
 }
-
-
-/* ---------- 17. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   .history-heading {
     display: flex !important;
@@ -674,13 +562,9 @@
     width: 96px !important;
   }
 }
-
-
-/* ---------- 18. Entryview  (#entryView .action-panel) ---------- */
 #entryView .action-panel {
   align-items: center;
 }
-
 #entryView .action-panel > .primary-btn {
   flex: 0 0 min(360px, 100%);
   width: min(360px, 100%);
@@ -689,7 +573,6 @@
   font-size: 0.96rem;
   letter-spacing: 0.01em;
 }
-
 #entryView .bank-import-panel .storage-actions {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -712,13 +595,9 @@
   text-align: center;
   white-space: normal;
 }
-
 #entryView .bank-import-panel .bank-upload-trigger {
   width: 100% !important;
 }
-
-
-/* ---------- 19. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   #entryView .action-panel {
     display: grid;
@@ -731,9 +610,6 @@
     flex-basis: auto;
   }
 }
-
-
-/* ---------- 20. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #entryView .bank-import-panel .storage-actions {
     grid-template-columns: 1fr;
@@ -749,8 +625,6 @@
   }
 }
 
-
-/* ---------- 21. Pencere kart  (.modal-card .auth-actions) ---------- */
 .modal-card .auth-actions,
 .modal-card .modal-actions {
   grid-template-columns: repeat(2, minmax(220px, 1fr));
@@ -776,9 +650,6 @@
   justify-self: center;
   width: min(560px, 76%);
 }
-
-
-/* ---------- 22. Uyarlama: genişliği en fazla 540px olan ekranlar ---------- */
 @media (max-width: 540px) {
   .modal-card .auth-actions,
   .modal-card .modal-actions,
@@ -797,11 +668,9 @@
 .app-shell[hidden] {
   display: none !important;
 }
-
 .splash-loader span {
   animation-duration: 2.2s;
 }
-
 #entryView .bank-import-panel .storage-actions > * {
   width: 100% !important;
 }
@@ -815,9 +684,6 @@
   width: 100% !important;
   box-sizing: border-box;
 }
-
-
-/* ---------- 23. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   #entryView .bank-import-panel .bank-upload-trigger,
   #entryView .bank-import-panel .success-btn,
@@ -827,8 +693,6 @@
   }
 }
 
-
-/* ---------- 24. Pencere kart  (.modal-card .auth-actions) ---------- */
 .modal-card .auth-actions,
 .modal-card .modal-actions {
   max-width: min(920px, 92%);
@@ -844,9 +708,6 @@
 .modal-card .compact-form > button.primary-btn {
   width: min(680px, 88%);
 }
-
-
-/* ---------- 25. Uyarlama: genişliği en fazla 540px olan ekranlar ---------- */
 @media (max-width: 540px) {
   .modal-card .auth-actions,
   .modal-card .modal-actions,
@@ -858,19 +719,14 @@
     max-width: 100%;
   }
 }
-
 html {
   touch-action: pan-y;
 }
-
 body {
   touch-action: pan-y;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
-
-
-/* ---------- 26. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .history-heading > .history-filters {
     display: grid !important;
@@ -905,11 +761,9 @@ body {
     gap: 6px;
   }
 }
-
 #besView .panel-heading {
   align-items: center;
 }
-
 #openBesModalButton {
   min-width: 150px;
   min-height: 50px;
@@ -920,7 +774,6 @@ body {
   white-space: nowrap;
   flex-shrink: 0;
 }
-
 @media (max-width: 768px) {
   #besView .panel-heading {
     flex-direction: column;
@@ -933,7 +786,6 @@ body {
     align-self: stretch;
   }
 }
-
 @media (max-width: 768px) {
   .payment-account-list {
     justify-content: center;
@@ -949,9 +801,6 @@ body {
     justify-self: center;
   }
 }
-
-
-/* ---------- 27. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   .payment-account-list {
     grid-template-columns: 1fr;
@@ -983,9 +832,6 @@ html,
 body {
   overflow-x: hidden;
 }
-
-
-/* ---------- 28. Pencere backdrop  (.modal-backdrop) ---------- */
 .modal-backdrop {
   overflow-x: hidden;
   justify-items: center;
@@ -1013,9 +859,6 @@ body {
   max-width: 100%;
   box-sizing: border-box;
 }
-
-
-/* ---------- 29. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .modal-backdrop {
     place-items: end center;
@@ -1063,14 +906,12 @@ body.modal-open {
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
 }
-
 html {
   height: auto !important;
   min-height: 100% !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
 }
-
 body {
   position: relative;
   height: auto !important;
@@ -1081,7 +922,6 @@ body {
   overscroll-behavior-y: auto;
   touch-action: auto;
 }
-
 .app-shell {
   height: auto !important;
   min-height: 100vh !important;
@@ -1098,7 +938,6 @@ body {
   overflow: visible !important;
   touch-action: auto;
 }
-
 .sidebar {
   overflow-x: hidden !important;
   overflow-y: auto !important;
@@ -1106,9 +945,6 @@ body {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
-
-
-/* ---------- 30. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   .sidebar {
     position: sticky;
@@ -1118,9 +954,6 @@ body {
     max-height: 100vh;
   }
 }
-
-
-/* ---------- 31. Uyarlama: genişliği en fazla 980px olan ekranlar ---------- */
 @media (max-width: 980px) {
   .app-shell,
   .app-shell.sidebar-expanded {
@@ -1140,9 +973,6 @@ body {
     touch-action: pan-y;
   }
 }
-
-
-/* ---------- 32. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   .app-shell,
   .app-shell.sidebar-expanded {
@@ -1157,13 +987,11 @@ body {
     overflow-y: visible !important;
   }
 }
-
 html,
 body {
   overflow-x: hidden;
   overflow-y: auto;
 }
-
 @media (min-width: 981px) {
   .app-shell,
   .app-shell.sidebar-expanded {
@@ -1183,7 +1011,6 @@ body {
     align-self: start !important;
   }
 }
-
 @media (min-width: 981px) {
   .app-shell,
   .app-shell.sidebar-expanded {
@@ -1214,9 +1041,6 @@ body {
     min-width: 0;
   }
 }
-
-
-/* ---------- 33. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   html,
   body {
@@ -1286,29 +1110,22 @@ body {
     max-width: 100% !important;
   }
 }
-
 .payment-card-actions button {
   min-height: 32px;
   padding: 7px 10px;
   font-size: 0.76rem;
 }
-
 .payment-account-records-modal .profile-form {
   gap: 16px;
 }
-
 .account-records-list {
   max-height: min(58vh, 560px);
   overflow-y: auto;
   padding-right: 4px;
 }
-
 .account-record-item .transaction-side {
   min-width: 118px;
 }
-
-
-/* ---------- 34. Uyarlama: genişliği en fazla 520px olan ekranlar ---------- */
 @media (max-width: 520px) {
   .payment-card-actions {
     width: 82px;
@@ -1329,9 +1146,6 @@ body {
     min-width: 0;
   }
 }
-
-
-/* ---------- 35. Geçmiş arama group  (.history-search-group) ---------- */
 .history-search-group {
   display: grid;
   grid-template-columns: 1fr;
@@ -1343,27 +1157,19 @@ body {
 .history-search-group #historySearchButton {
   width: 100%;
 }
-
 .history-search-group #historySearchButton {
   min-height: 42px;
 }
-
 .history-heading > .history-filters .history-search-group {
   width: 150px;
   max-width: 150px;
 }
-
-
-/* ---------- 36. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .history-heading > .history-filters .history-search-group {
     width: 100% !important;
     max-width: 100% !important;
   }
 }
-
-
-/* ---------- 37. Uyarlama: genişliği en az 981px olan ekranlar ---------- */
 @media (min-width: 981px) {
   .history-heading {
     display: grid !important;
@@ -1416,7 +1222,6 @@ body {
     white-space: nowrap;
   }
 }
-
 @media (min-width: 981px) {
   .history-heading {
     grid-template-columns: 220px minmax(0, 1fr) !important;
@@ -1470,7 +1275,6 @@ body {
     min-height: 42px;
   }
 }
-
 .entry-primary-actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1478,22 +1282,17 @@ body {
   width: min(1040px, 100%);
   max-width: 100%;
 }
-
 #entryView .action-panel > .entry-primary-actions > button {
   width: 100%;
   min-width: 0;
   min-height: 50px;
   white-space: normal;
 }
-
-
-/* ---------- 38. Kategori yönetim tür etiket  (.category-manage-type-label) ---------- */
 .category-manage-type-label {
   display: grid;
   gap: 8px;
   margin-bottom: 12px;
 }
-
 .category-manage-list {
   display: grid;
   gap: 12px;
@@ -1501,7 +1300,6 @@ body {
   overflow-y: auto;
   padding-right: 4px;
 }
-
 .category-manage-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 96px 120px 92px;
@@ -1528,13 +1326,9 @@ body {
   cursor: not-allowed;
   opacity: 0.4;
 }
-
 .category-manage-row input {
   width: 100%;
 }
-
-
-/* ---------- 39. Uyarlama: genişliği en fazla 1200px olan ekranlar ---------- */
 @media (max-width: 1200px) {
   #entryView .action-panel {
     display: grid;
@@ -1547,18 +1341,12 @@ body {
     width: 100%;
   }
 }
-
-
-/* ---------- 40. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   .entry-primary-actions {
     grid-template-columns: 1fr;
     width: 100%;
   }
 }
-
-
-/* ---------- 41. Uyarlama: genişliği en fazla 640px olan ekranlar ---------- */
 @media (max-width: 640px) {
   .category-manage-row {
     grid-template-columns: 1fr;
@@ -1568,7 +1356,6 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 .modal-backdrop {
   padding: 16px !important;
   overflow-x: hidden !important;
@@ -1589,15 +1376,12 @@ body {
   bottom: auto !important;
   transform: none !important;
 }
-
 .wide-modal {
   width: min(860px, calc(100vw - 32px)) !important;
   max-width: min(860px, calc(100vw - 32px)) !important;
   max-height: min(88vh, 820px) !important;
 }
 
-
-/* ---------- 42. Pencere kart  (.modal-card .panel-heading) ---------- */
 .modal-card .panel-heading,
 .modal-card .profile-form,
 .modal-card .entry-form,
@@ -1677,9 +1461,6 @@ body {
   width: min(520px, calc(100vw - 32px)) !important;
   max-width: min(520px, calc(100vw - 32px)) !important;
 }
-
-
-/* ---------- 43. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .modal-card,
   .delete-modal,
@@ -1705,7 +1486,6 @@ body {
     grid-template-columns: 1fr !important;
   }
 }
-
 [hidden] {
   display: none !important;
 }
@@ -1717,13 +1497,9 @@ body {
 .wide-modal[hidden] {
   display: none !important;
 }
-
-
-/* ---------- 44. Categorymanagemodal  (#categoryManageModal .modal-card) ---------- */
 #categoryManageModal .modal-card {
   padding-bottom: 22px !important;
 }
-
 #categoryManageModal .modal-actions {
   display: grid !important;
   grid-template-columns: 1fr !important;
@@ -1732,15 +1508,11 @@ body {
   margin-top: 18px !important;
   padding-top: 4px;
 }
-
 #categoryManageModal #closeCategoryManageModalButton {
   min-height: 50px !important;
   justify-self: stretch !important;
   margin: 0 !important;
 }
-
-
-/* ---------- 45. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #categoryManageModal .modal-card {
     padding-bottom: 18px !important;
@@ -1752,7 +1524,6 @@ body {
     max-width: 100% !important;
   }
 }
-
 .payment-account-toolbar-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, max-content));
@@ -1760,18 +1531,13 @@ body {
   align-items: center;
   justify-content: end;
 }
-
 .payment-account-toolbar-actions > button {
   min-height: 48px;
 }
-
-
-/* ---------- 46. Entrymodal  (#entryModal .modal-card) ---------- */
 #entryModal .modal-card {
   display: flex;
   flex-direction: column;
 }
-
 #entryModal .entry-form {
   width: min(760px, 100%);
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1794,7 +1560,6 @@ body {
 #entryModal .entry-form > .sync-status {
   grid-column: 1 / -1;
 }
-
 #entryModal .entry-form > button.primary-btn {
   width: min(620px, 100%) !important;
 }
@@ -1811,15 +1576,11 @@ body {
   max-width: 100% !important;
   margin-inline: auto !important;
 }
-
-
-/* ---------- 47. Categorymanagemodal  (#categoryManageModal .modal-card) ---------- */
 #categoryManageModal .modal-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-
 #categoryManageModal .category-manage-list {
   flex: 1 1 auto;
   max-height: min(52vh, 520px);
@@ -1827,7 +1588,6 @@ body {
   padding-right: 6px;
   margin-bottom: 8px;
 }
-
 #categoryManageModal .modal-actions {
   flex: 0 0 auto;
   background: var(--surface);
@@ -1842,9 +1602,6 @@ body {
 .modal-card .compact-form > button.primary-btn {
   min-height: 50px !important;
 }
-
-
-/* ---------- 48. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   .payment-account-toolbar-actions {
     grid-template-columns: 1fr;
@@ -1855,9 +1612,6 @@ body {
     width: 100%;
   }
 }
-
-
-/* ---------- 49. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #entryModal .entry-form {
     grid-template-columns: 1fr;
@@ -1879,46 +1633,35 @@ body {
     width: 100% !important;
   }
 }
-
-
-/* ---------- 50. Entrymodal  (#entryModal .entry-form > button.primary) ---------- */
 #entryModal .entry-form > button.primary-btn {
   width: min(640px, 100%) !important;
   max-width: 100% !important;
   justify-self: center !important;
 }
-
 #entryModal .modal-actions {
   width: min(640px, 100%) !important;
   max-width: 100% !important;
   margin: 12px auto 0 !important;
 }
-
 #entryModal #closeEntryModalButton {
   width: 100% !important;
   min-height: 50px !important;
   max-width: 100% !important;
   margin: 0 !important;
 }
-
 #entryModal .sync-status {
   width: min(640px, 100%);
   margin-inline: auto;
 }
-
-
-/* ---------- 51. Categorymanagemodal  (#categoryManageModal .category-manage-li) ---------- */
 #categoryManageModal .category-manage-list {
   padding-bottom: 12px !important;
 }
-
 #categoryManageModal .modal-actions {
   width: calc(100% - 2px) !important;
   margin-top: 10px !important;
   padding-top: 12px !important;
   padding-bottom: 4px !important;
 }
-
 #categoryManageModal #closeCategoryManageModalButton {
   width: 100% !important;
   min-height: 52px !important;
@@ -1934,9 +1677,6 @@ body {
   width: min(640px, 100%) !important;
   margin-inline: auto !important;
 }
-
-
-/* ---------- 52. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #entryModal .entry-form {
     grid-template-columns: 1fr !important;
@@ -1955,14 +1695,10 @@ body {
     width: 100% !important;
   }
 }
-
-
-/* ---------- 53. Categoryaddmodal  (#categoryAddModal .modal-card) ---------- */
 #categoryAddModal .modal-card {
   width: min(620px, calc(100vw - 32px)) !important;
   max-width: min(620px, calc(100vw - 32px)) !important;
 }
-
 #categoryAddModal #categoryAddForm {
   width: min(560px, 100%);
   margin-inline: auto;
@@ -1975,7 +1711,6 @@ body {
 #categoryAddModal #categoryAddForm .modal-actions {
   grid-column: 1 / -1;
 }
-
 #categoryAddModal .modal-actions {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1984,25 +1719,19 @@ body {
   max-width: 100% !important;
   margin-inline: auto !important;
 }
-
 #categoryAddModal .modal-actions > button {
   width: 100% !important;
   min-height: 52px !important;
 }
-
-
-/* ---------- 54. Entrymodal  (#entryModal .modal-card) ---------- */
 #entryModal .modal-card {
   width: min(900px, calc(100vw - 32px)) !important;
   max-width: min(900px, calc(100vw - 32px)) !important;
 }
-
 #entryModal #entryFormMount {
   width: 100%;
   display: flex;
   justify-content: center;
 }
-
 #entryModal .entry-form {
   width: min(780px, 100%) !important;
   margin-inline: auto !important;
@@ -2014,7 +1743,6 @@ body {
   width: min(640px, 100%) !important;
   justify-self: center !important;
 }
-
 #entryModal .modal-actions {
   display: grid !important;
   gap: 12px !important;
@@ -2024,24 +1752,16 @@ body {
 #entryModal .entry-form > button.primary-btn {
   min-height: 52px !important;
 }
-
-
-/* ---------- 55. Assetsview  (#assetsView .storage-actions) ---------- */
 #assetsView .storage-actions {
   width: 100%;
   align-items: stretch;
 }
-
 #assetsView .storage-actions > button {
   min-height: 48px;
 }
-
 #assetsView .transaction-side {
   align-items: stretch;
 }
-
-
-/* ---------- 56. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #categoryAddModal #categoryAddForm {
     grid-template-columns: 1fr;
@@ -2058,8 +1778,6 @@ body {
   }
 }
 
-
-/* ---------- 57. Asseteditmodal  (#assetEditModal .modal-card) ---------- */
 #assetEditModal .modal-card,
 #categoryAddModal .modal-card {
   width: min(700px, calc(100vw - 32px)) !important;
@@ -2092,9 +1810,6 @@ body {
 #categoryAddModal .modal-actions {
   grid-column: 1 / -1;
 }
-
-
-/* ---------- 58. Uyarlama: genişliği en az 769px olan ekranlar ---------- */
 @media (min-width: 769px) {
   .modal-card .modal-actions,
   .modal-card .auth-actions,
@@ -2128,9 +1843,6 @@ body {
     gap: 12px;
   }
 }
-
-
-/* ---------- 59. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #assetEditModal .profile-form,
   #categoryAddModal #categoryAddForm {
@@ -2144,27 +1856,19 @@ body {
     width: 100% !important;
   }
 }
-
-
-/* ---------- 60. Assetsview  (#assetsView .transaction-row) ---------- */
 #assetsView .transaction-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
 }
-
 #assetsView .transaction-side {
   display: grid;
 }
-
 #assetsView .transaction-side .ghost-btn {
   min-width: 86px;
   padding-inline: 14px;
 }
-
-
-/* ---------- 61. Entrymodal  (#entryModal .entry-form) ---------- */
 #entryModal .entry-form {
   width: min(800px, 100%) !important;
 }
@@ -2175,7 +1879,6 @@ body {
   max-width: 100% !important;
   margin-inline: auto !important;
 }
-
 #entryModal .modal-actions {
   grid-template-columns: 1fr !important;
 }
@@ -2186,16 +1889,12 @@ body {
   width: 100% !important;
   min-height: 52px !important;
 }
-
-
-/* ---------- 62. Paymentaccountmodal  (#paymentAccountModal .modal-card) ---------- */
 #paymentAccountModal .modal-card {
   width: min(920px, calc(100vw - 32px)) !important;
   max-width: min(920px, calc(100vw - 32px)) !important;
   display: flex;
   flex-direction: column;
 }
-
 #paymentAccountModal .payment-account-form {
   width: 100% !important;
   max-width: 100% !important;
@@ -2213,7 +1912,6 @@ body {
 #paymentAccountModal .payment-account-form label:last-of-type {
   grid-column: 1 / -1;
 }
-
 #paymentAccountModal .payment-account-form .auth-actions {
   position: sticky;
   bottom: 0;
@@ -2226,14 +1924,10 @@ body {
   gap: 12px !important;
   width: 100% !important;
 }
-
 #paymentAccountModal .payment-account-form .auth-actions > button {
   width: 100% !important;
   min-height: 52px !important;
 }
-
-
-/* ---------- 63. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #assetsView .transaction-row {
     grid-template-columns: 1fr;
@@ -2261,15 +1955,12 @@ body {
   }
 }
 
-
-/* ---------- 64. Entrymodal  (#entryModal #entryFormMount) ---------- */
 #entryModal #entryFormMount,
 #entryModal .modal-actions {
   width: min(800px, 100%) !important;
   max-width: 100% !important;
   margin-inline: auto !important;
 }
-
 #entryModal .entry-form {
   width: 100% !important;
 }
@@ -2280,31 +1971,24 @@ body {
   max-width: 100% !important;
   min-height: 52px !important;
 }
-
 #assetsView .asset-toolbar-actions {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   width: min(700px, 100%);
 }
-
 #assetsView .asset-toolbar-actions > button {
   width: 100%;
   min-height: 52px;
 }
-
 #assetEditModal .modal-card {
   width: min(760px, calc(100vw - 32px)) !important;
   max-width: min(760px, calc(100vw - 32px)) !important;
 }
-
 #assetEditModal .profile-form {
   width: 100% !important;
   max-width: 100% !important;
 }
-
-
-/* ---------- 65. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #assetsView .asset-toolbar-actions {
     grid-template-columns: 1fr;
@@ -2317,15 +2001,12 @@ body {
   }
 }
 
-
-/* ---------- 66. Besmodal  (#besModal #besFormMount) ---------- */
 #besModal #besFormMount,
 #besModal .modal-actions {
   width: min(820px, 100%) !important;
   max-width: 100% !important;
   margin-inline: auto !important;
 }
-
 #besModal .entry-form {
   width: 100% !important;
   max-width: 100% !important;
@@ -2337,35 +2018,26 @@ body {
   max-width: 100% !important;
   min-height: 52px !important;
 }
-
 #besModal .modal-actions {
   display: grid !important;
   grid-template-columns: 1fr !important;
   gap: 12px !important;
 }
-
-
-/* ---------- 67. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #besModal #besFormMount,
   #besModal .modal-actions {
     width: 100% !important;
   }
 }
-
-
-/* ---------- 68. Assetsview  (#assetsView .transaction-item) ---------- */
 #assetsView .transaction-item {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px 18px;
 }
-
 #assetsView .transaction-item > div:first-child {
   min-width: 0;
 }
-
 #assetsView .transaction-side {
   display: grid !important;
   grid-auto-flow: column;
@@ -2375,20 +2047,15 @@ body {
   gap: 10px;
   min-width: max-content;
 }
-
 #assetsView .transaction-amount {
   min-width: 140px;
   text-align: right;
   white-space: nowrap;
 }
-
 #assetsView .transaction-side .ghost-btn {
   min-width: 88px;
   min-height: 40px;
 }
-
-
-/* ---------- 69. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   #assetsView .transaction-item {
     grid-template-columns: 1fr !important;

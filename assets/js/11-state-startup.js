@@ -1,18 +1,3 @@
-// ============================================================================
-//  Akış Bütçe — Durum açılış
-// ----------------------------------------------------------------------------
-//  Bu dosya durum açılış ile ilgili kodları içerir.
-//  Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/js/
-//
-//  Bölümler:
-//    1. Ayarlar, sabitler ve durum
-//    2. Başlangıç ve olay bağlantıları
-// ============================================================================
-
-// ============================================================================
-//  1) AYARLAR, SABİTLER VE DURUM
-// ============================================================================
-
 let firebaseAuth = null;
 
 let firebaseDb = null;
@@ -57,9 +42,9 @@ let editingBesId = '';
 
 let duzenlenenBorcAlacakId = '';
 
-let aktifBorcAlacakOdemeKayitId  = '';
+let aktifBorcAlacakOdemeKayitId = '';
 let aktifBorcAlacakOdemeTaksitId = '';
-let aktifBorcAlacakSekmesi       = 'debts';
+let aktifBorcAlacakSekmesi = 'debts';
 
 let editingPaymentAccountId = '';
 
@@ -127,12 +112,6 @@ let pdfJsModule = null;
 let tesseractLoadPromise = null;
 
 let startupSplashFinished = false;
-
-
-
-// ============================================================================
-//  2) BAŞLANGIÇ VE OLAY BAĞLANTILARI
-// ============================================================================
 
 preventAppZoomGestures();
 init();

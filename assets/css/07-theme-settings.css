@@ -1,39 +1,26 @@
-/* ============================================================================
-   Akış Bütçe — Tema ayarlar
-   ----------------------------------------------------------------------------
-   Bu dosya tema ayarlar ile ilgili görünüm (stil) kurallarını içerir.
-   Konum: 00-Guncel-Calisma/Kaynak/gelirgidertakip1-main/assets/css/
-
-   Bu dosyada 26 bölüm vardır; her bölüm
-   "---------- N. Bölüm adı ----------" satırıyla başlar.
-   ============================================================================ */
-
-/* ---------- 1. Renkler ve temel değişkenler ---------- */
 :root {
-  --bg:             #e9f4f1;
-  --surface:        rgba(255, 255, 255, 0.68);
-  --surface-soft:   rgba(255, 255, 255, 0.52);
-  --sidebar:        rgba(18, 56, 84, 0.88);
-  --sidebar-deep:   rgba(11, 39, 62, 0.92);
+  --bg: #e9f4f1;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-soft: rgba(255, 255, 255, 0.52);
+  --sidebar: rgba(18, 56, 84, 0.88);
+  --sidebar-deep: rgba(11, 39, 62, 0.92);
   --sidebar-active: rgba(48, 112, 157, 0.92);
-  --stroke:         rgba(255, 255, 255, 0.52);
-  --text:           #12231f;
-  --muted:          #5e726d;
-  --income:         #118f6b;
-  --expense:        #cd5a43;
-  --accent:         #1ac7b4;
-  --accent-soft:    rgba(26, 199, 180, 0.18);
-  --warning:        #d89b24;
-  --shadow:         0 18px 48px rgba(14, 41, 34, 0.12);
+  --stroke: rgba(255, 255, 255, 0.52);
+  --text: #12231f;
+  --muted: #5e726d;
+  --income: #118f6b;
+  --expense: #cd5a43;
+  --accent: #1ac7b4;
+  --accent-soft: rgba(26, 199, 180, 0.18);
+  --warning: #d89b24;
+  --shadow: 0 18px 48px rgba(14, 41, 34, 0.12);
 }
-
 html {
   background:
     radial-gradient(circle at top left, rgba(26, 199, 180, 0.18), transparent 34%),
     radial-gradient(circle at top right, rgba(23, 63, 95, 0.16), transparent 28%),
     linear-gradient(180deg, #edf8f5 0%, #e7f1ee 100%);
 }
-
 body {
   background:
     linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.36)),
@@ -70,15 +57,11 @@ body {
 .empty-state {
   border-radius: 22px !important;
 }
-
-
-/* ---------- 2. Giriş kart  (.login-card) ---------- */
 .login-card {
   gap: 22px;
   padding: 22px;
   background: rgba(255, 255, 255, 0.58) !important;
 }
-
 .login-copy {
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -87,12 +70,10 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
     0 18px 38px rgba(17, 35, 28, 0.08);
 }
-
 .login-copy::after {
   border-radius: 20px;
   opacity: 0.78;
 }
-
 .sidebar {
   background: linear-gradient(180deg, rgba(19, 60, 90, 0.86), rgba(10, 38, 61, 0.94)) !important;
   backdrop-filter: blur(18px) saturate(150%);
@@ -112,7 +93,6 @@ body {
 .sidebar-account .auth-badge {
   border-radius: 16px !important;
 }
-
 .nav-item {
   background: rgba(255, 255, 255, 0.04) !important;
 }
@@ -130,13 +110,10 @@ body {
 .logout-btn {
   background: rgba(255, 255, 255, 0.08) !important;
 }
-
 .panel {
   padding: clamp(20px, 3vw, 28px);
 }
 
-
-/* ---------- 3. Oturum form  (.auth-form input) ---------- */
 .auth-form input,
 .entry-form input,
 .entry-form select,
@@ -217,7 +194,6 @@ body {
     0 10px 22px rgba(17, 35, 28, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
-
 .danger-btn {
   background: linear-gradient(135deg, rgba(210, 96, 76, 0.95), rgba(192, 71, 50, 0.95)) !important;
   border-radius: 16px !important;
@@ -270,18 +246,13 @@ body {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-
 .modal-card {
   background: rgba(255, 255, 255, 0.78) !important;
   border-radius: 26px !important;
 }
-
 .panel-kicker {
   letter-spacing: 0.16em;
 }
-
-
-/* ---------- 4. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .panel,
   .transaction-item,
@@ -301,7 +272,6 @@ body {
     border-radius: 14px !important;
   }
 }
-
 body {
   background:
     linear-gradient(rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.48)),
@@ -332,8 +302,6 @@ body {
   box-shadow: 0 18px 40px rgba(14, 41, 34, 0.1) !important;
 }
 
-
-/* ---------- 5. Sohbet paneli ---------- */
 .panel,
 .transaction-item,
 .mini-row,
@@ -387,8 +355,6 @@ body {
   color: #5f716d !important;
 }
 
-
-/* ---------- 6. Hızlı bakiye  (.quick-balance) ---------- */
 .quick-balance,
 .home-balance,
 .panel.quick-balance {
@@ -415,7 +381,6 @@ body {
 #homeBalance + p {
   color: #f7fffd !important;
 }
-
 .quick-balance span {
   color: rgba(247, 255, 253, 0.82) !important;
 }
@@ -438,9 +403,6 @@ body {
   color: #17302b !important;
   border: 1px solid rgba(255, 255, 255, 0.62) !important;
 }
-
-
-/* ---------- 7. Gezinme öğe  (.nav-item) ---------- */
 .nav-item {
   background: rgba(255, 255, 255, 0.06) !important;
 }
@@ -496,9 +458,6 @@ textarea::placeholder {
   backdrop-filter: blur(12px) saturate(125%);
   -webkit-backdrop-filter: blur(12px) saturate(125%);
 }
-
-
-/* ---------- 8. Yan menü hesap  (.sidebar-account) ---------- */
 .sidebar-account {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.08)),
@@ -508,7 +467,6 @@ textarea::placeholder {
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 12px 28px rgba(8, 28, 44, 0.22) !important;
 }
-
 .sidebar-account .auth-badge {
   background: linear-gradient(
     135deg,
@@ -528,8 +486,6 @@ textarea::placeholder {
   color: #f3fcff !important;
 }
 
-
-/* ---------- 9. Ödeme kart  (.payment-card) ---------- */
 .payment-card,
 .payment-card.bank_account,
 .payment-card.cash {
@@ -539,18 +495,15 @@ textarea::placeholder {
     inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   filter: saturate(1.08) contrast(1.03);
 }
-
 .payment-card::before {
   opacity: 1 !important;
   background:
     radial-gradient(circle at top left, rgba(255, 255, 255, 0.3), transparent 30%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)) !important;
 }
-
 .payment-card::after {
   opacity: 0.92 !important;
 }
-
 .payment-card-shine {
   opacity: 0.9 !important;
   background: linear-gradient(
@@ -575,14 +528,12 @@ textarea::placeholder {
 .payment-card-note {
   color: #ffffff !important;
 }
-
 .payment-card-actions .ghost-btn {
   background: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
-
 .payment-card-actions .success-btn {
   background: linear-gradient(
     135deg,
@@ -594,18 +545,13 @@ textarea::placeholder {
     0 12px 26px rgba(12, 116, 89, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
-
 .payment-card-actions .danger-lite-btn {
   background: rgba(255, 255, 255, 0.14) !important;
 }
-
 .panel .auth-badge {
   background: linear-gradient(135deg, rgba(196, 248, 240, 0.96), rgba(154, 238, 226, 0.96));
   color: #0f4b44;
 }
-
-
-/* ---------- 10. Tema panel  (.theme-panel) ---------- */
 .theme-panel {
   display: grid;
   gap: 18px;
@@ -616,13 +562,11 @@ textarea::placeholder {
   border: 1px solid rgba(255, 255, 255, 0.62);
   box-shadow: 0 16px 36px rgba(14, 41, 34, 0.09);
 }
-
 .theme-switcher {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
-
 .theme-choice-btn {
   display: flex;
   align-items: center;
@@ -643,14 +587,12 @@ textarea::placeholder {
     box-shadow 160ms ease,
     border-color 160ms ease;
 }
-
 .theme-choice-btn:hover {
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.76),
     0 14px 30px rgba(17, 35, 28, 0.1);
 }
-
 .theme-choice-btn.active {
   border-color: rgba(26, 199, 180, 0.88);
   box-shadow:
@@ -658,22 +600,18 @@ textarea::placeholder {
     inset 0 1px 0 rgba(255, 255, 255, 0.78),
     0 14px 30px rgba(17, 35, 28, 0.1);
 }
-
 .theme-choice-btn > span:last-child {
   display: grid;
   gap: 4px;
 }
-
 .theme-choice-btn strong {
   font-size: 1rem;
   color: #18302a;
 }
-
 .theme-choice-btn small {
   color: #6b7f7b;
   font-size: 0.86rem;
 }
-
 .theme-choice-swatch {
   width: 52px;
   height: 52px;
@@ -684,15 +622,12 @@ textarea::placeholder {
     inset 0 1px 0 rgba(255, 255, 255, 0.48),
     0 10px 22px rgba(17, 35, 28, 0.08);
 }
-
 .theme-choice-swatch.light {
   background: linear-gradient(135deg, #f4fffb, #d8f7f0 52%, #b7efe2);
 }
-
 .theme-choice-swatch.dark {
   background: linear-gradient(135deg, #15212b, #1d3040 52%, #2b495d);
 }
-
 html[data-theme='dark'] body {
   background:
     linear-gradient(rgba(8, 12, 16, 0.46), rgba(8, 12, 16, 0.46)),
@@ -721,8 +656,6 @@ html[data-theme='dark'] .danger-zone {
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3) !important;
 }
 
-
-/* ---------- 11. Sohbet paneli ---------- */
 html[data-theme='dark'] .panel::before,
 html[data-theme='dark'] .transaction-item::before,
 html[data-theme='dark'] .modal-card::before {
@@ -759,15 +692,11 @@ html[data-theme='dark'] .home-balance,
 html[data-theme='dark'] .panel.quick-balance {
   background: linear-gradient(135deg, rgba(12, 140, 116, 0.92), rgba(21, 63, 109, 0.96)) !important;
 }
-
-
-/* ---------- 12. Yan menü  (html[data-theme='dark'] .sidebar) ---------- */
 html[data-theme='dark'] .sidebar {
   background: linear-gradient(180deg, rgba(10, 18, 28, 0.96), rgba(8, 14, 22, 0.98)) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 14px 0 40px rgba(0, 0, 0, 0.32);
 }
-
 html[data-theme='dark'] .sidebar-account {
   background:
     linear-gradient(180deg, rgba(23, 38, 49, 0.92), rgba(16, 26, 35, 0.88)),
@@ -800,11 +729,9 @@ html[data-theme='dark'] .nav-item.active,
 html[data-theme='dark'] .theme-choice-btn.active {
   background: linear-gradient(135deg, rgba(33, 137, 144, 0.34), rgba(38, 64, 89, 0.54)) !important;
 }
-
 html[data-theme='dark'] .theme-choice-swatch.light {
   background: linear-gradient(135deg, #dfeceb, #caece7 52%, #a9ddd3);
 }
-
 html[data-theme='dark'] .theme-choice-swatch.dark {
   background: linear-gradient(135deg, #0e1720, #173041 52%, #26506d);
 }
@@ -840,21 +767,14 @@ html[data-theme='dark'] .modal-backdrop,
 html[data-theme='dark'] .pdf-preview-overlay {
   background: rgba(4, 8, 12, 0.52) !important;
 }
-
 html[data-theme='dark'] .payment-card {
   filter: saturate(1.12) brightness(1.02) contrast(1.05);
 }
-
-
-/* ---------- 13. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .theme-switcher {
     grid-template-columns: 1fr;
   }
 }
-
-
-/* ---------- 14. Uyarlama: genişliği en fazla 720px olan ekranlar ---------- */
 @media (max-width: 720px) {
   .pdf-preview-toolbar span {
     font-size: 0.86rem;
@@ -902,14 +822,10 @@ label,
 .auth-status {
   font-weight: var(--app-font-weight, 500);
 }
-
-
-/* ---------- 15. Ayarlar panel ana  (.settings-panel-main) ---------- */
 .settings-panel-main {
   display: grid;
   gap: 22px;
 }
-
 .settings-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -918,56 +834,43 @@ label,
   max-width: none;
   width: 100%;
 }
-
 .settings-block {
   display: grid;
   gap: 16px;
   width: 100%;
 }
-
 .compact-heading {
   margin-bottom: 0;
 }
-
 .settings-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   max-width: none;
 }
-
-
-/* ---------- 16. Yazı tipi boyut denetim  (.font-size-control) ---------- */
 .font-size-control {
   display: grid;
   gap: 12px;
   max-width: 100%;
 }
-
 .font-size-headline {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-
 .font-size-actions {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr) 72px;
   gap: 12px;
   align-items: center;
 }
-
 .font-size-actions button {
   min-height: 48px;
 }
-
 #settingsFontSize {
   width: 100%;
 }
-
-
-/* ---------- 17. Ayarlar önizleme kart  (.settings-preview-card) ---------- */
 .settings-preview-card {
   padding: 18px;
   border-radius: 24px;
@@ -975,17 +878,12 @@ label,
   background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(255, 255, 255, 0.84));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
-
 .settings-preview-card p:last-child {
   margin-bottom: 0;
 }
-
 .settings-actions > button {
   width: 100%;
 }
-
-
-/* ---------- 18. Bildirim ayarlar kart  (.notification-settings-card) ---------- */
 .notification-settings-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1003,24 +901,18 @@ label,
 .notification-settings-card small {
   display: block;
 }
-
 .notification-settings-card small {
   margin-top: 4px;
   color: var(--muted);
   font-weight: var(--app-font-weight, 500);
 }
-
 .notification-settings-card button {
   min-width: 170px;
 }
-
 .notification-settings-card .ios-switch {
   min-width: 0;
   width: auto;
 }
-
-
-/* ---------- 19. İos switch  (.ios-switch) ---------- */
 .ios-switch {
   display: inline-flex;
   align-items: center;
@@ -1034,7 +926,6 @@ label,
   box-shadow: none !important;
   cursor: pointer;
 }
-
 .ios-switch-track {
   position: relative;
   width: 58px;
@@ -1048,7 +939,6 @@ label,
     background 180ms ease,
     border-color 180ms ease;
 }
-
 .ios-switch-thumb {
   position: absolute;
   top: 2px;
@@ -1060,26 +950,21 @@ label,
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
   transition: transform 180ms ease;
 }
-
 .ios-switch.is-on .ios-switch-track {
   border-color: rgba(16, 185, 129, 0.42);
   background: linear-gradient(135deg, #2dd4bf, #10b981);
 }
-
 .ios-switch.is-on .ios-switch-thumb {
   transform: translateX(24px);
 }
-
 .ios-switch-text {
   min-width: 58px;
   text-align: left;
 }
-
 .ios-switch:disabled {
   cursor: not-allowed;
   opacity: 0.64;
 }
-
 #categoryManageModal .modal-actions {
   position: sticky;
   bottom: 0;
@@ -1103,37 +988,30 @@ html[data-theme='dark'] #summaryView .panel > p,
 html[data-theme='dark'] #summaryView .panel span {
   color: #eaf7fb !important;
 }
-
 html[data-theme='dark'] .category-bar {
   background: rgba(228, 241, 245, 0.18);
 }
-
 html[data-theme='dark'] .settings-preview-card {
   background: linear-gradient(135deg, rgba(32, 176, 159, 0.12), rgba(18, 26, 34, 0.92));
   border-color: rgba(151, 183, 199, 0.16);
 }
-
 html[data-theme='dark'] .notification-settings-card {
   border-color: rgba(94, 224, 209, 0.18);
   background:
     linear-gradient(135deg, rgba(20, 184, 166, 0.13), rgba(15, 23, 32, 0.88)),
     rgba(17, 24, 34, 0.84);
 }
-
 html[data-theme='dark'] .ios-switch {
   color: #f0fafc;
 }
-
 html[data-theme='dark'] .ios-switch-track {
   border-color: rgba(151, 183, 199, 0.2);
   background: #334155;
 }
-
 html[data-theme='dark'] .ios-switch.is-on .ios-switch-track {
   border-color: rgba(94, 224, 209, 0.4);
   background: linear-gradient(135deg, #2dd4bf, #059669);
 }
-
 html[data-theme='dark'] #categoryManageModal .modal-actions {
   background: linear-gradient(
     180deg,
@@ -1172,9 +1050,6 @@ html[data-theme='dark'] .transaction-amount.expense,
 html[data-theme='dark'] .payment-card-amount.expense {
   color: #ff9a86 !important;
 }
-
-
-/* ---------- 20. Uyarlama: genişliği en fazla 900px olan ekranlar ---------- */
 @media (max-width: 900px) {
   .settings-grid,
   .settings-form-grid {
@@ -1193,9 +1068,6 @@ html[data-theme='dark'] .payment-card-amount.expense {
     justify-content: space-between;
   }
 }
-
-
-/* ---------- 21. Üst çubuk  (html[data-theme='dark'] .topbar) ---------- */
 html[data-theme='dark'] .topbar {
   background: linear-gradient(135deg, rgba(17, 25, 33, 0.92), rgba(12, 19, 28, 0.88)) !important;
   border: 1px solid rgba(136, 168, 183, 0.18) !important;
@@ -1212,11 +1084,9 @@ html[data-theme='dark'] .topbar strong {
 html[data-theme='dark'] .topbar p {
   color: #b9d0da !important;
 }
-
 html[data-theme='dark'] .topbar .panel-kicker {
   color: #77ead8 !important;
 }
-
 html[data-theme='dark'] .topbar .user-chip {
   background: linear-gradient(
     135deg,
@@ -1230,8 +1100,6 @@ html[data-theme='dark'] .topbar .user-chip {
     0 10px 26px rgba(0, 0, 0, 0.18) !important;
 }
 
-
-/* ---------- 22. Paymentaccountmodal  (html[data-theme='dark'] #paymentAccountM) ---------- */
 html[data-theme='dark'] #paymentAccountModal .modal-actions,
 html[data-theme='dark'] #paymentAccountPayModal .modal-actions,
 html[data-theme='dark'] #assetEditModal .modal-actions,
@@ -1296,9 +1164,6 @@ html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-heading h2,
 html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
   color: #e9f7fb !important;
 }
-
-
-/* ---------- 23. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .topbar-menu,
   .topbar-menu.sidebar-toggle,
@@ -1396,7 +1261,6 @@ html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
     min-height: 52px !important;
   }
 }
-
 @media (max-width: 768px) {
   html[data-theme='dark'] .topbar-menu,
   html[data-theme='dark'] .topbar-menu.sidebar-toggle,
@@ -1423,7 +1287,6 @@ html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
     ) !important;
   }
 }
-
 @media (max-width: 768px) {
   .brand-block #mobileMenuButton.sidebar-toggle {
     width: 52px !important;
@@ -1519,7 +1382,6 @@ html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
     margin-top: 10px !important;
   }
 }
-
 @media (max-width: 768px) {
   html[data-theme='dark'] #entryModal .modal-actions,
   html[data-theme='dark'] #besModal .modal-actions,
@@ -1535,7 +1397,6 @@ html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
     ) !important;
   }
 }
-
 @media (max-width: 768px) {
   #entryModal .modal-card,
   #besModal .modal-card,
@@ -1620,7 +1481,6 @@ html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
     padding-bottom: 8px !important;
   }
 }
-
 @media (max-width: 768px) {
   html[data-theme='dark'] #entryModal .modal-actions,
   html[data-theme='dark'] #besModal .modal-actions,
@@ -1637,32 +1497,25 @@ html[data-theme='dark'] #paymentAccountPayModal .modal-card .panel-note {
     ) !important;
   }
 }
-
 html[data-theme='dark'] {
   color-scheme: dark;
 }
 
-
-/* ---------- 24. Düğmeler ve form öğeleri ---------- */
 html[data-theme='dark'] select,
 html[data-theme='dark'] select option,
 html[data-theme='dark'] select optgroup {
   background-color: #0f1922 !important;
   color: #eaf7fb !important;
 }
-
 html[data-theme='dark'] select {
   border-color: rgba(93, 126, 145, 0.34) !important;
   box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.06) !important;
 }
-
 html[data-theme='dark'] select:focus {
   border-color: rgba(74, 222, 207, 0.68) !important;
   box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16) !important;
 }
 
-
-/* ---------- 25. Pencere kart  (.modal-card .auth-actions) ---------- */
 .modal-card .auth-actions,
 .modal-card .modal-actions {
   box-sizing: border-box !important;
@@ -1694,9 +1547,6 @@ html[data-theme='dark'] select:focus {
 .modal-card .modal-actions > button + button {
   margin-top: 0 !important;
 }
-
-
-/* ---------- 26. Uyarlama: genişliği en fazla 768px olan ekranlar ---------- */
 @media (max-width: 768px) {
   .modal-backdrop {
     justify-content: center !important;
@@ -1859,7 +1709,6 @@ html[data-theme='dark'] select:focus {
     margin: 0 !important;
   }
 }
-
 @media (max-width: 768px) {
   html[data-theme='dark'] #entryModal .modal-actions,
   html[data-theme='dark'] #besModal .modal-actions,
@@ -1882,13 +1731,12 @@ html[data-theme='dark'] select:focus {
     ) !important;
   }
 }
-
 @media (max-width: 768px) {
   :root {
-    --modal-footer-gap:          10px;
-    --modal-footer-space:        158px;
+    --modal-footer-gap: 10px;
+    --modal-footer-space: 158px;
     --modal-footer-single-space: 94px;
-    --modal-side-padding:        18px;
+    --modal-side-padding: 18px;
   }
 
   .modal-card,
